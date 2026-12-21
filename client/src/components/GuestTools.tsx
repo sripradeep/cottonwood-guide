@@ -1,12 +1,11 @@
-/* Guest tools shared by the Casa and Casita guides:
+/* Guest tools shared by the Casa and Casita guides (markup and class names match the Veedu Stays guides):
  *  - retractable header (hides on scroll down, returns on scroll up)
- *  - Text Host link
  *  - copy-a-link buttons on cards, and #card deep links that land below the header
  *  - quick search over every card on the page (works offline)
  *  - add-to-home-screen manifest + offline service worker registration
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link2, MessageCircle, Search, X } from "lucide-react";
+import { Link2, Search } from "lucide-react";
 
 export const HOST_PHONE = "(561) 907-7476";
 export const HOST_SMS = "sms:+15619077476";
@@ -16,12 +15,11 @@ export const SITE_ROOT =
   typeof window !== "undefined" && window.location.hostname.endsWith(".github.io") ? "/cottonwood-guide/" : "/";
 
 export function slugify(text: string) {
-  return text.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return text.toLowerCase().replace(/&/g, " and ").replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-const HEADER_OFFSET = 12;
 function headerHeight() {
-  const h = document.querySelector("header");
+  const h = document.querySelector(".nav");
   return h ? h.getBoundingClientRect().height : 0;
 }
 
@@ -29,11 +27,11 @@ function headerHeight() {
 export function jumpTo(id: string, smooth = true) {
   const el = id ? document.getElementById(id) : null;
   if (!el) return;
-  const top = el.getBoundingClientRect().top + window.pageYOffset - headerHeight() - HEADER_OFFSET;
-  window.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
-  el.classList.remove("guide-flash");
+  const top = el.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 14;
+  window.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
+  el.classList.remove("search-flash");
   void el.offsetWidth;
-  el.classList.add("guide-flash");
+  el.classList.add("search-flash");
 }
 
 /** Header hides while scrolling down and comes back on any scroll up. */
@@ -48,7 +46,7 @@ export function useRetractingHeader(paused = false) {
       ticking = false;
       const y = window.scrollY;
       const dy = y - lastY;
-      if (pausedRef.current || document.documentElement.classList.contains("search-open") || y < 120) setHidden(false);
+      if (pausedRef.current || document.documentElement.classList.contains("search-open") || y < headerHeight() + 40) setHidden(false);
       else if (dy > 6) setHidden(true);
       else if (dy < -6) setHidden(false);
       if (Math.abs(dy) > 6) lastY = y;
@@ -59,8 +57,13 @@ export function useRetractingHeader(paused = false) {
         requestAnimationFrame(update);
       }
     };
+    const onFocus = () => setHidden(false);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    document.querySelector(".nav")?.addEventListener("focusin", onFocus);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.querySelector(".nav")?.removeEventListener("focusin", onFocus);
+    };
   }, []);
   return hidden && !paused;
 }
@@ -84,7 +87,7 @@ export function useHashJump() {
   }, []);
 }
 
-function copyText(text: string): Promise<void> {
+export function copyText(text: string): Promise<void> {
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
   return new Promise((resolve, reject) => {
     const ta = document.createElement("textarea");
@@ -105,7 +108,7 @@ function copyText(text: string): Promise<void> {
 }
 
 /** Small button that copies a direct link to a card (page URL + #id). */
-export function CardLink({ id, light = false }: { id: string; light?: boolean }) {
+export function CardLink({ id }: { id: string }) {
   const [done, setDone] = useState(false);
   const copy = () => {
     const url = window.location.href.split("#")[0] + "#" + id;
@@ -117,34 +120,14 @@ export function CardLink({ id, light = false }: { id: string; light?: boolean })
   return (
     <button
       type="button"
+      className={`card-link${done ? " done" : ""}`}
       onClick={copy}
       aria-label="Copy a link to this card"
       title="Copy link"
-      className={`card-link absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-        done
-          ? "opacity-100 bg-terracotta text-white"
-          : light
-            ? "opacity-60 text-white hover:opacity-100 hover:bg-white/15"
-            : "opacity-50 text-muted-foreground hover:opacity-100 hover:bg-black/5 hover:text-terracotta"
-      }`}
+      data-tip={done ? "Link copied" : undefined}
     >
-      <Link2 size={15} />
-      {done && (
-        <span className="card-link-tip absolute right-0 top-full mt-1.5 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-bold text-white">
-          Link copied
-        </span>
-      )}
+      <Link2 />
     </button>
-  );
-}
-
-/** "Text Host" pill used in the header and footer. */
-export function TextHostLink({ className = "", label = "Text Host" }: { className?: string; label?: string }) {
-  return (
-    <a href={HOST_SMS} className={className} aria-label={`Text Grapevine Stays at ${HOST_PHONE}`}>
-      <MessageCircle size={15} />
-      <span>{label}</span>
-    </a>
   );
 }
 
@@ -157,7 +140,7 @@ function collectEntries(): Entry[] {
   const out: Entry[] = [];
   document.querySelectorAll<HTMLElement>("[data-search-title][id]").forEach(el => {
     const title = el.dataset.searchTitle || "";
-    const text = (el.innerText || "").replace(/\s+/g, " ").trim();
+    const text = (el.textContent || "").replace(/\s+/g, " ").trim();
     out.push({ id: el.id, title, cat: el.dataset.searchCat || "", text, boost: Number(el.dataset.searchBoost || 0) });
   });
   return out;
@@ -192,18 +175,11 @@ function snippet(text: string, words: string[]) {
   return (start > 0 ? "…" : "") + text.slice(start, start + 120) + (text.length > start + 120 ? "…" : "");
 }
 
-export function SearchButton({ onClick, light }: { onClick: () => void; light: boolean }) {
+export function SearchButton({ onClick }: { onClick: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label="Search this guide"
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 h-9 text-sm font-body transition-colors ${
-        light ? "border-white/40 text-white hover:bg-white/15" : "border-border bg-white text-muted-foreground hover:text-terracotta"
-      }`}
-    >
-      <Search size={15} />
-      <span className="hidden sm:inline">Search</span>
+    <button className="nav-search" type="button" aria-label="Search this guide" onClick={onClick}>
+      <Search />
+      <span>Search</span>
     </button>
   );
 }
@@ -266,55 +242,50 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/45 backdrop-blur-sm sm:px-4 sm:pt-[9vh]"
-      onClick={e => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+      className="search"
+      id="search"
       role="dialog"
       aria-modal="true"
       aria-label="Search this guide"
+      onClick={e => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="flex h-full w-full flex-col bg-white sm:h-auto sm:max-h-[78vh] sm:max-w-xl sm:rounded-2xl sm:shadow-2xl overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-border px-4 py-3">
-          <Search size={18} className="text-terracotta flex-shrink-0" />
+      <div className="search-panel">
+        <div className="search-field">
+          <Search />
           <input
             ref={input}
+            type="search"
             value={q}
             onChange={e => setQ(e.target.value)}
             onKeyDown={onKey}
             placeholder="Search WiFi, hot tub, wineries, trails…"
-            className="flex-1 bg-transparent font-body text-base outline-none placeholder:text-muted-foreground"
             aria-label="Search"
             autoComplete="off"
           />
-          <button type="button" onClick={onClose} className="font-body text-sm font-bold text-terracotta">
+          <button type="button" className="search-close" onClick={onClose}>
             Cancel
           </button>
         </div>
-        <div className="overflow-y-auto px-2 py-2">
-          <p className="px-3 pb-1 pt-2 font-body text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
-            {words.length ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Popular"}
-          </p>
+        <div className="search-label">{words.length ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Popular"}</div>
+        <div className="search-results">
           {results.map((e, i) => (
             <button
               key={e.id}
               type="button"
+              className={`search-hit${i === active ? " active" : ""}`}
               onMouseEnter={() => setActive(i)}
               onClick={() => choose(e)}
-              className={`block w-full rounded-xl px-3 py-2.5 text-left transition-colors ${i === active ? "search-active" : ""}`}
             >
-              <span className="block font-body text-[10px] font-bold uppercase tracking-widest text-terracotta">{e.cat}</span>
-              <span className="block font-display text-base font-semibold text-foreground">{e.title}</span>
-              <span className="block font-body text-xs text-muted-foreground">{snippet(e.text.replace(e.title, "").trim(), words)}</span>
+              <span className="search-cat">{e.cat}</span>
+              <b>{e.title}</b>
+              <small>{snippet(e.text.replace(e.title, "").trim(), words)}</small>
             </button>
           ))}
           {words.length > 0 && results.length === 0 && (
-            <p className="px-3 py-6 text-center font-body text-sm text-muted-foreground">
-              No matches. Try another word, or{" "}
-              <a href={HOST_SMS} className="font-bold text-terracotta underline">
-                text your host
-              </a>
-              .
+            <p className="search-empty">
+              No matches. Try another word, or <a href={HOST_SMS}>text your host</a>.
             </p>
           )}
         </div>
@@ -342,7 +313,7 @@ export function useSearchShortcut(open: () => void) {
 /* ─── Home screen + offline ──────────────────────────────────────────────── */
 
 /** Points the page at its own manifest (so "Add to Home Screen" opens this home's guide). */
-export function useAppManifest(name: "casa" | "casita") {
+export function useAppManifest(name: string) {
   useEffect(() => {
     let link = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
     if (!link) {
@@ -353,6 +324,15 @@ export function useAppManifest(name: "casa" | "casita") {
     link.href = `${SITE_ROOT}${name}.webmanifest`;
   }, [name]);
 }
+
+/** True on a phone browser that isn't already running the guide as a home-screen app. */
+export function canSaveToHomeScreen() {
+  if (typeof window === "undefined") return false;
+  const standalone =
+    window.matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
+  return !standalone && /iphone|ipad|ipod|android/i.test(navigator.userAgent);
+}
+export const isIOS = () => typeof navigator !== "undefined" && /iphone|ipad|ipod/i.test(navigator.userAgent);
 
 export function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;

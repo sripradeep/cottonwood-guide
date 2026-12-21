@@ -1,0 +1,523 @@
+/* One layout for both Grapevine guides, matching the Veedu Stays guides:
+ * header, hero, House Essentials card, then the area sections. */
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import {
+  ArrowRight, Car, Clock, Download, ExternalLink, Flame, Home as HomeIcon, Key, MapPin, MessageCircle,
+  Mountain, Navigation, Share, ShoppingBag, Sparkles, Star, Trash2, Utensils, Wifi, Wine, X,
+} from "lucide-react";
+import {
+  CardLink, HOST_PHONE, HOST_SMS, SearchButton, SearchOverlay, canSaveToHomeScreen, copyText, isIOS, slugify,
+  useAppManifest, useHashJump, useRetractingHeader, useSearchShortcut,
+} from "@/components/GuestTools";
+import * as C from "./content";
+
+const NAV: [string, string][] = [
+  ["wine", "Wine Country"],
+  ["daytrips", "Day Trips"],
+  ["outdoors", "Outdoors"],
+  ["antiques", "Antiques"],
+  ["dining", "Dining"],
+  ["tips", "Guest Tips"],
+];
+
+/* ─── Small building blocks ──────────────────────────────────────────────── */
+
+function Photo({ src, label, style }: { src: string; label: string; style?: React.CSSProperties }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="ph" style={style}>
+      <div className="ph-fallback">
+        <MapPin />
+        <div>{label}</div>
+      </div>
+      <img src={src} alt={label} loading="lazy" className={failed ? "failed" : undefined} onError={() => setFailed(true)} />
+    </div>
+  );
+}
+
+function SectionHead({ icon, kicker, title, accent, lede, id }: { icon: ReactNode; kicker?: string; title: string; accent: string; lede?: ReactNode; id?: string }) {
+  return (
+    <div className="section-head" id={id}>
+      {kicker && (
+        <div className="section-kicker">
+          {icon}
+          {kicker}
+        </div>
+      )}
+      <h2>
+        {title} <span className="italic-accent">{accent}</span>
+      </h2>
+      {lede && <p>{lede}</p>}
+      <div className="divider" />
+    </div>
+  );
+}
+
+function TipBox({ title = "Insider Tip", children, id }: { title?: string; children: ReactNode; id?: string }) {
+  return (
+    <div className="tip-box" id={id} data-search-title={id ? title : undefined} data-search-cat={id ? "Tips" : undefined}>
+      <div className="star">
+        <Star />
+      </div>
+      <div>
+        <h4>{title}</h4>
+        <div style={{ color: "var(--muted)", fontSize: ".95rem" }}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function AttractionCard({ a, prefix, cat }: { a: C.Attraction; prefix: string; cat: string }) {
+  const id = `${prefix}-${slugify(a.title)}`;
+  return (
+    <div className="card" id={id} data-search-title={a.title} data-search-cat={cat} style={{ position: "relative" }}>
+      <div style={{ position: "relative" }}>
+        <Photo src={a.img} label={a.title} />
+        <div className="badge">
+          <MapPin />
+          <span>{a.distance}</span>
+        </div>
+      </div>
+      <div className="card-body">
+        <h3>{a.title}</h3>
+        <p>{a.description}</p>
+        {a.facts && (
+          <div style={{ marginBottom: 14 }}>
+            {a.facts.map(([k, v]) => (
+              <p className="meta" key={k} style={{ flex: "none" }}>
+                <b>{k}:</b> {v}
+              </p>
+            ))}
+          </div>
+        )}
+        <div className="tags">
+          {a.tags.map(t => (
+            <span className="tag" key={t}>
+              {t}
+            </span>
+          ))}
+        </div>
+        {a.link && (
+          <a className="learn" href={a.link} target="_blank" rel="noopener noreferrer">
+            Learn more <ExternalLink />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ListCard({ id, cat, title, kicker, children }: { id: string; cat: string; title: string; kicker?: string; children: ReactNode }) {
+  return (
+    <div className="rule-card" id={id} data-search-title={title} data-search-cat={cat}>
+      <CardLink id={id} />
+      {kicker && <span className="kicker">{kicker}</span>}
+      <h4>{title}</h4>
+      {children}
+    </div>
+  );
+}
+
+/* ─── House Essentials card ──────────────────────────────────────────────── */
+
+function QuickCard() {
+  const [copied, setCopied] = useState(false);
+  const [save, setSave] = useState(false);
+  const [help, setHelp] = useState(false);
+  useEffect(() => {
+    setSave(canSaveToHomeScreen() && localStorage.getItem("gv-save-hidden") !== "1");
+  }, []);
+  const copy = () =>
+    copyText(C.WIFI_PASSWORD).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    }, () => undefined);
+  const actions: [string, ReactNode, string, boolean][] = [
+    [C.MAPS_URL, <Navigation key="d" />, "Directions", true],
+    ["#entry", <Key key="e" />, "Entry", false],
+    ["#parking", <Car key="p" />, "Parking", false],
+    ["#howto", <Flame key="h" />, "How-Tos", false],
+    [HOST_SMS, <MessageCircle key="t" />, "Text Host", false],
+  ];
+  return (
+    <section className="quick" id="essentials" aria-label="House essentials">
+      <div className="wrap">
+        <div className="quick-card">
+          <div className="qc-title">
+            <HomeIcon />
+            House Essentials
+          </div>
+          <div className="qc-times">
+            <div>
+              <div className="qc-label">Check-in from</div>
+              <div className="qc-value">{C.CHECKIN}</div>
+            </div>
+            <div className="qc-sep" />
+            <div>
+              <div className="qc-label">Check-out by</div>
+              <div className="qc-value">{C.CHECKOUT}</div>
+            </div>
+          </div>
+          <div className="qc-wifi">
+            <div className="ico">
+              <Wifi />
+            </div>
+            <div className="qc-wifi-text">
+              <div className="qc-label">WiFi · {C.WIFI_NETWORK}</div>
+              <code>{C.WIFI_PASSWORD}</code>
+            </div>
+            <button className={`qc-copy${copied ? " done" : ""}`} type="button" onClick={copy}>
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
+          <div className="qc-actions">
+            {actions.map(([href, icon, label, ext]) => (
+              <a key={label} href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <span className="ico">{icon}</span>
+                {label}
+              </a>
+            ))}
+          </div>
+          {save && (
+            <div className="qc-save">
+              <button className="qc-save-btn" type="button" onClick={() => setHelp(h => !h)}>
+                <Download />
+                Save this guide to your home screen
+              </button>
+              <button
+                className="qc-save-close"
+                type="button"
+                aria-label="Hide this tip"
+                onClick={() => {
+                  localStorage.setItem("gv-save-hidden", "1");
+                  setSave(false);
+                }}
+              >
+                <X size={18} />
+              </button>
+              {help && (
+                <div className="qc-save-help">
+                  {isIOS() ? (
+                    <p>
+                      Tap <b>Share</b> <Share className="inline" /> in your browser, then <b>Add to Home Screen</b>.
+                    </p>
+                  ) : (
+                    <p>
+                      Open your browser menu <b>&#8942;</b>, then tap <b>Add to Home screen</b> or <b>Install app</b>.
+                    </p>
+                  )}
+                  <p>The guide then opens like an app and works without a signal.</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Page ───────────────────────────────────────────────────────────────── */
+
+export default function GuidePage({ home }: { home: C.Home }) {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const headerHidden = useRetractingHeader();
+  useSearchShortcut(openSearch);
+  useHashJump();
+  useAppManifest(home.key);
+  useEffect(() => {
+    document.title = home.docTitle;
+  }, [home.docTitle]);
+
+  return (
+    <div className="guide">
+      <header className={`nav${headerHidden ? " nav-hidden" : ""}`}>
+        <div className="wrap">
+          <a className="brand" href="#stay">
+            <img className="brand-logo" src={C.LOGO} alt="" />
+            {home.name}
+          </a>
+          <SearchButton onClick={openSearch} />
+          <nav className="navlinks">
+            <a className="home-link active" href="#stay">
+              Your Stay
+            </a>
+            {NAV.map(([id, label]) => (
+              <a key={id} href={`#${id}`}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <section className="hero" style={{ ["--hero-img" as string]: `url("${C.HERO_IMG}")` }}>
+        <div className="hero-inner">
+          <div className="hero-badge">{C.ADDRESS}</div>
+          <h1>
+            Your Verde Valley <span className="italic-accent">Basecamp</span>
+          </h1>
+          <p className="lede">Wine country, red rocks, ghost towns, and the Verde River — all within reach from your doorstep.</p>
+          <a className="btn" href="#stay">
+            <ArrowRight />
+            Explore Your Guide
+          </a>
+        </div>
+      </section>
+
+      <QuickCard />
+
+      {/* ── Your stay ── */}
+      <section id="stay" className="section">
+        <div className="wrap">
+          <SectionHead icon={<HomeIcon />} kicker="Your Home" title="About" accent={home.name} lede={home.tagline} />
+          <div className="photo-grid">
+            {home.photos.map(([src, label]) => (
+              <Photo key={src} src={src} label={label} />
+            ))}
+          </div>
+          <p style={{ maxWidth: 760, margin: "0 auto 32px", color: "var(--ink)" }}>{home.overview}</p>
+          <div className="stat-grid">
+            {home.stats.map(([l, v]) => (
+              <div className="stat-box" key={l}>
+                <div className="label">{l}</div>
+                <div className="value">{v}</div>
+              </div>
+            ))}
+          </div>
+          <div className="info-card" id="entry" data-search-title="WiFi, Check-in & Entry" data-search-cat="Your Stay" data-search-boost="3">
+            <div className="row">
+              <b>WiFi Network:</b> <code>{C.WIFI_NETWORK}</code>
+            </div>
+            <div className="row">
+              <b>WiFi Password:</b> <code>{C.WIFI_PASSWORD}</code>
+            </div>
+            <div className="row">
+              <b>Check-in:</b> {C.CHECKIN} &nbsp;·&nbsp; <b>Check-out:</b> {C.CHECKOUT}
+            </div>
+            <div className="row">
+              <b>Entry:</b> {C.ENTRY}
+            </div>
+            {home.bookAgain && (
+              <div className="row">
+                <b>Book again:</b>{" "}
+                <a href={home.bookAgain} target="_blank" rel="noopener noreferrer">
+                  View on Airbnb
+                </a>
+              </div>
+            )}
+          </div>
+          <div className="amenities-box" id="amenities" style={{ marginBottom: 24 }} data-search-title="Amenities" data-search-cat="Your Stay">
+            <h4>Amenities Highlights</h4>
+            <ul className="amenities-list">
+              {home.amenities.map(a => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="parking-box" id="parking" style={{ marginBottom: 40 }} data-search-title="Parking" data-search-cat="Your Stay" data-search-boost="2">
+            <div className="parking-spot">P</div>
+            <p>
+              <b>Parking:</b> Two dedicated parking spots are on the property. Please use the white-outlined spaces at the top of
+              the driveway, as shown in the diagram.
+            </p>
+            <div className="parking-img">
+              <img src={C.PARKING_IMG} alt="Parking diagram for 609 W Fir St: two spots at the top of the driveway" loading="lazy" />
+            </div>
+          </div>
+
+          <div className="section-head" id="howto" style={{ marginBottom: 24 }}>
+            <h3 style={{ fontSize: "1.3rem" }}>Around the House</h3>
+            <p>Quick how-tos for the things guests ask about most.</p>
+          </div>
+          <div className="howto-grid">
+            {C.HOWTOS.map(h => {
+              const id = "howto-" + slugify(h.title);
+              return (
+                <div className={`howto-card${h.wide ? " wide" : ""}`} id={id} key={id} data-search-title={h.title} data-search-cat="Around the House" data-search-boost="2">
+                  <CardLink id={id} />
+                  <h4>
+                    <span className="ico">{h.icon === "trash" ? <Trash2 /> : <Flame />}</span>
+                    {h.title}
+                  </h4>
+                  {h.intro && <p>{h.intro}</p>}
+                  {h.steps && (
+                    <ol className="steps">
+                      {h.steps.map((s, i) => (
+                        <li key={i}>{s}</li>
+                      ))}
+                    </ol>
+                  )}
+                  {h.alert && <div className="howto-alert">{h.alert}</div>}
+                  {h.note && <p>{h.note}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Wine country ── */}
+      <section id="wine" className="section alt">
+        <div className="wrap">
+          <SectionHead icon={<Wine />} kicker="Sip & Savor" title="Verde Valley" accent="Wine Country" lede="A dozen tasting rooms, all a short walk apart in Old Town." />
+          <p style={{ maxWidth: 760, margin: "0 auto 28px", color: "var(--muted)", textAlign: "center" }}>{C.WINE_INTRO}</p>
+          <TipBox>
+            {C.WINE_TIP}
+            <div className="tip-links">
+              {C.WINE_LINKS.map(([label, href]) => (
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+                  {label} <ExternalLink />
+                </a>
+              ))}
+            </div>
+          </TipBox>
+          <div className="rules-grid">
+            {C.WINERIES.map(w => (
+              <ListCard key={w.name} id={"wine-" + slugify(w.name)} cat="Wine Country" title={w.name}>
+                <p className="meta">
+                  <MapPin />
+                  {w.address}
+                </p>
+                <p className="meta">
+                  <Clock />
+                  {w.hours}
+                </p>
+                {w.note && <p className="note">{w.note}</p>}
+              </ListCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Day trips ── */}
+      <section id="daytrips" className="section">
+        <div className="wrap">
+          <SectionHead icon={<MapPin />} kicker="Worth The Drive" title="Day" accent="Trips" lede="Sedona, Jerome, and beyond — world-class destinations within 30 minutes of your front door." />
+          <TipBox title="Sedona Insider Tips" id="sedona-tips">
+            {C.DAYTRIPS_TIP}
+          </TipBox>
+          <div className="card-grid">
+            {C.DAYTRIPS.map(a => (
+              <AttractionCard key={a.title} a={a} prefix="trip" cat="Day Trips" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Outdoors ── */}
+      <section id="outdoors" className="section alt">
+        <div className="wrap">
+          <SectionHead icon={<Mountain />} kicker="Get Outside" title="Verde Valley" accent="Outdoors" lede={C.OUTDOORS_INTRO} />
+          <div className="card-grid" style={{ marginBottom: 24 }}>
+            <AttractionCard a={C.DEAD_HORSE} prefix="outdoors" cat="Outdoors" />
+            {C.OUTDOOR_TIPS.slice(0, 2).map(t => (
+              <ListCard key={t.title} id={"outdoors-" + slugify(t.title)} cat="Outdoors" title={t.title}>
+                <p>{t.body}</p>
+              </ListCard>
+            ))}
+          </div>
+          <div className="rules-grid">
+            {C.OUTDOOR_TIPS.slice(2).map(t => (
+              <ListCard key={t.title} id={"outdoors-" + slugify(t.title)} cat="Outdoors" title={t.title}>
+                <p>{t.body}</p>
+              </ListCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Antiques ── */}
+      <section id="antiques" className="section">
+        <div className="wrap">
+          <SectionHead icon={<ShoppingBag />} kicker="Browse & Buy" title="Antiques &" accent="Shopping" lede="Old Town Cottonwood is a treasure hunter's paradise — rare finds, vintage gems, and local artisan goods." />
+          <p style={{ maxWidth: 760, margin: "0 auto 28px", color: "var(--muted)", textAlign: "center" }}>{C.ANTIQUES_INTRO}</p>
+          <div className="rules-grid">
+            {C.ANTIQUES.map(a => (
+              <ListCard key={a.name} id={"antiques-" + slugify(a.name)} cat="Antiques & Shopping" title={a.name}>
+                <p>{a.desc}</p>
+                <p className="meta">
+                  <MapPin />
+                  {a.addr}
+                </p>
+              </ListCard>
+            ))}
+          </div>
+          <div className="more-link">
+            <a className="btn" href={C.ANTIQUES_LINK} target="_blank" rel="noopener noreferrer">
+              <ExternalLink />
+              Full antiques directory
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Dining ── */}
+      <section id="dining" className="section alt">
+        <div className="wrap">
+          <SectionHead icon={<Utensils />} kicker="Eat & Drink" title="Local" accent="Dining" lede="From farm-to-table bistros to beloved local diners — Old Town's food scene punches well above its size." />
+          {C.DINING_GROUPS.map(g => (
+            <div className="list-group" key={g.title}>
+              <h3>{g.title}</h3>
+              <p>{g.sub}</p>
+              <div className="rules-grid">
+                {g.items.map(d => (
+                  <ListCard key={d.name} id={"dining-" + slugify(d.name)} cat="Dining" title={d.name} kicker={d.type}>
+                    <p>{d.note}</p>
+                  </ListCard>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Guest tips ── */}
+      <section id="tips" className="section">
+        <div className="wrap">
+          <SectionHead icon={<Sparkles />} kicker="Before You Go" title="Guest" accent="Tips" lede="Everything else worth knowing to make the most of your stay in the Verde Valley." />
+          <div className="rules-grid">
+            {C.GUEST_TIPS.map(t => (
+              <ListCard key={t.title} id={"tip-" + slugify(t.title)} cat="Guest Tips" title={t.title}>
+                <p>{t.body}</p>
+              </ListCard>
+            ))}
+          </div>
+          <div className="section-head" id="distances" style={{ margin: "48px auto 0" }} data-search-title="Distance Reference" data-search-cat="Guest Tips">
+            <h3 style={{ fontSize: "1.3rem" }}>Drive Times from the House</h3>
+          </div>
+          <div className="distance-grid" style={{ marginTop: 16 }}>
+            {C.DISTANCES.map(([place, t]) => (
+              <div className="stat-box" key={place}>
+                <div className="label">{place}</div>
+                <div className="value">{t}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div className="wrap">
+          <div className="brand">
+            <img className="brand-logo" src={C.LOGO} alt="" />
+            {home.name}
+          </div>
+          <p>{C.ADDRESS}</p>
+          <p>
+            Questions about your stay? Text us at <a href={HOST_SMS}>{HOST_PHONE}</a> — it's the quickest way to reach us.
+          </p>
+          <p className="legal">
+            An independently published guest guide for {home.name}, Cottonwood, Arizona. Hours, prices, and details for local
+            businesses are approximate and may change — please confirm directly before visiting.
+          </p>
+          <p className="legal">Some local photos courtesy of Wikimedia Commons contributors, used under their respective free licenses.</p>
+        </div>
+      </footer>
+
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+    </div>
+  );
+}
+

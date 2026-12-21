@@ -2,7 +2,7 @@
  * Same-origin requests: network first, fall back to the cached copy when offline.
  * Photos and fonts from other sites: cache first (they never change), capped in size.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "grapevine-guide-" + VERSION;
 const SHELL = "__app_shell__";
 const MAX_EXTERNAL = 160;
