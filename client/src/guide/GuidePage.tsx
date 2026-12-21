@@ -429,6 +429,28 @@ export default function GuidePage({ home }: { home: C.Home }) {
               </ListCard>
             ))}
           </div>
+
+          <div id="hikes" data-search-title="Hiking Guide" data-search-cat="Outdoors" data-search-boost="2" style={{ marginTop: 40 }}>
+            <TipBox title="Before You Hike">{C.HIKE_TIP}</TipBox>
+            {C.HIKE_GROUPS.map(hg => (
+              <div className="list-group" key={hg.title}>
+                <h3>Hikes: {hg.title}</h3>
+                <p>{hg.sub}</p>
+                <div className="rules-grid">
+                  {hg.items.map(h => (
+                    <ListCard key={h.name} id={"hike-" + slugify(h.name)} cat="Hikes" title={h.name} kicker={h.kicker}>
+                      <p>{h.note}</p>
+                      <p className="meta">
+                        <MapPin />
+                        {h.where}
+                      </p>
+                      <p className="note">{h.pass}</p>
+                    </ListCard>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -469,6 +491,12 @@ export default function GuidePage({ home }: { home: C.Home }) {
                 {g.items.map(d => (
                   <ListCard key={d.name} id={"dining-" + slugify(d.name)} cat="Dining" title={d.name} kicker={d.type}>
                     <p>{d.note}</p>
+                    {d.addr && (
+                      <p className="meta">
+                        <MapPin />
+                        {d.addr}
+                      </p>
+                    )}
                   </ListCard>
                 ))}
               </div>
