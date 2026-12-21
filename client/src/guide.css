@@ -466,3 +466,78 @@ footer .brand-logo{background:#F3F4EF;object-fit:cover;}
   .nav-search span{display:none;}
   .nav .brand{font-size:1rem;}
 }
+
+/* Driving map: same card as the Veedu walking map */
+/* ---------- WALKING MAP CARD ---------- */
+.walk-map{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 26px;margin:0 0 40px;
+}
+.walk-map-head{display:flex;gap:16px;align-items:center;}
+.walk-map-ico{width:52px;height:52px;border-radius:50%;background:var(--tag-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.walk-map-ico svg{width:24px;height:24px;}
+.walk-map-text{flex:1;min-width:0;}
+.walk-map-text h4{font-size:1.1rem;margin-bottom:4px;}
+.walk-map-text p{margin:0;color:var(--muted);font-size:.93rem;}
+/* filter chips: one swipeable row */
+.wm-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -26px 14px;padding:0 26px;}
+.wm-chips::-webkit-scrollbar{display:none;}
+.wm-chip{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex-shrink:0;cursor:pointer;
+  font:600 .82rem/1 inherit;font-family:inherit;color:var(--ink);background:var(--bg-soft);
+  border:1px solid var(--border);border-radius:999px;padding:8px 13px;transition:.15s;
+}
+.wm-chip i{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.wm-chip span{color:var(--muted);font-weight:500;}
+.wm-chip:hover{border-color:var(--accent);}
+.wm-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.wm-chip.active span{color:rgba(255,255,255,.8);}
+/* map */
+.wm-map-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);}
+.wm-map{height:460px;background:var(--bg-soft);font-family:inherit;z-index:0;}
+.wm-hint{
+  display:none;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:500;pointer-events:none;
+  background:rgba(15,25,20,.78);color:#fff;font-size:.78rem;font-weight:600;padding:7px 13px;border-radius:999px;white-space:nowrap;
+}
+.wm-locked .wm-hint{display:block;}
+.wm-pin span{display:block;width:18px;height:18px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);}
+.wm-home{
+  width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;border:3px solid #fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex !important;align-items:center;justify-content:center;
+}
+.wm-home svg{width:18px;height:18px;}
+.wm-pop h5{font-size:1rem;margin:0 0 2px;font-family:inherit;}
+.wm-pop-cat{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;}
+.wm-pop-walk{font-size:.8rem;font-weight:600;color:var(--accent-dark);margin-bottom:6px;}
+.wm-pop p{margin:0 0 8px !important;color:var(--muted);font-size:.85rem;line-height:1.45;}
+.leaflet-container .wm-pop a{font-weight:700;font-size:.85rem;color:var(--accent);}
+.leaflet-container .wm-pop a:hover{color:var(--accent-dark);}
+.leaflet-popup-content{margin:14px 16px;}
+.leaflet-container a.leaflet-popup-close-button{top:4px;right:4px;}
+/* list, sorted by walking time */
+.wm-list{list-style:none;margin:14px 0 0;padding:0;max-height:340px;overflow-y:auto;border-top:1px solid var(--border);}
+.wm-list li{border-bottom:1px solid var(--border);}
+.wm-list button{
+  display:flex;align-items:center;gap:12px;width:100%;padding:11px 4px;background:none;border:0;cursor:pointer;
+  text-align:left;font-family:inherit;color:var(--ink);
+}
+.wm-list button:hover{background:var(--bg-soft);}
+.wm-list i{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.wm-name{flex:1;min-width:0;font-weight:600;font-size:.93rem;}
+.wm-name small,.wm-walk small{display:block;font-weight:500;font-size:.78rem;color:var(--muted);}
+.wm-long{
+  display:inline-block;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:#8A5A12;background:#FBEFD5;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px;
+}
+.wm-note{margin:10px 0 0;font-size:.78rem;color:var(--muted);}
+.wm-walk{text-align:right;font-weight:700;font-size:.9rem;color:var(--accent-dark);white-space:nowrap;}
+@media(max-width:600px){
+  .walk-map{padding:18px;}
+  .walk-map-head{align-items:flex-start;gap:12px;}
+  .walk-map-ico{width:40px;height:40px;}
+  .walk-map-ico svg{width:20px;height:20px;}
+  .wm-chips{margin:14px -18px 12px;padding:0 18px;}
+  .wm-map-wrap{margin:0 -6px;}
+  .wm-map{height:380px;}
+}
+
