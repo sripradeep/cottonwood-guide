@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Wine, MapPin, Utensils, Mountain, ShoppingBag, Train, Landmark,
   Star, Phone, Clock, ExternalLink, ChevronDown, Menu, X, Home as HomeIcon,
   Droplets, TreePine
 } from "lucide-react";
+import {
+  CardLink, HOST_PHONE, HOST_SMS, SearchButton, SearchOverlay, TextHostLink, slugify,
+  useAppManifest, useHashJump, useRetractingHeader, useSearchShortcut,
+} from "@/components/GuestTools";
+import { HouseGuide, PRACTICAL_TIPS } from "@/components/PracticalInfo";
 
 /* ─── Asset URLs ─────────────────────────────────────────────────────────── */
 const P = (typeof window !== "undefined" && window.location.hostname.endsWith(".github.io")) ? "/cottonwood-guide/" : "/";
@@ -93,8 +98,9 @@ function AttractionCard({
 }: {
   img: string; title: string; distance?: string; description: string; tags?: string[]; link?: string;
 }) {
+  const id = "trip-" + slugify(title);
   return (
-    <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-border card-hover group">
+    <div id={id} data-search-title={title} data-search-cat="Day Trips" className="bg-white rounded-xl overflow-hidden shadow-sm border border-border card-hover group">
       <div className="relative h-52 overflow-hidden">
         <img src={img} alt={title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
         {distance && (
@@ -103,8 +109,9 @@ function AttractionCard({
           </div>
         )}
       </div>
-      <div className="p-5">
-        <h3 className="font-display text-xl font-semibold text-foreground mb-2">{title}</h3>
+      <div className="relative p-5">
+        <CardLink id={id} />
+        <h3 className="font-display text-xl font-semibold text-foreground mb-2 pr-8">{title}</h3>
         <p className="font-body text-sm text-muted-foreground leading-relaxed mb-3">{description}</p>
         {tags && (
           <div className="flex flex-wrap gap-1 mb-3">
@@ -149,8 +156,10 @@ function WineryCard({ name, address, hours, note }: { name: string; address: str
 
 /* ─── Dining card ────────────────────────────────────────────────────────── */
 function DiningCard({ name, type, note }: { name: string; type: string; note: string }) {
+  const id = "dining-" + slugify(name);
   return (
-    <div className="flex items-start gap-3 py-4 border-b border-border last:border-0">
+    <div id={id} data-search-title={name} data-search-cat="Dining" className="relative flex items-start gap-3 py-4 pr-10 border-b border-border last:border-0">
+      <CardLink id={id} />
       <div className="w-8 h-8 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0">
         <Utensils size={14} className="text-sage" />
       </div>
@@ -164,13 +173,15 @@ function DiningCard({ name, type, note }: { name: string; type: string; note: st
 }
 
 /* ─── Tip card ───────────────────────────────────────────────────────────── */
-function TipCard({ icon: Icon, title, body }: { icon: React.ElementType; title: string; body: string }) {
+function TipCard({ icon: Icon, title, body, cat = "Guest Tips" }: { icon: React.ElementType; title: string; body: React.ReactNode; cat?: string }) {
+  const id = "tip-" + slugify(title);
   return (
-    <div className="bg-white rounded-xl border border-border p-6 card-hover">
+    <div id={id} data-search-title={title} data-search-cat={cat} className="relative bg-white rounded-xl border border-border p-6 card-hover">
+      <CardLink id={id} />
       <div className="w-10 h-10 rounded-full bg-terracotta/10 flex items-center justify-center mb-4">
         <Icon size={18} className="text-terracotta" />
       </div>
-      <h4 className="font-display text-lg font-semibold text-foreground mb-2">{title}</h4>
+      <h4 className="font-display text-lg font-semibold text-foreground mb-2 pr-8">{title}</h4>
       <p className="font-body text-sm text-muted-foreground leading-relaxed">{body}</p>
     </div>
   );
@@ -205,6 +216,13 @@ export default function Casita() {
     return () => observers.forEach(o => o.disconnect());
   }, []);
 
+  const [searchOpen, setSearchOpen] = useState(false);
+  const openSearch = useCallback(() => { setMenuOpen(false); setSearchOpen(true); }, []);
+  const headerHidden = useRetractingHeader(menuOpen);
+  useSearchShortcut(openSearch);
+  useHashJump();
+  useAppManifest("casita");
+
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
@@ -214,7 +232,7 @@ export default function Casita() {
     <div className="min-h-screen bg-cream font-body">
 
       {/* ── Sticky Nav ── */}
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      <header className={`site-header fixed top-0 left-0 right-0 z-50 ${headerHidden ? "header-hidden" : ""} ${
         scrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}>
         <div className="container flex items-center justify-between h-16">
@@ -223,10 +241,10 @@ export default function Casita() {
           </button>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {NAV_ITEMS.map(({ id, label }) => (
               <button key={id} onClick={() => scrollTo(id)}
-                className={`font-body text-sm px-3 py-1.5 rounded-full transition-all ${
+                className={`font-body text-sm px-2.5 xl:px-3 py-1.5 rounded-full transition-all whitespace-nowrap ${
                   activeSection === id
                     ? "bg-terracotta text-white"
                     : scrolled
@@ -238,25 +256,35 @@ export default function Casita() {
             ))}
           </nav>
 
-          {/* Mobile menu toggle */}
-          <button className={`md:hidden transition-colors ${scrolled ? "text-foreground" : "text-white"}`}
-            onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <div className="flex items-center gap-2">
+            <SearchButton light={!scrolled && !menuOpen} onClick={openSearch} />
+            <TextHostLink className="text-host-pill" />
+            {/* Mobile menu toggle */}
+            <button className={`lg:hidden ml-1 transition-colors ${scrolled || menuOpen ? "text-foreground" : "text-white"}`}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen(!menuOpen)}>
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="md:hidden bg-white border-t border-border shadow-lg">
+          <div className="lg:hidden bg-white border-t border-border shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
             {NAV_ITEMS.map(({ id, label }) => (
               <button key={id} onClick={() => scrollTo(id)}
                 className="w-full text-left px-6 py-3 font-body text-sm text-foreground hover:bg-sand hover:text-terracotta transition-colors border-b border-border/50 last:border-0">
                 {label}
               </button>
             ))}
+            <a href={HOST_SMS} className="block px-6 py-3 font-body text-sm font-bold text-terracotta hover:bg-sand">
+              Text your host · {HOST_PHONE}
+            </a>
           </div>
         )}
       </header>
+
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {/* ── Hero ── */}
       <div className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
@@ -317,7 +345,8 @@ export default function Casita() {
                 </div>
               ))}
             </div>
-            <div className="bg-terracotta/5 border border-terracotta/20 rounded-xl p-4 space-y-2">
+            <div id="wifi" data-search-title="WiFi, Check-in & Entry" data-search-cat="Your Home" data-search-boost="3" className="relative bg-terracotta/5 border border-terracotta/20 rounded-xl p-4 pr-12 space-y-2">
+              <CardLink id="wifi" />
               <p className="font-body text-sm text-foreground">
                 <strong className="text-terracotta">WiFi Network:</strong> FirStreet_WiFi
               </p>
@@ -374,7 +403,8 @@ export default function Casita() {
         </div>
 
         {/* Parking Diagram */}
-        <div className="mt-12 bg-sand rounded-2xl border border-border p-6">
+        <div id="parking" data-search-title="Parking" data-search-cat="Your Home" data-search-boost="2" className="relative mt-12 bg-sand rounded-2xl border border-border p-6">
+          <CardLink id="parking" />
           <h3 className="font-display text-xl font-semibold text-foreground mb-2">Parking</h3>
           <p className="font-body text-sm text-muted-foreground mb-4">
             Two dedicated parking spots are available on the property. Please use the white-outlined spaces at the top of the driveway as shown in the diagram below.
@@ -384,6 +414,8 @@ export default function Casita() {
           </div>
           <p className="font-body text-xs text-muted-foreground text-center mt-2 italic">Your two dedicated spots are the white-outlined spaces at the top of the driveway.</p>
         </div>
+
+        <HouseGuide />
       </Section>
 
       {/* ── Wine Country ── */}
@@ -416,13 +448,14 @@ export default function Casita() {
               { name: "Tantrum Wines", address: "918 N Main St, Suite C", hours: "Call for hours: 928-634-2266", note: "Boutique local favorite" },
               { name: "Cellar 433 / Odyssey Cellars", address: "909 N Main St, Cottonwood", hours: "Call for hours: 928-852-4002", note: "Unique blends in Old Town" },
             ].map(w => (
-              <div key={w.name} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-4 card-hover">
+              <div key={w.name} id={"wine-" + slugify(w.name)} data-search-title={w.name} data-search-cat="Wine Country" className="relative bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-4 card-hover">
+                <CardLink id={"wine-" + slugify(w.name)} light />
                 <div className="flex items-start gap-3">
                   <div className="w-7 h-7 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Wine size={13} className="text-gold" />
                   </div>
                   <div>
-                    <h4 className="font-display text-sm font-semibold text-white">{w.name}</h4>
+                    <h4 className="font-display text-sm font-semibold text-white pr-8">{w.name}</h4>
                     <p className="font-body text-xs text-white/60 mt-0.5 flex items-center gap-1"><MapPin size={9} /> {w.address}</p>
                     <p className="font-body text-xs text-white/60 mt-0.5 flex items-center gap-1"><Clock size={9} /> {w.hours}</p>
                     {w.note && <p className="font-body text-xs text-gold/80 mt-1 italic">{w.note}</p>}
@@ -454,7 +487,8 @@ export default function Casita() {
       <Section id="daytrips" className="bg-cream">
         <SectionHeading icon={MapPin} title="Day Trips" subtitle="Sedona, Jerome, and beyond — world-class destinations are all within 30 minutes of your front door." />
 
-        <div className="mb-8 bg-terracotta/8 border border-terracotta/20 rounded-2xl p-5">
+        <div id="sedona-tips" data-search-title="Sedona Insider Tips" data-search-cat="Day Trips" className="relative mb-8 bg-terracotta/8 border border-terracotta/20 rounded-2xl p-5 pr-12">
+          <CardLink id="sedona-tips" />
           <div className="flex items-start gap-3">
             <div className="w-8 h-8 rounded-full bg-terracotta/15 flex items-center justify-center flex-shrink-0 mt-0.5">
               <Star size={15} className="text-terracotta" />
@@ -511,7 +545,7 @@ export default function Casita() {
             </div>
           </div>
           <div>
-            <h3 className="font-display text-2xl font-bold text-foreground mb-3">Dead Horse Ranch State Park</h3>
+            <h3 id="dead-horse-ranch" data-search-title="Dead Horse Ranch State Park" data-search-cat="Outdoors" className="font-display text-2xl font-bold text-foreground mb-3">Dead Horse Ranch State Park</h3>
             <p className="font-body text-muted-foreground leading-relaxed mb-4">
               Just minutes from your door, this 423-acre park along the Verde River offers 20+ miles of trails, canoe and kayak rentals, fishing lagoons, and some of the best bird-watching in Arizona. The riparian corridor is a lush oasis in the desert.
             </p>
@@ -542,7 +576,7 @@ export default function Casita() {
             { icon: Mountain, title: "Local Hikes", body: "Easy strolls: Jail Trail River Walk (near Old Town) and Cliff Rose Trail off Mingus Ave. For adventure: Parsons Trail and The Crack are stunning but strenuous — bring extra water and start early in summer." },
             { icon: Star, title: "Stargazing", body: "Cottonwood's high desert elevation and low light pollution make it a premier stargazing destination. The Verde Canyon Railroad runs Saturday Starlight Adventures, and the Sedona Airport Overlook is spectacular on clear nights." },
             { icon: Train, title: "Verde Canyon Railroad", body: "A 4-hour round-trip scenic train ride through the untouched Verde Canyon — bald eagles, ancient ruins, and 734-ft tunnel. Departs from Clarkdale. Book early; seasonal events sell out weeks in advance." },
-          ].map(tip => <TipCard key={tip.title} {...tip} />)}
+          ].map(tip => <TipCard key={tip.title} cat="Outdoors" {...tip} />)}
         </div>
       </Section>
 
@@ -564,7 +598,8 @@ export default function Casita() {
                 { name: "Larry's Antiques & Things", desc: "A Cottonwood institution — come take home a piece of local history.", addr: "Mon–Sat 10am–5pm, Sun 10am–4pm" },
                 { name: "Green Shed Antiques", desc: "Beloved local shop with a wide variety of vintage goods.", addr: "Old Town Cottonwood" },
               ].map(({ name, desc, addr }) => (
-                <div key={name} className="flex items-start gap-3 py-3 border-b border-border last:border-0">
+                <div key={name} id={"antiques-" + slugify(name)} data-search-title={name} data-search-cat="Antiques & Shopping" className="relative flex items-start gap-3 py-3 pr-10 border-b border-border last:border-0">
+                  <CardLink id={"antiques-" + slugify(name)} />
                   <div className="w-7 h-7 rounded-full bg-terracotta/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <ShoppingBag size={13} className="text-terracotta" />
                   </div>
@@ -630,11 +665,11 @@ export default function Casita() {
             { icon: Mountain, title: "Best Time to Visit", body: "Spring (March–May) and Fall (September–November) offer the most comfortable temperatures. Summers are warm but evenings cool down beautifully at Cottonwood's 3,300 ft elevation. For strenuous hikes like Parsons Trail or The Crack, start early and bring extra water in summer." },
             { icon: Landmark, title: "National Parks Pass", body: "If you plan to visit Tuzigoot and Montezuma Castle, consider an America the Beautiful Annual Pass ($80) — it covers all NPS sites and pays for itself quickly. Fossil Creek requires a free permit (recreation.gov) — book well in advance." },
             { icon: Train, title: "Book the Railroad Early", body: "Verde Canyon Railroad tickets sell out weeks in advance, especially for seasonal events like the Christmas Journey and Uncorked Wine Festival. Book at verdecanyonrr.com. Saturday Starlight Adventures are especially popular." },
-            { icon: Phone, title: "Emergency Contacts", body: "Cottonwood Police: 928-634-4246 · Verde Valley Medical Center: 928-639-6000 · Nearest urgent care: 549 S Main St, Cottonwood. Wildlife note: coyotes, javelina, and rattlesnakes are present in the area — keep a respectful distance." },
+            ...PRACTICAL_TIPS,
           ].map(tip => <TipCard key={tip.title} {...tip} />)}
         </div>
 
-        <div className="bg-white rounded-2xl border border-border p-6">
+        <div id="distances" data-search-title="Distance Reference" data-search-cat="Guest Tips" className="bg-white rounded-2xl border border-border p-6">
           <h3 className="font-display text-xl font-semibold text-foreground mb-4 text-center">Distance Reference</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
@@ -666,6 +701,10 @@ export default function Casita() {
           <p className="font-body text-sm text-white/60 max-w-lg mx-auto leading-relaxed mb-6">
             We hope this guide helps you discover the magic of the Verde Valley. Pour yourself a glass, step outside, and savor every moment.
           </p>
+          <div className="mb-6">
+            <TextHostLink className="text-host-pill" label={`Text your host · ${HOST_PHONE}`} />
+            <p className="font-body text-xs text-white/50 mt-2">Questions about the home? Texting is the quickest way to reach us.</p>
+          </div>
           <div className="flex flex-wrap justify-center gap-4 text-xs font-body text-white/50">
             <a href="https://visitcottonwoodaz.org" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Visit Cottonwood AZ</a>
             <span>·</span>

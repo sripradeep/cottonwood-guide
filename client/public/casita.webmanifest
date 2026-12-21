@@ -1,0 +1,15 @@
+{
+  "name": "Mingus Foothills Casita Guide",
+  "short_name": "Casita Guide",
+  "description": "Guest guide for 609 W Fir St, Cottonwood, AZ: WiFi, house tips, wineries, day trips and dining.",
+  "id": "1casita",
+  "start_url": "1casita",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4ef",
+  "theme_color": "#b44e2e",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
