@@ -169,12 +169,72 @@ export const DEAD_HORSE: Attraction = {
 };
 export const OUTDOOR_TIPS = [
   { title: "Verde River Kayaking", body: "Guided kayak tours are available from Cottonwood. Drift through canyon walls and native wildlife corridors on Arizona's most scenic river. Canoe and kayak rentals are also available at Dead Horse Ranch State Park." },
-  { title: "Local Hikes", body: "Easy strolls: Jail Trail River Walk (near Old Town) and Cliff Rose Trail off Mingus Ave. For adventure: Parsons Trail and The Crack are stunning but strenuous — bring extra water and start early in summer." },
+  { title: "Local Hikes", body: "Easy strolls close to home: the Jail Trail River Walk near Old Town, Cliff Rose Trail off Mingus Ave, and the Dead Horse Ranch lagoon trails. For red rock trails, Mingus Mountain and swimming holes, see the hiking guide below." },
   { title: "Stargazing", body: "Cottonwood's high desert elevation and low light pollution make it a premier stargazing destination. The Verde Canyon Railroad runs Saturday Starlight Adventures, and the Sedona Airport Overlook is spectacular on clear nights." },
   { title: "Verde Canyon Railroad", body: "A 4-hour round-trip scenic train ride through the untouched Verde Canyon — bald eagles, ancient ruins, and a 734-ft tunnel. Departs from Clarkdale. Book early; seasonal events sell out weeks in advance." },
 ];
 
 /* ─── Antiques & shopping ────────────────────────────────────────────────── */
+
+export type Hike = { name: string; kicker: string; where: string; pass: string; note: string };
+export const HIKE_GROUPS: { title: string; sub: string; items: Hike[] }[] = [
+  {
+    title: "Easy & Family",
+    sub: "Short, mostly flat walks — good for kids, grandparents and slow mornings",
+    items: [
+      { name: "Fay Canyon Trail", kicker: "2.1 mi round trip · Easy", where: "Fay Canyon Trailhead, Boynton Pass Rd, West Sedona · ~40 min drive", pass: "Red Rock Pass", note: "One of the best easy canyon walks — nearly flat and partly shaded. A short side path leads to Fay Canyon Arch. Good for kids and dogs." },
+      { name: "Bell Rock & Courthouse Butte Loop", kicker: "3.8 mi loop · Easy–moderate", where: "Courthouse Vista or Bell Rock Vista lots on SR 179 · ~45 min drive", pass: "Red Rock Pass (machines on site)", note: "A mostly level loop around two of Sedona's best-known landmarks; kids love scrambling on Bell Rock's lower ledges. Little shade, so mornings are best." },
+      { name: "Baldwin Loop", kicker: "2–3 mi loop · Easy", where: "Baldwin Trailhead, end of Verde Valley School Rd · ~55 min drive", pass: "Red Rock Pass", note: "A gentle, nearly flat loop around the base of Cathedral Rock with Oak Creek views — the relaxed way to see Cathedral Rock." },
+      { name: "Crescent Moon Picnic Site (Red Rock Crossing)", kicker: "Short creekside walks · Easy", where: "Off Upper Red Rock Loop Rd · ~30 min drive", pass: "Site day-use fee per vehicle (not covered by a Red Rock Pass)", note: "The classic Cathedral Rock reflection view, with shady sycamores and picnic tables along Oak Creek. Great for all ages." },
+      { name: "Red Rock State Park", kicker: "Eagles' Nest Loop 1.5 mi · Easy–moderate", where: "4050 Red Rock Loop Rd, Sedona · ~35 min drive", pass: "State park entry fee (no Red Rock Pass needed)", note: "Family-friendly trails along Oak Creek with Cathedral Rock views, and one of the closest Sedona-area hikes to the house. Open 8 am–5 pm." },
+      { name: "Birthing Cave", kicker: "About 2 mi round trip · Easy", where: "Long Canyon Trailhead, Long Canyon Rd, West Sedona · ~35 min drive", pass: "Check signage at the trailhead", note: "A short walk to a curved alcove with a framed red rock view, with a short scramble at the end. Small lot — arrive early." },
+      { name: "Margs Draw Trail", kicker: "Up to 2 mi each way · Easy", where: "Sombart Lane Trailhead, off SR 179 near Uptown · ~35 min drive", pass: "Red Rock Pass", note: "A gentle, quiet walk through a red rock bowl close to Uptown. Good for kids and dogs." },
+      { name: "Sugarloaf Loop", kicker: "About 2 mi loop · Easy–moderate", where: "Sugarloaf Trailhead, Buena Vista Dr, West Sedona · ~30 min drive", pass: "Red Rock Pass", note: "A short loop with views of Coffee Pot Rock and a quick optional summit. Nice for a sunset walk." },
+      { name: "Bubbling Ponds Preserve", kicker: "0.5–1.8 mi · Easy", where: "Page Springs Rd, Cornville (next to the fish hatchery) · ~25 min drive", pass: "Free", note: "Flat, shady paths along Oak Creek and one of the valley's top birding spots. Pairs well with the Page Springs wineries." },
+      { name: "Tuzigoot Pueblo Trail & Tavasci Marsh Overlook", kicker: "0.3 mi loop, plus the marsh overlook · Easy", where: "Tuzigoot National Monument, Clarkdale", pass: "National monument entrance fee", note: "A short loop through the hilltop pueblo, very close to the house. Check NPS for the current pet policy." },
+      { name: "Crane Petroglyph Heritage Site", kicker: "About 1 mi round trip · Easy", where: "FR 618 near I-17 exit 298, Rimrock · ~50 min drive", pass: "Red Rock Pass", note: "A short walk to more than 1,000 petroglyphs. Open 9 am–4:30 pm (from noon on Wednesdays). Close to the Bell Trail." },
+      { name: "Montezuma Well", kicker: "Short loop · Easy", where: "Off I-17 exit 293, Rimrock · ~45 min drive", pass: "Free (Montezuma Castle nearby has a fee)", note: "A short walk around a spring-fed sinkhole. Montezuma Castle's paved path makes a good second stop on the way home." },
+    ],
+  },
+  {
+    title: "Moderate",
+    sub: "Half-day hikes with some climbing and big views",
+    items: [
+      { name: "Devil's Bridge", kicker: "About 4 mi round trip · Moderate", where: "Mescal Trailhead, Long Canyon Rd, West Sedona · ~35 min drive", pass: "Red Rock Pass · Sedona Shuttle stop", note: "Sedona's largest natural arch. Go early — there's often a line for photos on the bridge, and the final stone steps are steep." },
+      { name: "Boynton Canyon Trail", kicker: "6 mi round trip · Moderate", where: "Boynton Canyon Rd, by the Enchantment Resort entrance · ~35 min drive", pass: "Red Rock Pass", note: "The canyon gets shadier and cooler as it climbs. The short Boynton Vista spur near the start is a nice option for kids." },
+      { name: "Soldier Pass Trail", kicker: "4 mi round trip · Moderate", where: "Soldier Pass Trailhead, West Sedona · ~35 min drive", pass: "Red Rock Pass · Sedona Shuttle stop", note: "Passes Devil's Kitchen sinkhole and the Seven Sacred Pools, then climbs to a cave. The lot has only 14 spaces, so the shuttle is the easy way in." },
+      { name: "Little Horse Trail to Chicken Point", kicker: "About 3.5 mi round trip · Moderate", where: "Little Horse Trailhead, SR 179 · ~40 min drive", pass: "Red Rock Pass · Sedona Shuttle stop", note: "A steady climb to wide slickrock views of Chapel Rock and the Twin Nuns. Little shade, so carry water." },
+      { name: "Doe Mountain", kicker: "About 2.7 mi · Moderate", where: "Doe/Bear Mountain Trailhead, Boynton Pass Rd · ~40 min drive", pass: "Red Rock Pass", note: "Short switchbacks up to a flat mesa with 360° views. Lovely at sunset — bring a headlamp for the walk down." },
+      { name: "Brins Mesa Trail", kicker: "About 3 mi round trip to the rim · Moderate", where: "Jim Thompson / Jordan Road Trailhead, Uptown · ~40 min drive", pass: "Red Rock Pass", note: "A steady climb to an open mesa with wide views; can be linked with Soldier Pass. Little shade." },
+      { name: "Airport Loop Trail", kicker: "3.5 mi loop · Moderate", where: "Airport Saddle Trailhead, Airport Rd · ~30 min drive", pass: "Small free lot (often full); paid lot farther up", note: "Circles Airport Mesa with nonstop views of Sedona. A few narrow ledges, so keep small kids close." },
+      { name: "Huckaby Trail", kicker: "About 6 mi round trip · Moderate", where: "Huckaby Trailhead, Schnebly Hill Rd · ~35 min drive", pass: "Red Rock Pass", note: "Drops to Oak Creek with views of Steamboat Rock. Reaching Midgley Bridge means a creek crossing, so turn around at the creek when the water is high." },
+      { name: "Templeton Trail", kicker: "About 7 mi out and back · Moderate", where: "From the Cathedral Rock, Little Horse or Baldwin trailheads", pass: "Red Rock Pass", note: "Contours around the base of Cathedral Rock to Oak Creek — a good longer alternative to the steep Cathedral Rock climb." },
+      { name: "Bell Trail to The Crack (Wet Beaver Creek)", kicker: "About 7 mi round trip · Moderate", where: "Bell Trailhead, FR 618 near I-17 exit 298 · ~45 min drive", pass: "Free", note: "Ends at a red rock swimming hole on Wet Beaver Creek. Open and sunny, so start early in warm months and bring plenty of water." },
+      { name: "Parsons Trail (Sycamore Canyon)", kicker: "About 8 mi round trip · Moderate", where: "End of Sycamore Canyon Rd (FR 131), past Tuzigoot · ~50 min drive", pass: "Free · last miles are gravel", note: "A shady creekside canyon walk with pools and several creek crossings — plan on wet feet. It can close in monsoon season, so check with the Red Rock Ranger District (928-203-2900)." },
+      { name: "Lime Kiln Trail", kicker: "Out-and-back sections · Easy–moderate", where: "Deer Pass Trailhead (off SR 89A) or Dead Horse Ranch State Park · ~19 min drive", pass: "Free at Deer Pass; park fee from Dead Horse Ranch", note: "Follows a historic wagon road between Dead Horse Ranch and Red Rock State Park. Pick a short section; best fall through spring." },
+      { name: "Woodchute Trail (Mingus Mountain)", kicker: "About 6.7 mi round trip · Moderate", where: "Woodchute Trailhead near Potato Patch Campground, top of Mingus Mountain · ~45 min drive", pass: "Free · high clearance helps on the last stretch", note: "Cool pine forest at about 7,000 ft with big Verde Valley views — the best summer escape from the heat. Expect snow in winter." },
+    ],
+  },
+  {
+    title: "Big Days",
+    sub: "Steep or long — for fit hikers with an early start",
+    items: [
+      { name: "Cathedral Rock Trail", kicker: "1.1 mi round trip · Hard (short, steep)", where: "Cathedral Rock Trailhead, Back O' Beyond Rd · ~40 min drive", pass: "Red Rock Pass · Sedona Shuttle stop", note: "Short but steep, with hands-on scrambling on slickrock and no shade. Good shoes and an early start make it much more enjoyable. The lot is tiny — the shuttle is easiest." },
+      { name: "Mingus Mountain View Point Loop", kicker: "About 4.4 mi loop · Moderate–hard", where: "Mingus Mountain Campground (FR 104 off SR 89A) · ~50 min drive", pass: "Check at the trailhead", note: "Rim views straight down to Jerome and the valley, in tall pines. Best late spring through fall." },
+      { name: "Bear Mountain", kicker: "About 5 mi round trip · Hard", where: "Doe/Bear Mountain Trailhead, Boynton Pass Rd · ~40 min drive", pass: "Red Rock Pass", note: "A steep climb of about 2,000 ft with some scrambling and almost no shade. Best on a cool day with an early start and plenty of water." },
+      { name: "Wilson Mountain", kicker: "About 11 mi round trip · Hard", where: "Midgley Bridge, SR 89A north of Uptown · ~35 min drive", pass: "Red Rock Pass", note: "Sedona's big summit hike, about 2,400 ft of climbing. Allow a full day and lots of water; snow is possible on top in winter." },
+    ],
+  },
+];
+
+export const HIKE_TIP: ReactNode = (
+  <>
+    Most Sedona trailheads need a <strong>Red Rock Pass</strong> (see Guest Tips), and the small lots fill early — arriving
+    before 8 am or taking the free <Ext href="https://sedonashuttle.com">Sedona Shuttle</Ext> makes the day much easier.
+    Carry more water than you think you need, especially from May to September. The West Fork Trail in Oak Creek Canyon is
+    closed through February 2027 after flood damage. Drive times are to each trailhead, without traffic.
+  </>
+);
 
 export const ANTIQUES_INTRO =
   "All of Old Town's antique shops are clustered within a 2-block radius on N Main Street — you can easily browse them all in an afternoon. From Victorian furniture to Native American art, mid-century collectibles to hand-crafted jewelry, there's something for every taste and budget.";
@@ -199,10 +259,10 @@ export const DINING_GROUPS = [
       { name: "Crema Craft Kitchen & Bar", type: "Breakfast / Brunch", note: "Cottonwood's most beloved breakfast spot — expect a line on weekends. Worth every minute." },
       { name: "Old Town Red Rooster Cafe", type: "Lunch / Casual", note: "Charming local cafe perfect for a relaxed lunch in the heart of Old Town." },
       { name: "Nic's Italian Steak & Crab House", type: "Dinner / Upscale", note: "A throwback fine dining experience with exceptional steaks and fresh seafood." },
-      { name: "Whitehouse Wood Fired Grill", type: "Dinner / Wood-Fired", note: "Artisan wood-fired dishes in a warm, rustic setting — a local favorite for dinner." },
-      { name: "Eden", type: "Dinner / Farm-to-Table", note: "Seasonal, locally sourced menu in a beautiful garden setting. One of Cottonwood's most celebrated dining experiences." },
       { name: "Bing's Burger Station", type: "Casual / Burgers", note: "Classic burgers and milkshakes — a Cottonwood institution for a quick, satisfying meal." },
-      { name: "Juanita's Mexican Food", type: "Mexican", note: "Authentic, no-frills Mexican food beloved by locals. Great value and generous portions." },
+      { name: "The White Horse Wood Fired Grill", type: "Steakhouse / Wood-Fired", note: "Wood-fired steaks and Wagyu burgers; the braised ribs get a lot of mentions. On SR 260 at the south end of town.", addr: "1100 S State Route 260, Ste 21, Cottonwood" },
+      { name: "Eden", type: "American Bistro", note: "Neighborhood bistro run by chef Eden Archer, with its own parking. Fish and chips and chicken piccata are often mentioned.", addr: "1750 E Villa Dr, Ste A, Cottonwood · ~7 min drive" },
+      { name: "Juanita's Kitchen (Juanita's Taqueria)", type: "Mexican / Taqueria", note: "Casual taqueria with a salsa bar — carne asada tacos and burritos are the favorites. Open for breakfast.", addr: "611 E State Route 89A, Cottonwood · ~4 min drive" },
     ],
   },
   {
@@ -212,8 +272,7 @@ export const DINING_GROUPS = [
       { name: "Merkin Vineyards Hilltop Trattoria", type: "Wine + Italian", note: "Hilltop views, wood-fired dishes, and exceptional Verde Valley wines. A must-visit experience." },
       { name: "Da Vines Vineyard Bistro", type: "Wine + French Bistro", note: "Elegant French bistro menu paired with handcrafted Page Springs wines. Reservations recommended." },
       { name: "The Tavern Grille", type: "American / Gastropub", note: "A true gem in Old Town — hearty burgers, artisan pizzas, and vibrant salads with a modern touch." },
-      { name: "Aqui Arizona Kitchen & Agave Bar", type: "Southwestern", note: "Creative Southwestern cuisine with an impressive agave spirits selection." },
-      { name: "DA Ranch", type: "Steakhouse / Western", note: "Classic Western steakhouse with hearty cuts and a true Arizona ranch atmosphere." },
+      { name: "Aquí – Arizona Kitchen & Agave Bar", type: "Arizona Kitchen / Agave Bar", note: "Arizona-inspired cooking with a deep mezcal and tequila list. New in Old Town in 2026.", addr: "804 N Main St, Cottonwood" },
       { name: "Adriana's Mexican Food", type: "Mexican", note: "Beloved local Mexican restaurant with authentic flavors and a warm, welcoming atmosphere." },
     ],
   },
@@ -222,12 +281,72 @@ export const DINING_GROUPS = [
     sub: "More places to eat and drink in Old Town — check hours before you go",
     items: [
       { name: "Belfry", type: "Grill / Brewery", note: "791 N Main St, at the south end of Old Town. belfrybrewery.com" },
-      { name: "Colt Grille", type: "Restaurant", note: "On N Main St in Old Town." },
       { name: "Hog Wild BBQ", type: "Barbecue", note: "On N Main St, at the south end of Old Town." },
       { name: "Four 8 Fried Chicken", type: "Fried Chicken", note: "1001 N Main St. four8friedchicken.com" },
       { name: "Old Town Cafe", type: "Cafe", note: "1025 N Main St." },
       { name: "Bocce", type: "Pizza", note: "On N Main St, at the north end of Old Town." },
       { name: "Kactus Kates", type: "Pub", note: "On E Pinal St, just off Main Street." },
+      { name: "Queen B Sushi", type: "Sushi / Japanese", note: "New in 2026 from the Merkin Vineyards team, using produce from Merkin's farms. About 44 seats, so reserve ahead.", addr: "816 N Main St, Cottonwood · ~7 min drive" },
+      { name: "Ay, Chihuahua! Mexican Food", type: "Mexican", note: "Family-owned Old Town spot; tacos and the Mexican pizza are the favorites.", addr: "1028 N Main St, Ste B, Cottonwood · ~7 min drive" },
+    ],
+  },
+  {
+    title: "Around Cottonwood",
+    sub: "Beyond Old Town — Thai, Chinese, Italian, Mexican and classic diners, all within about 10 minutes",
+    items: [
+      { name: "Saverino's Italian-American Kitchen & Raw Bar", type: "Italian / Raw Bar", note: "Opened in 2026 with handmade pastas and an oyster and raw bar. Dinner.", addr: "654 S Main St, Cottonwood · ~6 min drive" },
+      { name: "MAI Thai on Main", type: "Thai", note: "Casual Thai with plenty of vegan and tofu options — pad Thai, green curry and tom yum.", addr: "157 S Main St, Cottonwood · ~7 min drive" },
+      { name: "Thai Palace", type: "Thai", note: "Serving Thai food since 2007; pad Thai and coconut soup are favorites. Takes reservations.", addr: "704 N Balboa St, Cottonwood · ~7 min drive" },
+      { name: "Golden Dragon Chinese Restaurant", type: "Chinese", note: "Long-running Chinese restaurant just east of Safeway.", addr: "1675 E Cottonwood St, Ste N, Cottonwood · ~6 min drive" },
+      { name: "Las Salsitas", type: "Mexican / Tex-Mex", note: "Tex-Mex and Southwestern on South Main, open from breakfast.", addr: "202 N Main St, Cottonwood · ~8 min drive" },
+      { name: "Plaza Bonita Family Mexican Restaurant", type: "Mexican", note: "Family Mexican restaurant since 2003, with a full bar and daily happy hour.", addr: "991 S Main St, Cottonwood · ~7 min drive" },
+      { name: "Calavera Bar & Grill", type: "Bar & Grill", note: "Bar and grill on South Main Street.", addr: "747 S Main St, Cottonwood · ~6 min drive" },
+      { name: "Vinnie's New York Pizzeria", type: "Pizza", note: "Inexpensive New York-style pizza, with delivery.", addr: "516 E State Route 89A, Ste 101, Cottonwood · ~4 min drive" },
+      { name: "Annie's", type: "Breakfast / Diner", note: "Classic breakfast diner — biscuits and gravy and corned beef hash.", addr: "660 E Mingus Ave, Cottonwood · ~6 min drive" },
+    ],
+  },
+  {
+    title: "Sweet Treats",
+    sub: "Chocolate and ice cream",
+    items: [
+      { name: "Gayle's Chocolates", type: "Chocolate Shop", note: "Handmade chocolates, made in Cottonwood since 1979.", addr: "541 N Main St, Cottonwood · ~8 min drive" },
+      { name: "Lolita's Neveria", type: "Mexican Ice Cream", note: "Traditional Mexican frozen desserts and paletas.", addr: "210 N Main St, Cottonwood · ~8 min drive" },
+    ],
+  },
+  {
+    title: "Jerome & Clarkdale",
+    sub: "Up the hill in Jerome (about 20 minutes) and down in Clarkdale",
+    items: [
+      { name: "The Clinkscale", type: "Modern American", note: "In an 1899 building on Jerome's Main Street, with a small hotel and bar. Breakfast, lunch and dinner.", addr: "309 Main St, Jerome · ~19 min drive" },
+      { name: "Haunted Hamburger", type: "Burgers", note: "Long-running Jerome burger spot with a dog-friendly patio and big valley views.", addr: "410 N Clark St, Jerome · ~19 min drive" },
+      { name: "The Haunted Pizano", type: "Pizza / Italian", note: "Stone-fired pizza and pasta from the Haunted Hamburger owners. Reservations recommended.", addr: "111 Main St, Jerome · ~19 min drive" },
+      { name: "Bobby D's BBQ", type: "BBQ", note: "Ribs and brisket in the historic English Kitchen building, with outdoor seating and views.", addr: "119 E Jerome Ave, Jerome" },
+      { name: "Vaqueros Grill & Cantina", type: "Mexican / Southwestern", note: "Small Mexican and Southwestern spot on Jerome's Main Street. No reservations.", addr: "363 Main St, Jerome · ~19 min drive" },
+      { name: "Smelter Town Brewery", type: "Brewpub", note: "Small brewery on Clarkdale's historic Main Street. Opens mid-afternoon.", addr: "921 Main St, Ste A, Clarkdale · ~10 min drive" },
+    ],
+  },
+  {
+    title: "Page Springs & Camp Verde",
+    sub: "Creekside wine-country dining and small-town Camp Verde",
+    items: [
+      { name: "Up the Creek Bistro & Wine Bar", type: "Bistro / Wine Bar", note: "Creekside bistro in the Page Springs wine area. Takes reservations; closed Monday and Tuesday.", addr: "1975 N Page Springs Rd, Cornville · ~20 min drive" },
+      { name: "Page Springs Cellars", type: "Winery + Bistro", note: "Winery on Oak Creek with a bistro menu of pizzas, salads and entrées.", addr: "1500 N Page Springs Rd, Cornville · ~25 min drive" },
+      { name: "Javelina Leap Vineyard, Winery & Bistro", type: "Winery + Bistro", note: "Tastings with charcuterie boards and bistro bites; live music on weekends.", addr: "1565 Page Springs Rd, Cornville · ~25 min drive" },
+      { name: "Moscato Italian Restaurant", type: "Italian", note: "Homemade pasta and sausage in a 1901 building in Camp Verde. Reservations suggested.", addr: "368 S Main St, Camp Verde · ~30 min drive" },
+      { name: "Thanks A Latte", type: "Coffee / Café", note: "Roasts its own coffee, with light breakfast and lunch and a pet-friendly patio. Closed Monday and Tuesday.", addr: "348 S Main St, Camp Verde · ~30 min drive" },
+      { name: "La Casita", type: "Mexican", note: "Local Mexican restaurant just off Camp Verde's Main Street.", addr: "37 W Hollamon St, Camp Verde · ~30 min drive" },
+    ],
+  },
+  {
+    title: "Worth the Drive: Sedona",
+    sub: "A few standouts if you're spending the day in Sedona",
+    items: [
+      { name: "Elote Cafe", type: "Modern Mexican", note: "Chef Jeff Smedstad's modern Mexican dinner menu in Uptown. Reservations recommended.", addr: "350 Jordan Rd, Sedona · ~35 min drive" },
+      { name: "Mariposa Latin Inspired Grill", type: "Latin Grill", note: "Steaks and seafood with some of the best red rock views in West Sedona.", addr: "700 W State Route 89A, Sedona · ~30 min drive" },
+      { name: "Pisa Lisa", type: "Wood-Fired Pizza", note: "Wood-fired pizza, salads and gelato, in West Sedona and the Village of Oak Creek. No reservations.", addr: "2245 W State Route 89A, Sedona · 6657 SR 179, Village of Oak Creek · ~30 min drive" },
+      { name: "Hideaway House", type: "Italian / View Dining", note: "Deck dining with red rock views, just off SR 179 near Uptown.", addr: "231 State Route 179, Sedona · ~30 min drive" },
+      { name: "Red Rock Cafe", type: "Breakfast Café", note: "Breakfast spot in the Village of Oak Creek, next to Clark's Market — known for its cinnamon rolls.", addr: "100 Verde Valley School Rd, Ste 107, Sedona · ~45 min drive" },
+      { name: "Cucina Rustica", type: "Italian / Mediterranean", note: "Italian and Mediterranean dinners at The Collective in the Village of Oak Creek.", addr: "7000 State Route 179, Sedona · ~45 min drive" },
     ],
   },
 ];
