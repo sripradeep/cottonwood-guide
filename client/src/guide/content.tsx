@@ -120,6 +120,7 @@ export const WINERIES = [
   { name: "Burning Tree / Rubrix Wines", address: "1040 N Main St, Cottonwood", hours: "Sun–Thu noon–7pm, Fri–Sat noon–10pm", note: "Small-batch boutique, live music weekends" },
   { name: "Tantrum Wines", address: "918 N Main St, Suite C", hours: "Call for hours: 928-634-2266", note: "Boutique local favorite" },
   { name: "Cellar 433 / Odyssey Cellars", address: "909 N Main St, Cottonwood", hours: "Call for hours: 928-852-4002", note: "Unique blends in Old Town" },
+  { name: "Winery 101", address: "1019 N Main St, Cottonwood", hours: "Check current hours before you go", note: "" },
 ];
 
 /* ─── Day trips ──────────────────────────────────────────────────────────── */
@@ -184,6 +185,7 @@ export const ANTIQUES = [
   { name: "Bohemian Artifacts", desc: "Eclectic bohemian finds and one-of-a-kind vintage pieces.", addr: "725 N Main St · Open 11am–7pm" },
   { name: "Larry's Antiques & Things", desc: "A Cottonwood institution — come take home a piece of local history.", addr: "Mon–Sat 10am–5pm, Sun 10am–4pm" },
   { name: "Green Shed Antiques", desc: "Beloved local shop with a wide variety of vintage goods.", addr: "Old Town Cottonwood" },
+  { name: "Art Glitter", desc: "Art shop just off Main Street.", addr: "N Balboa St, Old Town Cottonwood" },
 ];
 export const ANTIQUES_LINK = "https://visitcottonwoodaz.org/az/old-town/shop/antiques/";
 
@@ -215,12 +217,35 @@ export const DINING_GROUPS = [
       { name: "Adriana's Mexican Food", type: "Mexican", note: "Beloved local Mexican restaurant with authentic flavors and a warm, welcoming atmosphere." },
     ],
   },
+  {
+    title: "More on Main Street",
+    sub: "More places to eat and drink in Old Town — check hours before you go",
+    items: [
+      { name: "Belfry", type: "Grill / Brewery", note: "791 N Main St, at the south end of Old Town. belfrybrewery.com" },
+      { name: "Colt Grille", type: "Restaurant", note: "On N Main St in Old Town." },
+      { name: "Hog Wild BBQ", type: "Barbecue", note: "On N Main St, at the south end of Old Town." },
+      { name: "Four 8 Fried Chicken", type: "Fried Chicken", note: "1001 N Main St. four8friedchicken.com" },
+      { name: "Old Town Cafe", type: "Cafe", note: "1025 N Main St." },
+      { name: "Bocce", type: "Pizza", note: "On N Main St, at the north end of Old Town." },
+      { name: "Kactus Kates", type: "Pub", note: "On E Pinal St, just off Main Street." },
+    ],
+  },
 ];
 
 /* ─── Guest tips ─────────────────────────────────────────────────────────── */
 
 export const GUEST_TIPS: { title: string; body: ReactNode }[] = [
   { title: "Getting Around", body: "A car is recommended for day trips to Sedona and Jerome. Old Town Cottonwood is very walkable — most tasting rooms and restaurants are within a 5-minute stroll of each other." },
+  {
+    title: "Friends or Family Visiting?",
+    body: (
+      <>
+        Old Town has two small hotels within walking distance of the tasting rooms and restaurants:{" "}
+        <Ext href="https://thetavernhotel.com">The Tavern Hotel</Ext> at 904 N Main St, and the{" "}
+        <Ext href="https://ironhorseoldtown.com">Iron Horse Inn</Ext> on N Main St.
+      </>
+    ),
+  },
   {
     title: "Sedona Trailhead Parking & Red Rock Pass",
     body: (

@@ -8,9 +8,10 @@ export const DRIVE_HOME = {"name": "Your home", "address": "609 W Fir St, Cotton
 export const DRIVE_COLORS: Record<string, string> = {
   Wineries: "#8E2C48",
   Restaurants: "#D9502F",
-  Antiques: "#2E7FD1",
+  Shopping: "#2E7FD1",
   Sights: "#7B4FB5",
   Outdoors: "#4E8A1F",
+  Hotels: "#0F766E",
   Essentials: "#475569",
 };
 
@@ -28,6 +29,30 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "id": 0
  },
  {
+  "name": "Art Glitter",
+  "cat": "Shopping",
+  "kind": "Art shop",
+  "address": "N Balboa St, Old Town Cottonwood",
+  "note": "Art shop just off Main Street.",
+  "lat": 34.74577,
+  "lng": -112.02747,
+  "mins": 7,
+  "miles": 2.4,
+  "id": 1
+ },
+ {
+  "name": "Belfry",
+  "cat": "Restaurants",
+  "kind": "Grill / brewery",
+  "address": "791 N Main St, Cottonwood",
+  "note": "Grill and brewery at the south end of Old Town.",
+  "lat": 34.74577,
+  "lng": -112.02656,
+  "mins": 7,
+  "miles": 2.4,
+  "id": 2
+ },
+ {
   "name": "Bing's Burger Station",
   "cat": "Restaurants",
   "kind": "Burgers",
@@ -37,11 +62,11 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02682,
   "mins": 7,
   "miles": 2.4,
-  "id": 1
+  "id": 3
  },
  {
   "name": "J&J Antiques",
-  "cat": "Antiques",
+  "cat": "Shopping",
   "kind": "Antiques",
   "address": "796 N Main St, Cottonwood",
   "note": "Curated antiques and collectibles. 928-202-4495.",
@@ -49,7 +74,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.0272,
   "mins": 7,
   "miles": 2.4,
-  "id": 2
+  "id": 4
  },
  {
   "name": "Cellar 433 / Odyssey Cellars",
@@ -61,7 +86,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02717,
   "mins": 7,
   "miles": 2.5,
-  "id": 3
+  "id": 5
+ },
+ {
+  "name": "Colt Grille",
+  "cat": "Restaurants",
+  "kind": "Restaurant",
+  "address": "N Main St, Old Town Cottonwood",
+  "note": "Restaurant in Old Town.",
+  "lat": 34.74596,
+  "lng": -112.02756,
+  "mins": 7,
+  "miles": 2.5,
+  "id": 6
  },
  {
   "name": "Old Town Red Rooster Cafe",
@@ -73,19 +110,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02703,
   "mins": 7,
   "miles": 2.5,
-  "id": 4
+  "id": 7
  },
  {
-  "name": "Tantrum Wines",
-  "cat": "Wineries",
-  "kind": "Tasting room",
-  "address": "918 N Main St, Suite C, Cottonwood",
-  "note": "Boutique local favorite. Call for hours: 928-634-2266.",
-  "lat": 34.7474,
-  "lng": -112.02745,
+  "name": "Bohemian Artifacts",
+  "cat": "Shopping",
+  "kind": "Vintage",
+  "address": "725 N Main St, Cottonwood",
+  "note": "Eclectic bohemian finds. Open 11am–7pm.",
+  "lat": 34.7444,
+  "lng": -112.02249,
   "mins": 7,
   "miles": 2.6,
-  "id": 5
+  "id": 8
  },
  {
   "name": "Crema Craft Kitchen & Bar",
@@ -97,7 +134,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02702,
   "mins": 7,
   "miles": 2.6,
-  "id": 6
+  "id": 9
+ },
+ {
+  "name": "Four 8 Fried Chicken",
+  "cat": "Restaurants",
+  "kind": "Fried chicken",
+  "address": "1001 N Main St, Cottonwood",
+  "note": "Fried chicken in Old Town.",
+  "lat": 34.74793,
+  "lng": -112.02701,
+  "mins": 7,
+  "miles": 2.6,
+  "id": 10
+ },
+ {
+  "name": "Kactus Kates",
+  "cat": "Restaurants",
+  "kind": "Pub",
+  "address": "E Pinal St, Old Town Cottonwood",
+  "note": "Pub just off Main Street.",
+  "lat": 34.7477,
+  "lng": -112.02704,
+  "mins": 7,
+  "miles": 2.6,
+  "id": 11
  },
  {
   "name": "Nic's Italian Steak & Crab House",
@@ -109,7 +170,43 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02702,
   "mins": 7,
   "miles": 2.6,
-  "id": 7
+  "id": 12
+ },
+ {
+  "name": "Old Town Cafe",
+  "cat": "Restaurants",
+  "kind": "Cafe",
+  "address": "1025 N Main St, Cottonwood",
+  "note": "Cafe in Old Town.",
+  "lat": 34.74867,
+  "lng": -112.02715,
+  "mins": 7,
+  "miles": 2.6,
+  "id": 13
+ },
+ {
+  "name": "Papillon II",
+  "cat": "Shopping",
+  "kind": "Antiques",
+  "address": "1004 N Main St, Cottonwood",
+  "note": "French and European-influenced antiques. 928-649-1649.",
+  "lat": 34.74805,
+  "lng": -112.02737,
+  "mins": 7,
+  "miles": 2.6,
+  "id": 14
+ },
+ {
+  "name": "Tantrum Wines",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "918 N Main St, Suite C, Cottonwood",
+  "note": "Boutique local favorite. Call for hours: 928-634-2266.",
+  "lat": 34.7474,
+  "lng": -112.02745,
+  "mins": 7,
+  "miles": 2.6,
+  "id": 15
  },
  {
   "name": "The Tavern Grille",
@@ -121,43 +218,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02757,
   "mins": 7,
   "miles": 2.6,
-  "id": 8
+  "id": 16
  },
  {
-  "name": "Papillon II",
-  "cat": "Antiques",
-  "kind": "Antiques",
-  "address": "1004 N Main St, Cottonwood",
-  "note": "French and European-influenced antiques. 928-649-1649.",
-  "lat": 34.74805,
-  "lng": -112.02737,
+  "name": "The Tavern Hotel",
+  "cat": "Hotels",
+  "kind": "Hotel",
+  "address": "904 N Main St, Cottonwood",
+  "note": "Small hotel in Old Town, for visiting friends and family.",
+  "lat": 34.74728,
+  "lng": -112.02801,
   "mins": 7,
   "miles": 2.6,
-  "id": 9
+  "id": 17
  },
  {
-  "name": "Bohemian Artifacts",
-  "cat": "Antiques",
-  "kind": "Vintage",
-  "address": "725 N Main St, Cottonwood",
-  "note": "Eclectic bohemian finds. Open 11am–7pm.",
-  "lat": 34.7444,
-  "lng": -112.02249,
-  "mins": 7,
-  "miles": 2.6,
-  "id": 10
- },
- {
-  "name": "Da Vines Vineyard & Bistro",
-  "cat": "Wineries",
-  "kind": "Tasting room + bistro",
-  "address": "705 N Main St, Cottonwood",
-  "note": "French bistro menu with 100% Arizona wine. Reservations recommended.",
-  "lat": 34.74411,
-  "lng": -112.02154,
+  "name": "Bocce",
+  "cat": "Restaurants",
+  "kind": "Pizza",
+  "address": "N Main St, Old Town Cottonwood",
+  "note": "Pizza at the north end of Old Town.",
+  "lat": 34.74956,
+  "lng": -112.02753,
   "mins": 7,
   "miles": 2.7,
-  "id": 11
+  "id": 18
  },
  {
   "name": "Burning Tree / Rubrix Wines",
@@ -169,7 +254,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02735,
   "mins": 7,
   "miles": 2.7,
-  "id": 12
+  "id": 19
+ },
+ {
+  "name": "Da Vines Vineyard & Bistro",
+  "cat": "Wineries",
+  "kind": "Tasting room + bistro",
+  "address": "705 N Main St, Cottonwood",
+  "note": "French bistro menu with 100% Arizona wine. Reservations recommended.",
+  "lat": 34.74411,
+  "lng": -112.02154,
+  "mins": 7,
+  "miles": 2.7,
+  "id": 20
  },
  {
   "name": "Jail Trail River Walk",
@@ -181,7 +278,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02771,
   "mins": 7,
   "miles": 2.7,
-  "id": 13
+  "id": 21
  },
  {
   "name": "Adriana's Mexican Food",
@@ -193,7 +290,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02834,
   "mins": 7,
   "miles": 2.8,
-  "id": 14
+  "id": 22
  },
  {
   "name": "Arizona Stronghold Vineyards",
@@ -205,7 +302,43 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02703,
   "mins": 8,
   "miles": 2.7,
-  "id": 15
+  "id": 23
+ },
+ {
+  "name": "Hog Wild BBQ",
+  "cat": "Restaurants",
+  "kind": "Barbecue",
+  "address": "N Main St, Old Town Cottonwood",
+  "note": "Barbecue at the south end of Old Town.",
+  "lat": 34.74405,
+  "lng": -112.02089,
+  "mins": 8,
+  "miles": 2.7,
+  "id": 24
+ },
+ {
+  "name": "Iron Horse Inn",
+  "cat": "Hotels",
+  "kind": "Inn",
+  "address": "N Main St, Old Town Cottonwood",
+  "note": "Small inn in Old Town, for visiting friends and family.",
+  "lat": 34.74876,
+  "lng": -112.02756,
+  "mins": 8,
+  "miles": 2.7,
+  "id": 25
+ },
+ {
+  "name": "Winery 101",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "1019 N Main St, Cottonwood",
+  "note": "Wine tasting room in Old Town. Check current hours.",
+  "lat": 34.74847,
+  "lng": -112.02703,
+  "mins": 8,
+  "miles": 2.7,
+  "id": 26
  },
  {
   "name": "Merkin Vineyards Hilltop",
@@ -217,7 +350,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02845,
   "mins": 8,
   "miles": 2.9,
-  "id": 16
+  "id": 27
  },
  {
   "name": "Dead Horse Ranch State Park",
@@ -229,7 +362,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.01892,
   "mins": 12,
   "miles": 4.0,
-  "id": 17
+  "id": 28
  },
  {
   "name": "Verde Canyon Railroad",
@@ -241,7 +374,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.057,
   "mins": 12,
   "miles": 5.6,
-  "id": 18
+  "id": 29
  },
  {
   "name": "Blazin' M Ranch",
@@ -253,7 +386,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02444,
   "mins": 13,
   "miles": 4.2,
-  "id": 19
+  "id": 30
  },
  {
   "name": "Tuzigoot National Monument",
@@ -265,7 +398,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02629,
   "mins": 15,
   "miles": 5.6,
-  "id": 20
+  "id": 31
  },
  {
   "name": "Jerome",
@@ -277,7 +410,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11377,
   "mins": 17,
   "miles": 8.9,
-  "id": 21
+  "id": 32
  },
  {
   "name": "Alcantara Vineyards",
@@ -289,7 +422,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.94603,
   "mins": 20,
   "miles": 8.3,
-  "id": 22
+  "id": 33
  },
  {
   "name": "Sedona Airport Overlook",
@@ -301,7 +434,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.77912,
   "mins": 30,
   "miles": 20.2,
-  "id": 23
+  "id": 34
  },
  {
   "name": "Tlaquepaque Arts Village",
@@ -313,7 +446,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76281,
   "mins": 35,
   "miles": 21.1,
-  "id": 24
+  "id": 35
  },
  {
   "name": "Uptown Sedona",
@@ -325,7 +458,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76092,
   "mins": 35,
   "miles": 21.2,
-  "id": 25
+  "id": 36
  },
  {
   "name": "Chapel of the Holy Cross",
@@ -337,6 +470,6 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76676,
   "mins": 40,
   "miles": 24.5,
-  "id": 26
+  "id": 37
  }
 ];
