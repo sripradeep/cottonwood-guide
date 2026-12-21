@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
   ArrowRight, Car, Clock, Download, ExternalLink, Flame, Home as HomeIcon, Key, MapPin, MessageCircle,
-  Mountain, Navigation, Share, ShoppingBag, Sparkles, Star, Trash2, Utensils, Wifi, Wine, X,
+  Map as MapIcon, Mountain, Navigation, Share, ShoppingBag, Sparkles, Star, Trash2, Utensils, Wifi, Wine, X,
 } from "lucide-react";
 import {
   CardLink, HOST_PHONE, HOST_SMS, SearchButton, SearchOverlay, canSaveToHomeScreen, copyText, isIOS, slugify,
   useAppManifest, useHashJump, useRetractingHeader, useSearchShortcut,
 } from "@/components/GuestTools";
 import * as C from "./content";
+import DriveMap from "./DriveMap";
 
 const NAV: [string, string][] = [
   ["wine", "Wine Country"],
@@ -136,6 +137,7 @@ function QuickCard() {
     [C.MAPS_URL, <Navigation key="d" />, "Directions", true],
     ["#entry", <Key key="e" />, "Entry", false],
     ["#parking", <Car key="p" />, "Parking", false],
+    ["#drive-map", <MapIcon key="m" />, "Map", false],
     ["#howto", <Flame key="h" />, "How-Tos", false],
     [HOST_SMS, <MessageCircle key="t" />, "Text Host", false],
   ];
@@ -327,6 +329,8 @@ export default function GuidePage({ home }: { home: C.Home }) {
             </div>
           </div>
 
+          <DriveMap />
+
           <div className="section-head" id="howto" style={{ marginBottom: 24 }}>
             <h3 style={{ fontSize: "1.3rem" }}>Around the House</h3>
             <p>Quick how-tos for the things guests ask about most.</p>
@@ -394,7 +398,7 @@ export default function GuidePage({ home }: { home: C.Home }) {
       {/* ── Day trips ── */}
       <section id="daytrips" className="section">
         <div className="wrap">
-          <SectionHead icon={<MapPin />} kicker="Worth The Drive" title="Day" accent="Trips" lede="Sedona, Jerome, and beyond — world-class destinations within 30 minutes of your front door." />
+          <SectionHead icon={<MapPin />} kicker="Worth The Drive" title="Day" accent="Trips" lede="Sedona, Jerome, and beyond — world-class destinations, most within 40 minutes of your front door." />
           <TipBox title="Sedona Insider Tips" id="sedona-tips">
             {C.DAYTRIPS_TIP}
           </TipBox>

@@ -138,27 +138,27 @@ export const DAYTRIPS_TIP: ReactNode = (
 export type Attraction = { title: string; img: string; distance: string; description: string; tags: string[]; link?: string; facts?: [string, string][] };
 
 export const DAYTRIPS: Attraction[] = [
-  { title: "Sedona Red Rocks", img: SEDONA_IMG, distance: "~20 min", description: "One of the most photographed landscapes on Earth. Hike Cathedral Rock, Bell Rock, or Devil's Bridge. Explore vortex sites, art galleries, and world-class spas. The Sedona Airport Overlook is the best spot for sunset and Milky Way stargazing on clear nights.", tags: ["Hiking", "Vortex Sites", "Galleries", "Stargazing"], link: "https://visitsedona.com" },
-  { title: "Jerome Ghost Town", img: JEROME_IMG, distance: "~20 min", description: "Perched on Cleopatra Hill at 5,000 ft, Jerome was Arizona's wildest copper mining town — largely abandoned when the mines closed, then reborn as a quirky arts community. Don't miss the Jerome Grand Hotel (The Asylum restaurant), the Haunted Hamburger, cobblestone shops, and the Hang Glider Launch overlook for sunset views.", tags: ["Ghost Town", "Art Galleries", "Ghost Tours", "Views"], link: "https://www.visitarizona.com/places/cities/jerome" },
-  { title: "Verde Canyon Railroad", img: RAILROAD_IMG, distance: "~10 min", description: "Board a vintage train in nearby Clarkdale for a 4-hour round-trip through the breathtaking Verde Canyon — past towering red-rock pinnacles, ancient ruins, and a 734-foot tunnel carved through solid rock.", tags: ["Scenic Train", "Wildlife", "Canyon Views"], link: "https://verdecanyonrr.com" },
-  { title: "Tuzigoot National Monument", img: TUZIGOOT_IMG, distance: "~5 min", description: "Walk among the ruins of a 1,000-year-old Sinagua hilltop pueblo with 110 rooms overlooking the Verde River floodplain. One of the best-preserved prehistoric sites in the Southwest.", tags: ["History", "Archaeology", "National Monument"], link: "https://www.nps.gov/tuzi/" },
-  { title: "Alcantara Vineyards", img: WINE_IMG, distance: "~10 min", description: "Nestled along the Verde River, Alcantara is your first stop on the Verde Valley Wine Trail. Enjoy tastings with sweeping vineyard views, picnic grounds, and a serene riverside setting.", tags: ["Winery", "Vineyard Views", "Wine Trail"], link: "https://alcantaravineyard.com" },
-  { title: "Old Town Cottonwood", img: OLD_TOWN_IMG, distance: "~5 min", description: "Stroll the historic Main Street lined with wine tasting rooms, farm-to-table restaurants, boutique shops, and antique stores. The walkable heart of the Verde Valley's social scene.", tags: ["Wine Tasting", "Dining", "Shopping", "Walkable"], link: "https://www.oldtown.org" },
-  { title: "Chapel of the Holy Cross", img: SEDONA_IMG, distance: "~25 min", description: "An architectural marvel built directly into Sedona's red rocks, the Chapel of the Holy Cross offers not only spiritual solace but sweeping panoramic views of the surrounding canyon landscape. Free entry, open daily.", tags: ["Landmark", "Views", "Architecture", "Free Entry"], link: "https://www.chapeloftheholycross.com" },
-  { title: "Tlaquepaque Arts Village", img: TLAQUEPAQUE_IMG, distance: "~25 min", description: "A charming Sedona shopping village modeled on a traditional Mexican village, with art galleries, boutiques, and restaurants. Perfect for finding a unique souvenir or enjoying a leisurely afternoon among fountains and archways.", tags: ["Art Galleries", "Shopping", "Restaurants", "Culture"], link: "https://www.tlaq.com" },
-  { title: "Blazin' M Ranch", img: BLAZIN_M_IMG, distance: "~5 min", description: "A beloved Cottonwood institution for family fun — enjoy a chuckwagon dinner, live Western entertainment, games, and activities in a classic Arizona ranch setting. A great evening out for all ages.", tags: ["Family Fun", "Western Entertainment", "Dinner Show"], link: "https://blazinm.com" },
+  { title: "Sedona Red Rocks", img: SEDONA_IMG, distance: "~35 min", description: "One of the most photographed landscapes on Earth. Hike Cathedral Rock, Bell Rock, or Devil's Bridge. Explore vortex sites, art galleries, and world-class spas. The Sedona Airport Overlook is the best spot for sunset and Milky Way stargazing on clear nights.", tags: ["Hiking", "Vortex Sites", "Galleries", "Stargazing"], link: "https://visitsedona.com" },
+  { title: "Jerome Ghost Town", img: JEROME_IMG, distance: "~17 min", description: "Perched on Cleopatra Hill at 5,000 ft, Jerome was Arizona's wildest copper mining town — largely abandoned when the mines closed, then reborn as a quirky arts community. Don't miss the Jerome Grand Hotel (The Asylum restaurant), the Haunted Hamburger, cobblestone shops, and the Hang Glider Launch overlook for sunset views.", tags: ["Ghost Town", "Art Galleries", "Ghost Tours", "Views"], link: "https://www.visitarizona.com/places/cities/jerome" },
+  { title: "Verde Canyon Railroad", img: RAILROAD_IMG, distance: "~12 min", description: "Board a vintage train in nearby Clarkdale for a 4-hour round-trip through the breathtaking Verde Canyon — past towering red-rock pinnacles, ancient ruins, and a 734-foot tunnel carved through solid rock.", tags: ["Scenic Train", "Wildlife", "Canyon Views"], link: "https://verdecanyonrr.com" },
+  { title: "Tuzigoot National Monument", img: TUZIGOOT_IMG, distance: "~15 min", description: "Walk among the ruins of a 1,000-year-old Sinagua hilltop pueblo with 110 rooms overlooking the Verde River floodplain. One of the best-preserved prehistoric sites in the Southwest.", tags: ["History", "Archaeology", "National Monument"], link: "https://www.nps.gov/tuzi/" },
+  { title: "Alcantara Vineyards", img: WINE_IMG, distance: "~20 min", description: "Nestled along the Verde River, Alcantara is your first stop on the Verde Valley Wine Trail. Enjoy tastings with sweeping vineyard views, picnic grounds, and a serene riverside setting.", tags: ["Winery", "Vineyard Views", "Wine Trail"], link: "https://alcantaravineyard.com" },
+  { title: "Old Town Cottonwood", img: OLD_TOWN_IMG, distance: "~7 min", description: "Stroll the historic Main Street lined with wine tasting rooms, farm-to-table restaurants, boutique shops, and antique stores. The walkable heart of the Verde Valley's social scene.", tags: ["Wine Tasting", "Dining", "Shopping", "Walkable"], link: "https://www.oldtown.org" },
+  { title: "Chapel of the Holy Cross", img: SEDONA_IMG, distance: "~40 min", description: "An architectural marvel built directly into Sedona's red rocks, the Chapel of the Holy Cross offers not only spiritual solace but sweeping panoramic views of the surrounding canyon landscape. Free entry, open daily.", tags: ["Landmark", "Views", "Architecture", "Free Entry"], link: "https://www.chapeloftheholycross.com" },
+  { title: "Tlaquepaque Arts Village", img: TLAQUEPAQUE_IMG, distance: "~35 min", description: "A charming Sedona shopping village modeled on a traditional Mexican village, with art galleries, boutiques, and restaurants. Perfect for finding a unique souvenir or enjoying a leisurely afternoon among fountains and archways.", tags: ["Art Galleries", "Shopping", "Restaurants", "Culture"], link: "https://www.tlaq.com" },
+  { title: "Blazin' M Ranch", img: BLAZIN_M_IMG, distance: "~13 min", description: "A beloved Cottonwood institution for family fun — enjoy a chuckwagon dinner, live Western entertainment, games, and activities in a classic Arizona ranch setting. A great evening out for all ages.", tags: ["Family Fun", "Western Entertainment", "Dinner Show"], link: "https://blazinm.com" },
 ];
 
 /* ─── Outdoors ───────────────────────────────────────────────────────────── */
 
 export const OUTDOORS_INTRO =
-  "The Verde Valley is your playground — hiking, kayaking, birding, and stargazing, most of it within a few minutes of the house.";
+  "The Verde Valley is your playground — hiking, kayaking, birding, and stargazing, most of it within about 15 minutes of the house.";
 export const DEAD_HORSE: Attraction = {
   title: "Dead Horse Ranch State Park",
   img: DEAD_HORSE_IMG,
-  distance: "~5 min",
+  distance: "~12 min",
   description:
-    "Just minutes from your door, this 423-acre park along the Verde River offers 20+ miles of trails, canoe and kayak rentals, fishing lagoons, and some of the best bird-watching in Arizona. The riparian corridor is a lush oasis in the desert.",
+    "About 12 minutes from your door, this 423-acre park along the Verde River offers 20+ miles of trails, canoe and kayak rentals, fishing lagoons, and some of the best bird-watching in Arizona. The riparian corridor is a lush oasis in the desert.",
   tags: ["Trails", "Kayaking", "Birding", "Camping"],
   facts: [
     ["Hours", "Summer 6am–8pm · Fall/Winter 7am–6pm"],
@@ -270,12 +270,12 @@ export const GUEST_TIPS: { title: string; body: ReactNode }[] = [
 ];
 
 export const DISTANCES: [string, string][] = [
-  ["Old Town Cottonwood", "~5 min"],
-  ["Tuzigoot Monument", "~5 min"],
-  ["Dead Horse Ranch", "~5 min"],
-  ["Verde Canyon Railroad", "~10 min"],
-  ["Sedona", "~20 min"],
-  ["Jerome", "~20 min"],
+  ["Old Town Cottonwood", "~7 min"],
+  ["Dead Horse Ranch", "~12 min"],
+  ["Verde Canyon Railroad", "~12 min"],
+  ["Tuzigoot Monument", "~15 min"],
+  ["Jerome", "~17 min"],
+  ["Uptown Sedona", "~35 min"],
   ["Prescott", "~1 hr"],
   ["Flagstaff", "~1 hr"],
 ];
@@ -291,7 +291,7 @@ export const CASA: Home = {
   tagline: "A sophisticated desert retreat in the Mingus Foothills — mountain views, hot tub, fire pit, and everything you need to feel right at home.",
   overview:
     "A spacious desert home that feels as good as it looks. Wide-plank floors, linen drapes catching the Arizona light, and a dining room anchored beneath a sculptural chandelier. Sweeping Sedona red rock and Mingus Mountain views from your door. Soak in the hot tub (seats 6), gather around the fire pit (seats 8), or unwind across multiple living areas designed with high-end MCM furnishings.",
-  stats: [["Bedrooms", "3"], ["Bathrooms", "2.5"], ["Max Guests", "8"], ["To Old Town", "~5 min"], ["To Sedona", "~20 min"], ["To Jerome", "~15 min"]],
+  stats: [["Bedrooms", "3"], ["Bathrooms", "2.5"], ["Max Guests", "8"], ["To Old Town", "~7 min"], ["To Sedona", "~35 min"], ["To Jerome", "~17 min"]],
   photos: [
     [P + "images/Photo_20260614015645_540ccb69-b174-41c8-9788-957ca829f986.jpg", "Exterior"],
     [P + "images/Photo_20260613232757_a07f6a05-18cd-4150-a266-48d2a6749789.jpg", "Living room"],
@@ -308,8 +308,8 @@ export const CASITA: Home = {
   docTitle: "Mingus Foothills Casita Guest Guide | Cottonwood, AZ",
   tagline: "An intimate desert casita in the Mingus Foothills — hot tub, fire pit, mountain views, and thoughtful design for up to four guests.",
   overview:
-    "A quiet casita designed for genuine rest. Natural light pours through linen drapes onto wide-plank floors, and the whole space carries a calm, uncluttered feel. The king bedroom has blackout curtains and a Smart TV; the queen room offers the same comfort at a slightly smaller scale. Hot tub seats 4, fire pit seats 4. Sedona is 20 minutes away, Jerome 15, and Old Town Cottonwood's wine scene is just 5 minutes down the road.",
-  stats: [["Bedrooms", "2"], ["Bathrooms", "1"], ["Max Guests", "4"], ["To Old Town", "~5 min"], ["To Sedona", "~20 min"], ["To Jerome", "~15 min"]],
+    "A quiet casita designed for genuine rest. Natural light pours through linen drapes onto wide-plank floors, and the whole space carries a calm, uncluttered feel. The king bedroom has blackout curtains and a Smart TV; the queen room offers the same comfort at a slightly smaller scale. Hot tub seats 4, fire pit seats 4. Uptown Sedona is about 35 minutes away, Jerome about 17, and Old Town Cottonwood's wine scene is about 7 minutes down the road.",
+  stats: [["Bedrooms", "2"], ["Bathrooms", "1"], ["Max Guests", "4"], ["To Old Town", "~7 min"], ["To Sedona", "~35 min"], ["To Jerome", "~17 min"]],
   photos: [
     [CASITA_IMG("3de9b7c0-c75d-4721-9063-b7e7a005ac31"), "Exterior"],
     [CASITA_IMG("93488ef7-9baf-4a11-b60c-953d3c77fca2"), "Living area"],
