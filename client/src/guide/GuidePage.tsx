@@ -451,6 +451,28 @@ export default function GuidePage({ home }: { home: C.Home }) {
               </div>
             ))}
           </div>
+
+          <div id="swimming" data-search-title="Swimming Holes" data-search-cat="Outdoors" data-search-boost="2" style={{ marginTop: 40 }}>
+            <TipBox title="Before You Swim">{C.SWIM_TIP}</TipBox>
+            {C.SWIM_GROUPS.map(sg => (
+              <div className="list-group" key={sg.title}>
+                <h3>Swimming Holes: {sg.title}</h3>
+                <p>{sg.sub}</p>
+                <div className="rules-grid">
+                  {sg.items.map(h => (
+                    <ListCard key={h.name} id={"swim-" + slugify(h.name)} cat="Swimming" title={h.name} kicker={h.kicker}>
+                      <p>{h.note}</p>
+                      <p className="meta">
+                        <MapPin />
+                        {h.where}
+                      </p>
+                      <p className="note">{h.pass}</p>
+                    </ListCard>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

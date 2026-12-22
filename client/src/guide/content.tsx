@@ -236,6 +236,49 @@ export const HIKE_TIP: ReactNode = (
   </>
 );
 
+export const SWIM_GROUPS: { title: string; sub: string; items: Hike[] }[] = [
+  {
+    title: "Close to Home",
+    sub: "Easy Verde River spots within about 15 minutes",
+    items: [
+      { name: "Verde River at Dead Horse Ranch State Park", kicker: "Short walk to the river · Wading", where: "Dead Horse Ranch State Park, Cottonwood · ~12 min drive", pass: "State park entry fee per vehicle", note: "The easiest river dip from the house — shallow, slow stretches that are good for wading and cooling off on a hot afternoon. No lifeguard." },
+      { name: "Tuzigoot River Access Point", kicker: "Short walk to the river · Wading", where: "Tuzigoot Rd at the Verde River bridge, Clarkdale · ~15 min drive", pass: "$10 per vehicle, self-pay (Arizona State Parks pass accepted)", note: "A quiet Verde River Greenway access for wading and river play, just below Tuzigoot. Separate from the national monument." },
+    ],
+  },
+  {
+    title: "Oak Creek & Sedona",
+    sub: "Sedona's classic creek spots — best June through September",
+    items: [
+      { name: "Slide Rock State Park", kicker: "Short walk to the creek · Natural water slide", where: "6871 N SR 89A, Oak Creek Canyon (via Sedona) · ~45 min drive", pass: "State park fee per vehicle (higher May–September)", note: "Arizona's famous sandstone water slide and creek pools — a summer favorite for kids. The lot fills by early afternoon in summer, and the rocks are slippery, so water shoes help. Info: 928-282-3034." },
+      { name: "Grasshopper Point", kicker: "Short walk to the water · Swimming hole", where: "SR 89A, about 2 miles north of Uptown Sedona · ~40 min drive", pass: "Day-use fee per vehicle (Red Rock Pass not accepted)", note: "A big, deep swimming hole below a cliff, just outside Uptown. Small lot, so arrive early." },
+      { name: "Red Rock Crossing (Crescent Moon)", kicker: "Short, easy walk · Wading and swimming", where: "Crescent Moon Picnic Site, Red Rock Crossing Rd · ~30 min drive", pass: "$15 per vehicle (not covered by a Red Rock Pass)", note: "Shallow pools and wading under Cathedral Rock, with shady picnic spots — lovely for families." },
+    ],
+  },
+  {
+    title: "Worth the Hike",
+    sub: "A longer trip, with a swim as the reward",
+    items: [
+      { name: "The Crack at Wet Beaver Creek", kicker: "About 7 mi round trip · Deep pool in a sandstone gorge", where: "Bell Trailhead, FR 618 near I-17 exit 298 · ~45 min drive", pass: "Check at the trailhead", note: "A deep red rock pool at the end of the Bell Trail. Start early, bring plenty of water for the hike out, and watch for poison ivy along the creek. No cell service." },
+      { name: "Parsons Spring (Sycamore Canyon)", kicker: "About 8 mi round trip · Large creek pool", where: "Parsons Trailhead, end of Sycamore Canyon Rd (FR 131) · ~50 min drive", pass: "Free · last miles are gravel", note: "A big pool at the end of a shady canyon hike. Remote, so start early and carry plenty of water." },
+      { name: "The Bull Pen (West Clear Creek)", kicker: "About 1 mi each way · Creek pools", where: "End of Bull Pen Rd (FR 215) off SR 260, east of Camp Verde", pass: "Free", note: "Clear creek pools in a red rock canyon, with a smaller, calmer pool that's good for families. The last few miles are a bumpy dirt road that most cars can manage; parking is limited in summer." },
+      { name: "Fossil Creek", kicker: "Short walks from the canyon lots · Turquoise pools", where: "Via FR 708 (dirt) from SR 260, Camp Verde — plan a full day", pass: "Advance parking permit required April 1–October 1 on recreation.gov", note: "Spring-fed turquoise pools that stay cold year-round. In permit season, book about a month ahead. Glass and campfires aren't allowed. Road hotline: 928-226-4611." },
+      { name: "Beasley Flat (Verde River)", kicker: "About 1/4 mi to the river · Tubing", where: "FR 574 off SR 260, south of Camp Verde", pass: "Small day-use fee per vehicle", note: "A gentle half-mile stretch of the Verde River that's popular for tubing on summer days." },
+    ],
+  },
+];
+
+export const SWIM_TIP: ReactNode = (
+  <>
+    Creek swimming season runs roughly May through September. Conditions change, so check before you go —{" "}
+    <Ext href="https://azstateparks.com/slide-rock">Slide Rock</Ext>,{" "}
+    <Ext href="https://www.fs.usda.gov/r03/coconino/alerts">Coconino Forest alerts</Ext> and{" "}
+    <Ext href="https://az511.gov">AZ 511</Ext> for roads. Skip the water if it has rained recently or the creek looks high or
+    muddy, and stay out of narrow, fast-moving stretches. There are no lifeguards, so don't swim alone. Wear water shoes on
+    the slippery rocks, and pack out what you bring. SR 89A north of Slide Rock is closed for now, so reach Oak Creek
+    from Sedona.
+  </>
+);
+
 export const ANTIQUES_INTRO =
   "All of Old Town's antique shops are clustered within a 2-block radius on N Main Street — you can easily browse them all in an afternoon. From Victorian furniture to Native American art, mid-century collectibles to hand-crafted jewelry, there's something for every taste and budget.";
 export const ANTIQUES = [

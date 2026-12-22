@@ -12,6 +12,7 @@ export const DRIVE_COLORS: Record<string, string> = {
   Sights: "#7B4FB5",
   Outdoors: "#4E8A1F",
   Hikes: "#B7791F",
+  Swimming: "#0891B2",
   Hotels: "#0F766E",
   Essentials: "#475569",
 };
@@ -546,6 +547,18 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "id": 43
  },
  {
+  "name": "Verde River at Dead Horse Ranch",
+  "cat": "Swimming",
+  "kind": "River wading",
+  "address": "675 Dead Horse Ranch Rd, Cottonwood",
+  "note": "Easy river wading close to the house. State park fee.",
+  "lat": 34.75451,
+  "lng": -112.01852,
+  "mins": 12,
+  "miles": 4.0,
+  "id": 44
+ },
+ {
   "name": "Verde Canyon Railroad",
   "cat": "Sights",
   "kind": "Scenic train",
@@ -555,7 +568,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.057,
   "mins": 12,
   "miles": 5.6,
-  "id": 44
+  "id": 45
  },
  {
   "name": "Blazin' M Ranch",
@@ -567,7 +580,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02444,
   "mins": 13,
   "miles": 4.2,
-  "id": 45
+  "id": 46
  },
  {
   "name": "Tuzigoot National Monument",
@@ -579,7 +592,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02629,
   "mins": 15,
   "miles": 5.6,
-  "id": 46
+  "id": 47
  },
  {
   "name": "Jerome",
@@ -591,7 +604,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11377,
   "mins": 17,
   "miles": 8.9,
-  "id": 47
+  "id": 48
  },
  {
   "name": "The Clinkscale",
@@ -603,7 +616,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11585,
   "mins": 19,
   "miles": 9.2,
-  "id": 48
+  "id": 49
  },
  {
   "name": "The Haunted Pizano",
@@ -615,7 +628,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11704,
   "mins": 19,
   "miles": 9.2,
-  "id": 49
+  "id": 50
  },
  {
   "name": "Vaqueros Grill & Cantina",
@@ -627,7 +640,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11526,
   "mins": 19,
   "miles": 9.2,
-  "id": 50
+  "id": 51
  },
  {
   "name": "Haunted Hamburger",
@@ -639,7 +652,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11602,
   "mins": 19,
   "miles": 9.3,
-  "id": 51
+  "id": 52
  },
  {
   "name": "Lime Kiln Trail",
@@ -651,7 +664,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.90066,
   "mins": 19,
   "miles": 11.4,
-  "id": 52
+  "id": 53
  },
  {
   "name": "Alcantara Vineyards",
@@ -663,7 +676,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.94603,
   "mins": 20,
   "miles": 8.3,
-  "id": 53
+  "id": 54
  },
  {
   "name": "Up the Creek Bistro & Wine Bar",
@@ -675,7 +688,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.89425,
   "mins": 20,
   "miles": 11.9,
-  "id": 54
+  "id": 55
  },
  {
   "name": "Javelina Leap Vineyard, Winery & Bistro",
@@ -687,7 +700,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.88803,
   "mins": 25,
   "miles": 12.7,
-  "id": 55
+  "id": 56
  },
  {
   "name": "Bubbling Ponds Preserve",
@@ -699,7 +712,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.89161,
   "mins": 25,
   "miles": 12.9,
-  "id": 56
+  "id": 57
  },
  {
   "name": "Page Springs Cellars",
@@ -711,7 +724,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.89484,
   "mins": 25,
   "miles": 13.1,
-  "id": 57
+  "id": 58
  },
  {
   "name": "Moscato Italian Restaurant",
@@ -723,7 +736,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.85466,
   "mins": 30,
   "miles": 16.4,
-  "id": 58
+  "id": 59
  },
  {
   "name": "Thanks A Latte",
@@ -735,7 +748,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.85522,
   "mins": 30,
   "miles": 16.4,
-  "id": 59
+  "id": 60
  },
  {
   "name": "La Casita",
@@ -747,7 +760,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.85602,
   "mins": 30,
   "miles": 16.6,
-  "id": 60
+  "id": 61
  },
  {
   "name": "Pisa Lisa (West Sedona)",
@@ -759,7 +772,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.79972,
   "mins": 30,
   "miles": 18.6,
-  "id": 61
+  "id": 62
  },
  {
   "name": "Crescent Moon Picnic Site (Red Rock Crossing)",
@@ -771,7 +784,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.80755,
   "mins": 30,
   "miles": 19.4,
-  "id": 62
+  "id": 63
+ },
+ {
+  "name": "Red Rock Crossing (Crescent Moon)",
+  "cat": "Swimming",
+  "kind": "Wading pools",
+  "address": "Red Rock Crossing Rd, Sedona",
+  "note": "Shallow pools under Cathedral Rock. $15 per vehicle.",
+  "lat": 34.8263,
+  "lng": -111.80715,
+  "mins": 30,
+  "miles": 19.4,
+  "id": 64
  },
  {
   "name": "Sugarloaf Loop",
@@ -783,7 +808,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.79647,
   "mins": 30,
   "miles": 19.8,
-  "id": 63
+  "id": 65
  },
  {
   "name": "Airport Loop Trail",
@@ -795,7 +820,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.78021,
   "mins": 30,
   "miles": 20.2,
-  "id": 64
+  "id": 66
  },
  {
   "name": "Mariposa Latin Inspired Grill",
@@ -807,7 +832,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.77473,
   "mins": 30,
   "miles": 20.2,
-  "id": 65
+  "id": 67
  },
  {
   "name": "Sedona Airport Overlook",
@@ -819,7 +844,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.77912,
   "mins": 30,
   "miles": 20.2,
-  "id": 66
+  "id": 68
  },
  {
   "name": "Hideaway House",
@@ -831,7 +856,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76319,
   "mins": 30,
   "miles": 20.9,
-  "id": 67
+  "id": 69
  },
  {
   "name": "Red Rock State Park",
@@ -843,7 +868,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.82863,
   "mins": 35,
   "miles": 19.1,
-  "id": 68
+  "id": 70
  },
  {
   "name": "Devil's Bridge",
@@ -855,7 +880,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.82674,
   "mins": 35,
   "miles": 20.8,
-  "id": 69
+  "id": 71
  },
  {
   "name": "Tlaquepaque Arts Village",
@@ -867,7 +892,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76281,
   "mins": 35,
   "miles": 21.1,
-  "id": 70
+  "id": 72
  },
  {
   "name": "Uptown Sedona",
@@ -879,7 +904,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76092,
   "mins": 35,
   "miles": 21.2,
-  "id": 71
+  "id": 73
  },
  {
   "name": "Elote Cafe",
@@ -891,7 +916,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76089,
   "mins": 35,
   "miles": 21.3,
-  "id": 72
+  "id": 74
  },
  {
   "name": "Soldier Pass Trail",
@@ -903,7 +928,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.78367,
   "mins": 35,
   "miles": 21.3,
-  "id": 73
+  "id": 75
  },
  {
   "name": "Margs Draw Trail",
@@ -915,7 +940,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76263,
   "mins": 35,
   "miles": 21.6,
-  "id": 74
+  "id": 76
  },
  {
   "name": "Birthing Cave",
@@ -927,7 +952,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.83617,
   "mins": 35,
   "miles": 21.7,
-  "id": 75
+  "id": 77
  },
  {
   "name": "Huckaby Trail",
@@ -939,7 +964,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.7486,
   "mins": 35,
   "miles": 22.1,
-  "id": 76
+  "id": 78
  },
  {
   "name": "Boynton Canyon Trail",
@@ -951,7 +976,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.84915,
   "mins": 35,
   "miles": 22.3,
-  "id": 77
+  "id": 79
  },
  {
   "name": "Wilson Mountain",
@@ -963,7 +988,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.74245,
   "mins": 35,
   "miles": 22.7,
-  "id": 78
+  "id": 80
  },
  {
   "name": "Bear Mountain",
@@ -975,7 +1000,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.8641,
   "mins": 40,
   "miles": 19.7,
-  "id": 79
+  "id": 81
  },
  {
   "name": "Doe Mountain",
@@ -987,7 +1012,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.8641,
   "mins": 40,
   "miles": 19.7,
-  "id": 80
+  "id": 82
  },
  {
   "name": "Brins Mesa Trail",
@@ -999,7 +1024,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76845,
   "mins": 40,
   "miles": 22.6,
-  "id": 81
+  "id": 83
  },
  {
   "name": "Fay Canyon Trail",
@@ -1011,7 +1036,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.85723,
   "mins": 40,
   "miles": 22.7,
-  "id": 82
+  "id": 84
+ },
+ {
+  "name": "Grasshopper Point",
+  "cat": "Swimming",
+  "kind": "Swimming hole",
+  "address": "SR 89A, north of Uptown Sedona",
+  "note": "Big, deep swimming hole below a cliff. Day-use fee; small lot.",
+  "lat": 34.88731,
+  "lng": -111.7316,
+  "mins": 40,
+  "miles": 23.6,
+  "id": 85
  },
  {
   "name": "Chapel of the Holy Cross",
@@ -1023,7 +1060,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76676,
   "mins": 40,
   "miles": 24.5,
-  "id": 83
+  "id": 86
  },
  {
   "name": "Little Horse Trail to Chicken Point",
@@ -1035,7 +1072,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.77606,
   "mins": 40,
   "miles": 24.5,
-  "id": 84
+  "id": 87
  },
  {
   "name": "Cathedral Rock Trail",
@@ -1047,7 +1084,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.7886,
   "mins": 40,
   "miles": 24.8,
-  "id": 85
+  "id": 88
  },
  {
   "name": "Woodchute Trail (Mingus Mountain)",
@@ -1059,7 +1096,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.16029,
   "mins": 45,
   "miles": 17.4,
-  "id": 86
+  "id": 89
  },
  {
   "name": "Cucina Rustica",
@@ -1071,7 +1108,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76421,
   "mins": 45,
   "miles": 21.4,
-  "id": 87
+  "id": 90
  },
  {
   "name": "Montezuma Well",
@@ -1083,7 +1120,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.75436,
   "mins": 45,
   "miles": 21.4,
-  "id": 88
+  "id": 91
  },
  {
   "name": "Pisa Lisa (Village of Oak Creek)",
@@ -1095,7 +1132,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76268,
   "mins": 45,
   "miles": 21.6,
-  "id": 89
+  "id": 92
  },
  {
   "name": "Red Rock Cafe",
@@ -1107,7 +1144,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76426,
   "mins": 45,
   "miles": 21.7,
-  "id": 90
+  "id": 93
  },
  {
   "name": "Bell Trail to The Crack (Wet Beaver Creek)",
@@ -1119,7 +1156,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.71339,
   "mins": 45,
   "miles": 24.6,
-  "id": 91
+  "id": 94
+ },
+ {
+  "name": "The Crack at Wet Beaver Creek",
+  "cat": "Swimming",
+  "kind": "Swimming hole · 7 mi hike",
+  "address": "Bell Trailhead, FR 618",
+  "note": "Deep gorge pool at the end of the Bell Trail.",
+  "lat": 34.67509,
+  "lng": -111.71299,
+  "mins": 45,
+  "miles": 24.6,
+  "id": 95
  },
  {
   "name": "Bell Rock & Courthouse Butte Loop",
@@ -1131,7 +1180,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76649,
   "mins": 45,
   "miles": 26.0,
-  "id": 92
+  "id": 96
+ },
+ {
+  "name": "Slide Rock State Park",
+  "cat": "Swimming",
+  "kind": "Natural water slide",
+  "address": "6871 N SR 89A, Oak Creek Canyon",
+  "note": "Sandstone water slide and creek pools. State park fee; arrive early in summer.",
+  "lat": 34.94435,
+  "lng": -111.7528,
+  "mins": 45,
+  "miles": 27.9,
+  "id": 97
+ },
+ {
+  "name": "Parsons Spring",
+  "cat": "Swimming",
+  "kind": "Creek pool · 8 mi hike",
+  "address": "Parsons Trailhead, FR 131",
+  "note": "Large pool at the end of the Parsons Trail.",
+  "lat": 34.86448,
+  "lng": -112.06887,
+  "mins": 50,
+  "miles": 15.1,
+  "id": 98
  },
  {
   "name": "Parsons Trail (Sycamore Canyon)",
@@ -1143,7 +1216,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.06927,
   "mins": 50,
   "miles": 15.1,
-  "id": 93
+  "id": 99
  },
  {
   "name": "Mingus Mountain View Point Loop",
@@ -1155,7 +1228,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11802,
   "mins": 50,
   "miles": 19.3,
-  "id": 94
+  "id": 100
  },
  {
   "name": "Crane Petroglyph Heritage Site",
@@ -1167,7 +1240,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.71607,
   "mins": 50,
   "miles": 25.2,
-  "id": 95
+  "id": 101
  },
  {
   "name": "Baldwin Loop",
@@ -1179,6 +1252,6 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.80243,
   "mins": 55,
   "miles": 25.4,
-  "id": 96
+  "id": 102
  }
 ];
