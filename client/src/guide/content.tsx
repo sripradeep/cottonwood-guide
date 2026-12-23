@@ -184,7 +184,7 @@ export function houseRules(home: Home): Rule[] {
     { title: "Early Check-In", body: "Early check-in is free, subject to availability. Just ask." },
     { title: "Lost Items", body: "If you leave something behind, we'll gladly mail it back. Just send us a prepaid UPS label." },
     { title: "Supplies", body: "We provide a starter supply of household essentials, toiletries, coffee and basic cooking staples. Pantry foods such as rice and pasta aren't provided." },
-    { title: "Spare Bedding", body: "Spare bedding is in the closets or in nearby storage benches or coffee tables. All sofa beds are queen size." },
+    { title: "Spare Bedding", body: "Spare bedding is in the closets or in nearby storage benches or coffee tables." },
     { title: "Shared Spaces", body: `Only the driveway is shared with ${home.neighbor}. The yard and hot tub are private to your home.` },
     { title: "Cameras", body: "Exterior cameras overlook the driveway, plus doorbell cameras." },
   ];
