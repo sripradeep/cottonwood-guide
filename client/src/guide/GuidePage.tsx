@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
   ArrowRight, Car, Clock, Download, ExternalLink, Flame, Home as HomeIcon, Key, MapPin, MessageCircle,
-  Map as MapIcon, Mountain, Navigation, Share, ShoppingBag, Sparkles, Star, Trash2, Utensils, Wifi, Wine, X,
+  Map as MapIcon, Mountain, Navigation, Share, ShoppingBag, Sparkles, Star, Thermometer, Trash2, Utensils, Waves, Wifi, Wine, X,
 } from "lucide-react";
 import {
   CardLink, HOST_PHONE, HOST_SMS, SearchButton, SearchOverlay, canSaveToHomeScreen, copyText, isIOS, slugify,
@@ -11,6 +11,13 @@ import {
 } from "@/components/GuestTools";
 import * as C from "./content";
 import DriveMap from "./DriveMap";
+
+const HOWTO_ICONS: Record<C.HowTo["icon"], ReactNode> = {
+  trash: <Trash2 />,
+  flame: <Flame />,
+  tub: <Waves />,
+  thermo: <Thermometer />,
+};
 
 const NAV: [string, string][] = [
   ["wine", "Wine Country"],
@@ -288,7 +295,7 @@ export default function GuidePage({ home }: { home: C.Home }) {
               </div>
             ))}
           </div>
-          <div className="info-card" id="entry" data-search-title="WiFi, Check-in & Entry" data-search-cat="Your Stay" data-search-boost="3">
+          <div className="info-card" id="entry" data-search-title="WiFi, Check-in, Entry & Lockbox" data-search-cat="Your Stay" data-search-boost="3">
             <div className="row">
               <b>WiFi Network:</b> <code>{C.WIFI_NETWORK}</code>
             </div>
@@ -300,6 +307,9 @@ export default function GuidePage({ home }: { home: C.Home }) {
             </div>
             <div className="row">
               <b>Entry:</b> {C.ENTRY}
+            </div>
+            <div className="row">
+              <b>Lockbox:</b> {home.lockbox}
             </div>
             {home.bookAgain && (
               <div className="row">
@@ -322,7 +332,7 @@ export default function GuidePage({ home }: { home: C.Home }) {
             <div className="parking-spot">P</div>
             <p>
               <b>Parking:</b> Two dedicated parking spots are on the property. Please use the white-outlined spaces at the top of
-              the driveway, as shown in the diagram.
+              the driveway, as shown in the diagram.{home.parkingNote && <> {home.parkingNote}</>}
             </p>
             <div className="parking-img">
               <img src={C.PARKING_IMG} alt="Parking diagram for 609 W Fir St: two spots at the top of the driveway" loading="lazy" />
@@ -336,13 +346,13 @@ export default function GuidePage({ home }: { home: C.Home }) {
             <p>Quick how-tos for the things guests ask about most.</p>
           </div>
           <div className="howto-grid">
-            {C.HOWTOS.map(h => {
+            {C.howTos(home).map(h => {
               const id = "howto-" + slugify(h.title);
               return (
                 <div className={`howto-card${h.wide ? " wide" : ""}`} id={id} key={id} data-search-title={h.title} data-search-cat="Around the House" data-search-boost="2">
                   <CardLink id={id} />
                   <h4>
-                    <span className="ico">{h.icon === "trash" ? <Trash2 /> : <Flame />}</span>
+                    <span className="ico">{HOWTO_ICONS[h.icon]}</span>
                     {h.title}
                   </h4>
                   {h.intro && <p>{h.intro}</p>}
@@ -358,6 +368,25 @@ export default function GuidePage({ home }: { home: C.Home }) {
                 </div>
               );
             })}
+          </div>
+
+          <div className="section-head" id="rules" style={{ margin: "48px auto 24px" }}>
+            <h3 style={{ fontSize: "1.3rem" }}>House Rules &amp; Good to Know</h3>
+            <p>The essentials for a smooth stay, from check-in to check-out.</p>
+          </div>
+          <div className="rules-grid">
+            {C.houseRules(home).map(r => (
+              <ListCard key={r.title} id={"rule-" + slugify(r.title)} cat="House Rules" title={r.title}>
+                {r.body && <p>{r.body}</p>}
+                {r.steps && (
+                  <ol className="steps">
+                    {r.steps.map((s, i) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ol>
+                )}
+              </ListCard>
+            ))}
           </div>
         </div>
       </section>
@@ -562,6 +591,7 @@ export default function GuidePage({ home }: { home: C.Home }) {
           <p>
             Questions about your stay? Text us at <a href={HOST_SMS}>{HOST_PHONE}</a> — it's the quickest way to reach us.
           </p>
+          <p>Enjoy your stay! — {C.SIGN_OFF}</p>
           <p className="legal">
             An independently published guest guide for {home.name}, Cottonwood, Arizona. Hours, prices, and details for local
             businesses are approximate and may change — please confirm directly before visiting.

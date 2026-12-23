@@ -47,58 +47,148 @@ export type Home = {
   photos: [string, string][];
   amenities: string[];
   bookAgain?: string;
+  /** The other home on the lot, as guests know it ("the Casita" / "the Casa"). */
+  neighbor: string;
+  lockbox: string;
+  parkingNote?: ReactNode;
+  petNote?: ReactNode;
+  firePitLighter?: string;
+  /** Extra how-to cards that only apply to this home. */
+  extraHowTos?: HowTo[];
 };
 
 /* ─── Around the house (how-tos) ─────────────────────────────────────────── */
 
-export type HowTo = { title: string; icon: "trash" | "flame"; intro?: ReactNode; steps?: ReactNode[]; alert?: ReactNode; note?: ReactNode; wide?: boolean };
+export type HowTo = {
+  title: string;
+  icon: "trash" | "flame" | "tub" | "thermo";
+  intro?: ReactNode;
+  steps?: ReactNode[];
+  alert?: ReactNode;
+  note?: ReactNode;
+  wide?: boolean;
+};
 
-export const HOWTOS: HowTo[] = [
-  {
-    title: "Trash & Recycling",
-    icon: "trash",
-    intro: (
-      <>
-        The trash and recycling bins are kept by the curb at the driveway. Please bag kitchen trash and drop it in the bins
-        whenever it fills up, and keep the lids closed — javelinas and other wildlife will go after an open bin. Before you
-        check out, take any remaining trash out to the bins.
-      </>
-    ),
-  },
-  {
-    title: "Propane BBQ Grill",
-    icon: "flame",
-    steps: [
-      "Open the grill lid, then open the propane tank valve by turning it counter-clockwise.",
-      "Turn a burner knob to high and press the igniter. Light the other burners the same way.",
-      "Let it heat for about 10 minutes with the lid closed before you start cooking.",
-      "When you're done, turn every burner knob off, then close the tank valve (clockwise).",
-      "Give the grates a quick brush while they're still warm so the grill is ready for the next guests.",
-    ],
-    note: (
-      <>
-        Propane is on us — if the tank runs low, just <TextUs /> and we'll replace it.
-      </>
-    ),
-  },
-  {
-    title: "Wood Fire Pit",
-    icon: "flame",
-    steps: [
-      "Use only dry firewood — no trash, paper plates, or yard waste. There may be some firewood left from earlier guests; more is sold at local grocery stores and gas stations.",
-      "Keep the fire small, and keep an adult with it the whole time. Skip it on windy evenings.",
-      "Before you go to bed, drown the fire with water and stir the ashes until they're cool to the touch.",
-    ],
-    alert: (
-      <>
-        <b>Fire restrictions:</b> when Yavapai County has Stage 1 or Stage 2 fire restrictions in place (usually late spring
-        through summer), wood and charcoal fires aren't allowed in Cottonwood — that includes this fire pit. The propane grill
-        is still fine. Check the current stage at <Ext href="https://wildlandfire.az.gov">wildlandfire.az.gov</Ext> or{" "}
-        <TextUs /> before you light a fire.
-      </>
-    ),
-  },
-];
+const HOT_TUB: HowTo = {
+  title: "Hot Tub",
+  icon: "tub",
+  steps: [
+    "Unclip the cover and fold it back. Please don't stand or sit on the cover.",
+    "Check the water temperature on the topside control panel; use the temperature up/down buttons to adjust it.",
+    "Press Jets to turn the jets on or off (they shut off on their own after a while). The Light button turns the light on and off.",
+    "Shower before you get in, and keep glass out of and away from the tub. Kids should always be supervised.",
+    "If the water's hot, keep each soak to about 15–20 minutes.",
+    "When you're done, put the cover back on and clip it so the water stays warm and clean.",
+  ],
+  note: (
+    <>
+      The hot tub is cleaned on Tuesdays and Thursdays. If the water looks cloudy or the tub isn't heating, <TextUs />.
+    </>
+  ),
+};
+
+const THERMOSTAT: HowTo = {
+  title: "Ecobee Thermostat",
+  icon: "thermo",
+  steps: [
+    "Tap the screen to wake the Ecobee.",
+    "Use the up/down arrows or the slider to set the temperature you'd like.",
+    "To switch between Heat, Cool and Auto, open the menu and choose the mode.",
+  ],
+};
+
+/** How-tos for a home: shared cards plus anything that only applies to that home. */
+export function howTos(home: Home): HowTo[] {
+  return [
+    {
+      title: "Trash",
+      icon: "trash",
+      intro: (
+        <>
+          The trash bins are near the garage and shared with {home.neighbor}. There's no recycling here, so everything goes in
+          the trash bins. Please bag kitchen trash and drop it in the bins whenever it fills up, and keep the lids closed —
+          javelinas and other wildlife will go after an open bin.
+        </>
+      ),
+    },
+    HOT_TUB,
+    THERMOSTAT,
+    ...(home.extraHowTos ?? []),
+    {
+      title: "Propane BBQ Grill",
+      icon: "flame",
+      steps: [
+        "Open the grill lid, then open the propane tank valve by turning it counter-clockwise.",
+        "Turn a burner knob to high and press the igniter. Light the other burners the same way.",
+        "Let it heat for about 10 minutes with the lid closed before you start cooking.",
+        "When you're done, turn every burner knob off, then close the tank valve (clockwise).",
+        "Give the grates a quick brush while they're still warm so the grill is ready for the next guests.",
+      ],
+      note: (
+        <>
+          Propane is on us — if the tank runs low, just <TextUs /> and we'll replace it.
+        </>
+      ),
+    },
+    {
+      title: "Wood Fire Pit",
+      icon: "flame",
+      steps: [
+        "Firewood isn't stocked at the house; you can buy it at the Chevron down Fir St. Use only dry firewood — no trash, paper plates, or yard waste.",
+        ...(home.firePitLighter ? [home.firePitLighter] : []),
+        "Keep the fire small, and keep an adult with it the whole time. Skip it on windy evenings.",
+        "Before you go to bed, drown the fire with water and stir the ashes until they're cool to the touch.",
+      ],
+      alert: (
+        <>
+          <b>Fire restrictions:</b> when Yavapai County has Stage 1 or Stage 2 fire restrictions in place (usually late spring
+          through summer), wood and charcoal fires aren't allowed in Cottonwood — that includes this fire pit. The propane grill
+          is still fine. Check the current stage at <Ext href="https://wildlandfire.az.gov">wildlandfire.az.gov</Ext> or{" "}
+          <TextUs /> before you light a fire.
+        </>
+      ),
+    },
+  ];
+}
+
+/* ─── House rules & good to know ─────────────────────────────────────────── */
+
+export const SIGN_OFF = "Geevee";
+
+export type Rule = { title: string; body?: ReactNode; steps?: ReactNode[] };
+
+export function houseRules(home: Home): Rule[] {
+  return [
+    { title: "Smoking", body: "No smoking or vaping inside the home or on the patios. Smoking is allowed elsewhere outside." },
+    { title: "Visitors", body: "Visitors are welcome as long as the total number of people stays within the maximum guest count. No events or parties." },
+    {
+      title: "Pets",
+      body: (
+        <>
+          Pets are welcome with a pet fee. No approval is needed within the pet limit; if you'd like to bring more pets, please
+          reach out first. Pets may never be left alone in the home.{home.petNote && <> {home.petNote}</>}
+        </>
+      ),
+    },
+    {
+      title: "Check-Out",
+      body: `Check-out is by ${CHECKOUT}. Before you go:`,
+      steps: [
+        "Leave beds and used towels where they are.",
+        "Put used dishes in the dishwasher.",
+        "Turn off the lights.",
+        "Lock all doors and windows.",
+      ],
+    },
+    { title: "Late Check-Out", body: "Late check-out usually isn't possible, but if the next night is free, you're welcome to book it." },
+    { title: "Early Check-In", body: "Early check-in is free, subject to availability. Just ask." },
+    { title: "Lost Items", body: "If you leave something behind, we'll gladly mail it back. Just send us a prepaid UPS label." },
+    { title: "Supplies", body: "We provide a starter supply of household essentials, toiletries, coffee and basic cooking staples. Pantry foods such as rice and pasta aren't provided." },
+    { title: "Spare Bedding", body: "Spare bedding is in the closets or in nearby storage benches or coffee tables. All sofa beds are queen size." },
+    { title: "Shared Spaces", body: `Only the driveway is shared with ${home.neighbor}. The yard and hot tub are private to your home.` },
+    { title: "Cameras", body: "Exterior cameras overlook the driveway, plus doorbell cameras." },
+  ];
+}
 
 /* ─── Wine country ───────────────────────────────────────────────────────── */
 
@@ -477,7 +567,7 @@ export const CASA: Home = {
   docTitle: "Cottonwood Casa Guest Guide | Cottonwood, AZ",
   tagline: "A sophisticated desert retreat in the Mingus Foothills — mountain views, hot tub, fire pit, and everything you need to feel right at home.",
   overview:
-    "A spacious desert home that feels as good as it looks. Wide-plank floors, linen drapes catching the Arizona light, and a dining room anchored beneath a sculptural chandelier. Sweeping Sedona red rock and Mingus Mountain views from your door. Soak in the hot tub (seats 6), gather around the fire pit (seats 8), or unwind across multiple living areas designed with high-end MCM furnishings.",
+    "A spacious desert home that feels as good as it looks. Wide-plank floors, linen drapes catching the Arizona light, and a dining room anchored beneath a sculptural chandelier. Mingus Mountain views from your door, with Sedona's red rocks in the distance. Soak in the hot tub (seats 6), gather around the fire pit (seats 8), or unwind across multiple living areas designed with high-end mid-century modern furnishings.",
   stats: [["Bedrooms", "3"], ["Bathrooms", "2.5"], ["Max Guests", "8"], ["To Old Town", "~7 min"], ["To Sedona", "~35 min"], ["To Jerome", "~17 min"]],
   photos: [
     [P + "images/Photo_20260614015645_540ccb69-b174-41c8-9788-957ca829f986.jpg", "Exterior"],
@@ -486,7 +576,21 @@ export const CASA: Home = {
     [P + "images/Photo_20260607192651_34d8c326-53c2-4a78-953f-5e93a36138dc.jpg", "Primary bedroom"],
     [P + "images/Photo_20260614000611_4dfeba9b-a4b7-447a-aab3-fb2b8e86aed4.jpg", "Dining area"],
   ],
-  amenities: ["Hot tub (seats 6)", "Fire pit (seats 8)", "Mountain & desert views", "Dedicated workspace", "Smart TVs + blackout curtains", "Fully stocked kitchen", "Free parking (2 spots)", "Pet friendly", "Self check-in", "High-speed WiFi", "Drip coffee maker", "Multiple living areas"],
+  amenities: ["Hot tub (seats 6)", "Fire pit (seats 8)", "Mountain & desert views", "Dedicated workspace", "Smart TVs + blackout curtains", "Well-equipped kitchen", "Free parking (2 spots)", "Pet friendly", "Self check-in", "High-speed WiFi", "Drip coffee maker", "Multiple living areas"],
+  neighbor: "the Casita",
+  lockbox: "At the front of the house, directly under the bay window.",
+  parkingNote: (
+    <>
+      Bringing a third car? Park it in the driveway, making sure it doesn't block other guests.
+    </>
+  ),
+  extraHowTos: [
+    {
+      title: "Indoor Fireplace",
+      icon: "flame",
+      intro: "Please don't use the indoor fireplace. The wood fire pit outside is yours to enjoy — see the Wood Fire Pit card.",
+    },
+  ],
 };
 
 export const CASITA: Home = {
@@ -504,6 +608,10 @@ export const CASITA: Home = {
     [CASITA_IMG("3d69ba65-0c7b-45c0-b5ff-f6cc683a9324"), "King bedroom"],
     [CASITA_IMG("2a0edca6-6127-4b12-aa6a-57cee4d292a4"), "Fire pit"],
   ],
-  amenities: ["Hot tub (seats 4)", "Fire pit (seats 4)", "Mountain & desert views", "King bedroom", "Queen bedroom", "Smart TVs + blackout curtains", "Fully stocked kitchen", "Free parking", "Self check-in", "High-speed WiFi", "Drip coffee + espresso", "At-home coffee setup"],
+  amenities: ["Hot tub (seats 4)", "Fire pit (seats 4)", "Mountain & desert views", "King bedroom", "Queen bedroom", "Smart TVs + blackout curtains", "Well-equipped kitchen", "Free parking", "Self check-in", "High-speed WiFi", "Drip coffee + espresso", "At-home coffee setup"],
   bookAgain: "https://www.airbnb.com/rooms/1627618297620116650",
+  neighbor: "the Casa",
+  lockbox: "Attached to the fence post next to the back patio.",
+  petNote: "The pet fee is $50 per pet, per booking.",
+  firePitLighter: "The fire pit lighter is in one of the drawers.",
 };
