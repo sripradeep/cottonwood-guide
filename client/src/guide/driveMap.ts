@@ -23,7 +23,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "cat": "Restaurants",
   "kind": "Pizza",
   "address": "516 E State Route 89A, Ste 101, Cottonwood",
-  "note": "Inexpensive New York-style pizza, with delivery.",
+  "note": "Inexpensive New York-style pizza, with delivery. Also here: The Neighborhood Coffee Shop (coffee shop).",
   "lat": 34.7304,
   "lng": -112.02365,
   "mins": 4,
@@ -55,6 +55,30 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "id": 2
  },
  {
+  "name": "Clemenceau Heritage Museum",
+  "cat": "Sights",
+  "kind": "Museum",
+  "address": "1 N Willard St, Cottonwood",
+  "note": "Volunteer-run Verde Valley history museum in a 1924 schoolhouse, with a large model-railroad layout.",
+  "lat": 34.74029,
+  "lng": -112.02684,
+  "mins": 5,
+  "miles": 2.0,
+  "id": 3
+ },
+ {
+  "name": "Cottonwood Recreation Center (indoor pool)",
+  "cat": "Sights",
+  "kind": "Indoor pool",
+  "address": "150 S 6th St, Cottonwood",
+  "note": "Indoor aquatics with a lazy river, 180-foot slide, zero-depth kids' area and hot tub; good on a cold or rainy day.",
+  "lat": 34.73643,
+  "lng": -112.02284,
+  "mins": 5,
+  "miles": 2.0,
+  "id": 4
+ },
+ {
   "name": "Annie's",
   "cat": "Restaurants",
   "kind": "Breakfast / Diner",
@@ -64,7 +88,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02223,
   "mins": 6,
   "miles": 2.2,
-  "id": 3
+  "id": 5
  },
  {
   "name": "Golden Dragon Chinese Restaurant",
@@ -76,19 +100,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.00875,
   "mins": 6,
   "miles": 2.6,
-  "id": 4
+  "id": 6
  },
  {
   "name": "Saverino's Italian-American Kitchen & Raw Bar",
   "cat": "Restaurants",
   "kind": "Italian / Raw Bar",
   "address": "654 S Main St, Cottonwood",
-  "note": "Opened in 2026 with handmade pastas and an oyster and raw bar. Dinner.",
+  "note": "Opened in 2026 with handmade pastas and an oyster and raw bar. Dinner. Also here: R&R Pizza (pizza).",
   "lat": 34.72782,
   "lng": -112.00879,
   "mins": 6,
   "miles": 2.6,
-  "id": 5
+  "id": 7
  },
  {
   "name": "Calavera Bar & Grill",
@@ -100,7 +124,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.00811,
   "mins": 6,
   "miles": 2.7,
-  "id": 6
+  "id": 8
  },
  {
   "name": "Plaza Bonita Family Mexican Restaurant",
@@ -112,7 +136,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.00263,
   "mins": 7,
   "miles": 2.3,
-  "id": 7
+  "id": 9
  },
  {
   "name": "Art Glitter",
@@ -124,7 +148,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02747,
   "mins": 7,
   "miles": 2.4,
-  "id": 8
+  "id": 10
  },
  {
   "name": "Belfry",
@@ -136,7 +160,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02656,
   "mins": 7,
   "miles": 2.4,
-  "id": 9
+  "id": 11
  },
  {
   "name": "Bing's Burger Station",
@@ -148,7 +172,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02682,
   "mins": 7,
   "miles": 2.4,
-  "id": 10
+  "id": 12
  },
  {
   "name": "J&J Antiques",
@@ -160,7 +184,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.0272,
   "mins": 7,
   "miles": 2.4,
-  "id": 11
+  "id": 13
+ },
+ {
+  "name": "Sedonuts",
+  "cat": "Restaurants",
+  "kind": "Donuts & coffee",
+  "address": "777 N Main St, Cottonwood",
+  "note": "Fresh donuts and espresso a short walk from the rest of Old Town's Main Street.",
+  "lat": 34.74527,
+  "lng": -112.02537,
+  "mins": 7,
+  "miles": 2.4,
+  "id": 14
  },
  {
   "name": "Cellar 433 / Odyssey Cellars",
@@ -172,7 +208,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02717,
   "mins": 7,
   "miles": 2.5,
-  "id": 12
+  "id": 15
  },
  {
   "name": "Old Town Red Rooster Cafe",
@@ -184,7 +220,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02703,
   "mins": 7,
   "miles": 2.5,
-  "id": 13
+  "id": 16
  },
  {
   "name": "Queen B Sushi",
@@ -196,7 +232,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02734,
   "mins": 7,
   "miles": 2.5,
-  "id": 14
+  "id": 17
  },
  {
   "name": "Thai Palace",
@@ -208,7 +244,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.0277,
   "mins": 7,
   "miles": 2.5,
-  "id": 15
+  "id": 18
  },
  {
   "name": "Bohemian Artifacts",
@@ -220,7 +256,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02249,
   "mins": 7,
   "miles": 2.6,
-  "id": 16
+  "id": 19
  },
  {
   "name": "Crema Craft Kitchen & Bar",
@@ -232,7 +268,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02702,
   "mins": 7,
   "miles": 2.6,
-  "id": 17
+  "id": 20
  },
  {
   "name": "Four 8 Fried Chicken",
@@ -244,7 +280,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02701,
   "mins": 7,
   "miles": 2.6,
-  "id": 18
+  "id": 21
  },
  {
   "name": "Kactus Kates",
@@ -256,7 +292,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02704,
   "mins": 7,
   "miles": 2.6,
-  "id": 19
+  "id": 22
  },
  {
   "name": "Nic's Italian Steak & Crab House",
@@ -268,7 +304,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02702,
   "mins": 7,
   "miles": 2.6,
-  "id": 20
+  "id": 23
  },
  {
   "name": "Old Town Cafe",
@@ -280,7 +316,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02715,
   "mins": 7,
   "miles": 2.6,
-  "id": 21
+  "id": 24
  },
  {
   "name": "Papillon II",
@@ -292,7 +328,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02737,
   "mins": 7,
   "miles": 2.6,
-  "id": 22
+  "id": 25
+ },
+ {
+  "name": "Pillsbury Wine Company",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "1012 N Main St, Cottonwood",
+  "note": "Tasting room in a historic house on two acres in Old Town, pouring wines from its Willcox vineyard.",
+  "lat": 34.74821,
+  "lng": -112.02716,
+  "mins": 7,
+  "miles": 2.6,
+  "id": 26
  },
  {
   "name": "Tantrum Wines",
@@ -304,7 +352,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02745,
   "mins": 7,
   "miles": 2.6,
-  "id": 23
+  "id": 27
  },
  {
   "name": "The Tavern Grille",
@@ -316,7 +364,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02757,
   "mins": 7,
   "miles": 2.6,
-  "id": 24
+  "id": 28
  },
  {
   "name": "The Tavern Hotel",
@@ -328,7 +376,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02801,
   "mins": 7,
   "miles": 2.6,
-  "id": 25
+  "id": 29
  },
  {
   "name": "Bocce",
@@ -340,19 +388,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02753,
   "mins": 7,
   "miles": 2.7,
-  "id": 26
- },
- {
-  "name": "Burning Tree / Rubrix Wines",
-  "cat": "Wineries",
-  "kind": "Tasting room",
-  "address": "1040 N Main St, Cottonwood",
-  "note": "Small-batch boutique wines, live music on weekends.",
-  "lat": 34.74893,
-  "lng": -112.02735,
-  "mins": 7,
-  "miles": 2.7,
-  "id": 27
+  "id": 30
  },
  {
   "name": "Da Vines Vineyard & Bistro",
@@ -364,7 +400,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02154,
   "mins": 7,
   "miles": 2.7,
-  "id": 28
+  "id": 31
  },
  {
   "name": "Jail Trail River Walk",
@@ -376,7 +412,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02771,
   "mins": 7,
   "miles": 2.7,
-  "id": 29
+  "id": 32
+ },
+ {
+  "name": "Rubrix Wines",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "1040 N Main St, Cottonwood",
+  "note": "Small-batch boutique wines, live music on weekends.",
+  "lat": 34.74893,
+  "lng": -112.02735,
+  "mins": 7,
+  "miles": 2.7,
+  "id": 33
+ },
+ {
+  "name": "The Copper Jackalope",
+  "cat": "Restaurants",
+  "kind": "Craft beer taproom",
+  "address": "1048 N Main St, Cottonwood",
+  "note": "Taproom pouring a wide range of Arizona craft beers, with indoor and outdoor seating.",
+  "lat": 34.74932,
+  "lng": -112.02736,
+  "mins": 7,
+  "miles": 2.7,
+  "id": 34
  },
  {
   "name": "Adriana's Mexican Food",
@@ -388,7 +448,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02834,
   "mins": 7,
   "miles": 2.8,
-  "id": 30
+  "id": 35
  },
  {
   "name": "Ay, Chihuahua! Mexican Food",
@@ -400,7 +460,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02833,
   "mins": 7,
   "miles": 2.8,
-  "id": 31
+  "id": 36
  },
  {
   "name": "Eden",
@@ -412,7 +472,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.00667,
   "mins": 7,
   "miles": 2.8,
-  "id": 32
+  "id": 37
+ },
+ {
+  "name": "The KROW Sports Bar & Grille",
+  "cat": "Restaurants",
+  "kind": "Sports bar & grill",
+  "address": "321 S Main St, Cottonwood",
+  "note": "Casual sports bar with 16 TVs and a game room, and online ordering for takeout.",
+  "lat": 34.7333,
+  "lng": -112.00968,
+  "mins": 7,
+  "miles": 2.9,
+  "id": 38
  },
  {
   "name": "MAI Thai on Main",
@@ -424,7 +496,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.00965,
   "mins": 7,
   "miles": 3.1,
-  "id": 33
+  "id": 39
+ },
+ {
+  "name": "Main Stage Sports Bar & Naughty Burgers",
+  "cat": "Restaurants",
+  "kind": "Sports bar & burgers",
+  "address": "1 S Main St, Cottonwood",
+  "note": "Big half-pound burgers, lots of TVs, plus karaoke and live music nights.",
+  "lat": 34.73846,
+  "lng": -112.00965,
+  "mins": 7,
+  "miles": 3.2,
+  "id": 40
  },
  {
   "name": "Arizona Stronghold Vineyards",
@@ -436,7 +520,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02703,
   "mins": 8,
   "miles": 2.7,
-  "id": 34
+  "id": 41
  },
  {
   "name": "Hog Wild BBQ",
@@ -448,7 +532,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02089,
   "mins": 8,
   "miles": 2.7,
-  "id": 35
+  "id": 42
  },
  {
   "name": "Iron Horse Inn",
@@ -460,7 +544,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02756,
   "mins": 8,
   "miles": 2.7,
-  "id": 36
+  "id": 43
  },
  {
   "name": "Winery 101",
@@ -472,7 +556,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02703,
   "mins": 8,
   "miles": 2.7,
-  "id": 37
+  "id": 44
  },
  {
   "name": "Merkin Vineyards Hilltop",
@@ -484,7 +568,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02845,
   "mins": 8,
   "miles": 2.9,
-  "id": 38
+  "id": 45
  },
  {
   "name": "Gayle's Chocolates",
@@ -496,7 +580,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.01325,
   "mins": 8,
   "miles": 3.1,
-  "id": 39
+  "id": 46
  },
  {
   "name": "Las Salsitas",
@@ -508,7 +592,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.00989,
   "mins": 8,
   "miles": 3.4,
-  "id": 40
+  "id": 47
  },
  {
   "name": "Lolita's Neveria",
@@ -520,7 +604,67 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.00989,
   "mins": 8,
   "miles": 3.4,
-  "id": 41
+  "id": 48
+ },
+ {
+  "name": "Romeros Panaderia",
+  "cat": "Restaurants",
+  "kind": "Mexican bakery",
+  "address": "304 N 15th St, Cottonwood",
+  "note": "Inexpensive pan dulce and conchas; go early, since the cases thin out by late morning.",
+  "lat": 34.74207,
+  "lng": -112.01046,
+  "mins": 8,
+  "miles": 3.5,
+  "id": 49
+ },
+ {
+  "name": "Riverfront Park",
+  "cat": "Sights",
+  "kind": "City park",
+  "address": "1284 E Riverfront Rd, Cottonwood",
+  "note": "City park next to Dead Horse Ranch with playgrounds, a disc golf course, sports fields and the big event lawn. Also here: the Thunder Valley Rally (September) and the Verde Valley Wine Festival (May).",
+  "lat": 34.7478,
+  "lng": -112.01721,
+  "mins": 9,
+  "miles": 3.2,
+  "id": 50
+ },
+ {
+  "name": "Southwest Wine Center (Yavapai College)",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "601 W Black Hills Dr, Clarkdale",
+  "note": "Student-run teaching winery with a tasting room on the Yavapai College campus.",
+  "lat": 34.73976,
+  "lng": -112.05423,
+  "mins": 9,
+  "miles": 3.2,
+  "id": 51
+ },
+ {
+  "name": "Hermosillo Hot Dogs",
+  "cat": "Restaurants",
+  "kind": "Sonoran hot dogs & tacos",
+  "address": "1000 Main St, Clarkdale",
+  "note": "Sonoran-style hot dogs, tacos and margaritas, with a patio facing Clarkdale's town park.",
+  "lat": 34.77103,
+  "lng": -112.06009,
+  "mins": 10,
+  "miles": 5.0,
+  "id": 52
+ },
+ {
+  "name": "10-12 Lounge",
+  "cat": "Restaurants",
+  "kind": "Bar",
+  "address": "910 Main St, Clarkdale",
+  "note": "Laid-back Main Street bar, next door to Smelter Town Brewery.",
+  "lat": 34.7714,
+  "lng": -112.05806,
+  "mins": 10,
+  "miles": 5.1,
+  "id": 53
  },
  {
   "name": "Smelter Town Brewery",
@@ -532,19 +676,55 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.05774,
   "mins": 10,
   "miles": 5.1,
-  "id": 42
+  "id": 54
+ },
+ {
+  "name": "Violette's Bakery Cafe",
+  "cat": "Restaurants",
+  "kind": "French-style bakery cafe",
+  "address": "900 Main St, Clarkdale",
+  "note": "Locals line up for the morning pastries and waffles; cinnamon rolls on Thursdays and Saturdays only, and it closes at 2 pm.",
+  "lat": 34.77135,
+  "lng": -112.05758,
+  "mins": 10,
+  "miles": 5.2,
+  "id": 55
+ },
+ {
+  "name": "Copper Art Museum",
+  "cat": "Sights",
+  "kind": "Museum",
+  "address": "849 Main St, Clarkdale",
+  "note": "Thousands of copper pieces in Clarkdale's former high school; an easy hour.",
+  "lat": 34.77102,
+  "lng": -112.05687,
+  "mins": 11,
+  "miles": 5.1,
+  "id": 56
+ },
+ {
+  "name": "Clarkdale Historical Society Museum & Historic District",
+  "cat": "Sights",
+  "kind": "Museum & historic district",
+  "address": "900 First North St, Clarkdale",
+  "note": "Small company-town museum; then stroll the National Register historic district around Main St and the Clark Memorial Clubhouse.",
+  "lat": 34.77246,
+  "lng": -112.05767,
+  "mins": 11,
+  "miles": 5.2,
+  "id": 57
  },
  {
   "name": "Dead Horse Ranch State Park",
   "cat": "Outdoors",
   "kind": "State park",
   "address": "675 Dead Horse Ranch Rd, Cottonwood",
-  "note": "River trails, kayaking, fishing lagoons and great birding. $10–$20 per vehicle.",
+  "note": "River trails, kayaking, fishing lagoons and great birding. $10–$20 per vehicle. Also here: Lagoon Loops (West, Middle, East) (easy hike); Raptor Hill, Thumper and Lime Kiln Loop (moderate hike); Tavasci Marsh Trail (easy hike); and trout fishing in the lagoons in winter and spring (Arizona license needed from age 10).",
   "lat": 34.75411,
   "lng": -112.01892,
   "mins": 12,
   "miles": 4.0,
-  "id": 43
+  "id": 58
  },
  {
   "name": "Verde River at Dead Horse Ranch",
@@ -556,19 +736,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.01852,
   "mins": 12,
   "miles": 4.0,
-  "id": 44
+  "id": 59
+ },
+ {
+  "name": "Verde Santa Fe Golf Club (Agave Highlands)",
+  "cat": "Outdoors",
+  "kind": "Golf course",
+  "address": "1915 S Verde Santa Fe Pkwy, Cornville",
+  "note": "Public 18-hole course closest to the house, usually a better value than the Sedona courses.",
+  "lat": 34.72439,
+  "lng": -111.96094,
+  "mins": 12,
+  "miles": 5.4,
+  "id": 60
  },
  {
   "name": "Verde Canyon Railroad",
   "cat": "Sights",
   "kind": "Scenic train",
   "address": "300 N Broadway, Clarkdale",
-  "note": "A 4-hour vintage train ride through the Verde Canyon. Book early.",
+  "note": "A 4-hour vintage train ride through the Verde Canyon. Book early. Also here: Copper Spike Cafe (cafe at Verde Canyon Railroad depot).",
   "lat": 34.77511,
   "lng": -112.057,
   "mins": 12,
   "miles": 5.6,
-  "id": 45
+  "id": 61
  },
  {
   "name": "Blazin' M Ranch",
@@ -580,7 +772,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02444,
   "mins": 13,
   "miles": 4.2,
-  "id": 46
+  "id": 62
  },
  {
   "name": "Tuzigoot National Monument",
@@ -592,7 +784,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.02629,
   "mins": 15,
   "miles": 5.6,
-  "id": 47
+  "id": 63
+ },
+ {
+  "name": "Manzanita Restaurant",
+  "cat": "Restaurants",
+  "kind": "German / European",
+  "address": "11425 E Cornville Rd, Cornville",
+  "note": "Family-run European restaurant known for sauerbraten and schnitzel; reservations suggested, open Tuesday to Sunday.",
+  "lat": 34.71717,
+  "lng": -111.90168,
+  "mins": 17,
+  "miles": 8.7,
+  "id": 64
  },
  {
   "name": "Jerome",
@@ -604,7 +808,79 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11377,
   "mins": 17,
   "miles": 8.9,
-  "id": 48
+  "id": 65
+ },
+ {
+  "name": "The Flatiron",
+  "cat": "Restaurants",
+  "kind": "Breakfast & coffee cafe",
+  "address": "416 Main St, Jerome",
+  "note": "Tiny cafe at the fork in Main Street, known for scones and breakfast quesadillas; closed Tuesday and Wednesday.",
+  "lat": 34.74957,
+  "lng": -112.1147,
+  "mins": 18,
+  "miles": 9.0,
+  "id": 66
+ },
+ {
+  "name": "Caduceus Cellars & Merkin Vineyards Tasting Room",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "158 Main St, Jerome",
+  "note": "Maynard James Keenan's original Jerome tasting room on Main Street, open year-round.",
+  "lat": 34.75133,
+  "lng": -112.11644,
+  "mins": 19,
+  "miles": 9.1,
+  "id": 67
+ },
+ {
+  "name": "Jerome Ghost Tours (ghost walks)",
+  "cat": "Sights",
+  "kind": "Evening walking tour",
+  "address": "Old Town Jerome; meeting point given at booking (US Ghost Adventures meets at the Connor Hotel, 160 Main St)",
+  "note": "Evening walking tour of Jerome's 'haunted' sites with EMF readers; steep streets, so wear good shoes.",
+  "lat": 34.75118,
+  "lng": -112.11625,
+  "mins": 19,
+  "miles": 9.1,
+  "id": 68
+ },
+ {
+  "name": "Jerome Historical Society Mine Museum",
+  "cat": "Sights",
+  "kind": "Museum",
+  "address": "200 Main St, Jerome",
+  "note": "Small, inexpensive museum and gift shop on Main Street covering Jerome's mining boom.",
+  "lat": 34.75102,
+  "lng": -112.11604,
+  "mins": 19,
+  "miles": 9.1,
+  "id": 69
+ },
+ {
+  "name": "Spirit Room",
+  "cat": "Restaurants",
+  "kind": "Historic saloon & live music",
+  "address": "166 Main St, Jerome",
+  "note": "Long-running saloon in the Connor Hotel with weekend afternoon bands and a Thursday open mic.",
+  "lat": 34.75129,
+  "lng": -112.11628,
+  "mins": 19,
+  "miles": 9.1,
+  "id": 70
+ },
+ {
+  "name": "Passion Cellars",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "301 Main St, Jerome",
+  "note": "Small Jerome tasting room with a rooftop patio over Main Street; flights of four wines.",
+  "lat": 34.75056,
+  "lng": -112.11581,
+  "mins": 19,
+  "miles": 9.2,
+  "id": 71
  },
  {
   "name": "The Clinkscale",
@@ -616,19 +892,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11585,
   "mins": 19,
   "miles": 9.2,
-  "id": 49
+  "id": 72
  },
  {
   "name": "The Haunted Pizano",
   "cat": "Restaurants",
   "kind": "Pizza / Italian",
   "address": "111 Main St, Jerome",
-  "note": "Stone-fired pizza and pasta from the Haunted Hamburger owners. Reservations recommended.",
+  "note": "Stone-fired pizza and pasta from the Haunted Hamburger owners. Reservations recommended. Also here: Grapes Restaurant & Bar (Italian / American).",
   "lat": 34.75143,
   "lng": -112.11704,
   "mins": 19,
   "miles": 9.2,
-  "id": 50
+  "id": 73
  },
  {
   "name": "Vaqueros Grill & Cantina",
@@ -640,7 +916,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11526,
   "mins": 19,
   "miles": 9.2,
-  "id": 51
+  "id": 74
  },
  {
   "name": "Haunted Hamburger",
@@ -652,7 +928,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11602,
   "mins": 19,
   "miles": 9.3,
-  "id": 52
+  "id": 75
+ },
+ {
+  "name": "Jerome State Historic Park & Audrey Headframe Park",
+  "cat": "Sights",
+  "kind": "State historic park · mine overlook",
+  "address": "100 Douglas Rd, Jerome",
+  "note": "Mining-history museum in the 1916 Douglas Mansion with a 3D model of Jerome's tunnels and big valley views. Next door, Audrey Headframe Park lets you stand on glass over a 1,900-foot mine shaft (free).",
+  "lat": 34.75378,
+  "lng": -112.11263,
+  "mins": 19,
+  "miles": 9.3,
+  "id": 76
  },
  {
   "name": "Lime Kiln Trail",
@@ -664,7 +952,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.90066,
   "mins": 19,
   "miles": 11.4,
-  "id": 53
+  "id": 77
  },
  {
   "name": "Alcantara Vineyards",
@@ -676,7 +964,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.94603,
   "mins": 20,
   "miles": 8.3,
-  "id": 54
+  "id": 78
+ },
+ {
+  "name": "Gold King Mine & Ghost Town",
+  "cat": "Sights",
+  "kind": "Mining ghost town",
+  "address": "Perkinsville Rd (about 1 mile past the Jerome fire station), Jerome",
+  "note": "Quirky outdoor collection of old mining machinery, vehicles, buildings and animals, with gold panning extra; allow 2–3 hours.",
+  "lat": 34.75655,
+  "lng": -112.13083,
+  "mins": 20,
+  "miles": 10.2,
+  "id": 79
  },
  {
   "name": "Up the Creek Bistro & Wine Bar",
@@ -688,7 +988,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.89425,
   "mins": 20,
   "miles": 11.9,
-  "id": 55
+  "id": 80
+ },
+ {
+  "name": "Out of Africa Wildlife Park",
+  "cat": "Sights",
+  "kind": "Wildlife park",
+  "address": "3505 W State Route 260, Camp Verde",
+  "note": "Big-cat feeding show, an African bush safari ride and a zip line; plan about half a day.",
+  "lat": 34.6112,
+  "lng": -111.92421,
+  "mins": 25,
+  "miles": 12.2,
+  "id": 81
  },
  {
   "name": "Javelina Leap Vineyard, Winery & Bistro",
@@ -700,7 +1012,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.88803,
   "mins": 25,
   "miles": 12.7,
-  "id": 56
+  "id": 82
+ },
+ {
+  "name": "Oak Creek Vineyards & Winery",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "1555 N Page Springs Rd, Cornville",
+  "note": "Family-owned boutique winery on Page Springs Road; taste under the mesquite trees.",
+  "lat": 34.75931,
+  "lng": -111.88911,
+  "mins": 25,
+  "miles": 12.7,
+  "id": 83
  },
  {
   "name": "Bubbling Ponds Preserve",
@@ -712,7 +1036,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.89161,
   "mins": 25,
   "miles": 12.9,
-  "id": 57
+  "id": 84
  },
  {
   "name": "Page Springs Cellars",
@@ -724,7 +1048,43 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.89484,
   "mins": 25,
   "miles": 13.1,
-  "id": 58
+  "id": 85
+ },
+ {
+  "name": "Girdner Trail (Sedona Cultural Park)",
+  "cat": "Hikes",
+  "kind": "Easy hike",
+  "address": "Cultural Park Pl at SR 89A (traffic signal), West Sedona",
+  "note": "Follows the Dry Creek wash through juniper flats with red rock views. Turn around whenever you like; the full trail is 4.7 mi each way.",
+  "lat": 34.85251,
+  "lng": -111.83154,
+  "mins": 25,
+  "miles": 16.9,
+  "id": 86
+ },
+ {
+  "name": "Verde Brewing Company",
+  "cat": "Restaurants",
+  "kind": "Brewery & kitchen",
+  "address": "724 Industrial Dr, #7A, Camp Verde",
+  "note": "Camp Verde's brewery, with a food menu and a dog-friendly beer garden near I-17.",
+  "lat": 34.57993,
+  "lng": -111.88078,
+  "mins": 30,
+  "miles": 14.7,
+  "id": 87
+ },
+ {
+  "name": "Crusty's Pizza",
+  "cat": "Restaurants",
+  "kind": "Pizza",
+  "address": "522 Finnie Flat Rd, Ste A, Camp Verde",
+  "note": "Popular local pizza, wings and subs; call ahead for takeout because 4 to 6 pm gets busy.",
+  "lat": 34.5658,
+  "lng": -111.86336,
+  "mins": 30,
+  "miles": 15.8,
+  "id": 88
  },
  {
   "name": "Moscato Italian Restaurant",
@@ -736,19 +1096,43 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.85466,
   "mins": 30,
   "miles": 16.4,
-  "id": 59
+  "id": 89
  },
  {
   "name": "Thanks A Latte",
   "cat": "Restaurants",
   "kind": "Coffee / Café",
   "address": "348 S Main St, Camp Verde",
-  "note": "Roasts its own coffee, with light breakfast and lunch and a pet-friendly patio. Closed Monday and Tuesday.",
+  "note": "Roasts its own coffee, with light breakfast and lunch and a pet-friendly patio. Closed Monday and Tuesday. Also here: Montezuma Burger Haus (burgers & breakfast); Astoria International Bistro (Eastern European bistro).",
   "lat": 34.56487,
   "lng": -111.85522,
   "mins": 30,
   "miles": 16.4,
-  "id": 60
+  "id": 90
+ },
+ {
+  "name": "El Patio Bar & Grill",
+  "cat": "Restaurants",
+  "kind": "Mexican",
+  "address": "1955 E Cornville Rd, Lake Montezuma",
+  "note": "Family-owned Mexican spot near Montezuma Well, liked for fajitas and margaritas.",
+  "lat": 34.64067,
+  "lng": -111.81666,
+  "mins": 30,
+  "miles": 16.5,
+  "id": 91
+ },
+ {
+  "name": "Fort Verde State Historic Park",
+  "cat": "Sights",
+  "kind": "State historic park",
+  "address": "125 E Hollamon St, Camp Verde",
+  "note": "Restored 1870s Army post with furnished officers' quarters; Victorian Christmas décor in December.",
+  "lat": 34.56432,
+  "lng": -111.85286,
+  "mins": 30,
+  "miles": 16.6,
+  "id": 92
  },
  {
   "name": "La Casita",
@@ -760,7 +1144,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.85602,
   "mins": 30,
   "miles": 16.6,
-  "id": 61
+  "id": 93
+ },
+ {
+  "name": "Cliff Castle Casino Hotel & Shake, Rattle & Bowl",
+  "cat": "Sights",
+  "kind": "Casino & bowling",
+  "address": "555 W Middle Verde Rd, Camp Verde",
+  "note": "Casino with a 20-lane bowling center and cosmic bowling on weekend nights; a good rainy-day family option.",
+  "lat": 34.60644,
+  "lng": -111.86232,
+  "mins": 30,
+  "miles": 17.2,
+  "id": 94
  },
  {
   "name": "Pisa Lisa (West Sedona)",
@@ -772,7 +1168,55 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.79972,
   "mins": 30,
   "miles": 18.6,
-  "id": 62
+  "id": 95
+ },
+ {
+  "name": "Chimney Rock Loop (Thunder Mountain)",
+  "cat": "Hikes",
+  "kind": "Easy hike",
+  "address": "Thunder Mountain Rd or end of Andante Dr, West Sedona",
+  "note": "A short loop around Chimney Rock with views of Capitol Butte, right in town and good for sunset.",
+  "lat": 34.87184,
+  "lng": -111.81207,
+  "mins": 30,
+  "miles": 18.8,
+  "id": 96
+ },
+ {
+  "name": "Coffee Pot Restaurant",
+  "cat": "Restaurants",
+  "kind": "Breakfast diner",
+  "address": "2050 W State Route 89A, Sedona",
+  "note": "Classic West Sedona breakfast stop with a 101-omelet menu; expect a short weekend wait.",
+  "lat": 34.86434,
+  "lng": -111.79674,
+  "mins": 30,
+  "miles": 18.8,
+  "id": 97
+ },
+ {
+  "name": "Amitabha Stupa & Peace Park",
+  "cat": "Sights",
+  "kind": "Peace park",
+  "address": "2650 Pueblo Dr, Sedona",
+  "note": "Quiet Buddhist stupa on a juniper hillside with red-rock views; short walk, please be respectful.",
+  "lat": 34.87387,
+  "lng": -111.80767,
+  "mins": 30,
+  "miles": 19.2,
+  "id": 98
+ },
+ {
+  "name": "ChocolaTree",
+  "cat": "Restaurants",
+  "kind": "Organic vegetarian cafe & chocolatier",
+  "address": "1595 W State Route 89A, Sedona",
+  "note": "Organic plant-based meals, elixirs and handmade chocolate in a garden setting in West Sedona.",
+  "lat": 34.86296,
+  "lng": -111.78843,
+  "mins": 30,
+  "miles": 19.3,
+  "id": 99
  },
  {
   "name": "Crescent Moon Picnic Site (Red Rock Crossing)",
@@ -784,7 +1228,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.80755,
   "mins": 30,
   "miles": 19.4,
-  "id": 63
+  "id": 100
  },
  {
   "name": "Red Rock Crossing (Crescent Moon)",
@@ -796,19 +1240,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.80715,
   "mins": 30,
   "miles": 19.4,
-  "id": 64
+  "id": 101
  },
  {
   "name": "Sugarloaf Loop",
   "cat": "Hikes",
   "kind": "Easy–moderate hike",
   "address": "Sugarloaf Trailhead, Buena Vista Dr, West Sedona",
-  "note": "A short loop with views of Coffee Pot Rock and a quick optional summit. Nice for a sunset walk.",
+  "note": "A short loop with views of Coffee Pot Rock and a quick optional summit. Nice for a sunset walk. Also here: Teacup Trail (easy hike).",
   "lat": 34.87441,
   "lng": -111.79647,
   "mins": 30,
   "miles": 19.8,
-  "id": 65
+  "id": 102
  },
  {
   "name": "Airport Loop Trail",
@@ -820,7 +1264,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.78021,
   "mins": 30,
   "miles": 20.2,
-  "id": 66
+  "id": 103
  },
  {
   "name": "Mariposa Latin Inspired Grill",
@@ -832,7 +1276,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.77473,
   "mins": 30,
   "miles": 20.2,
-  "id": 67
+  "id": 104
  },
  {
   "name": "Sedona Airport Overlook",
@@ -844,7 +1288,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.77912,
   "mins": 30,
   "miles": 20.2,
-  "id": 68
+  "id": 105
  },
  {
   "name": "Hideaway House",
@@ -856,7 +1300,55 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76319,
   "mins": 30,
   "miles": 20.9,
-  "id": 69
+  "id": 106
+ },
+ {
+  "name": "Pink Jeep Tours (Broken Arrow)",
+  "cat": "Sights",
+  "kind": "Jeep tour",
+  "address": "204 N State Route 89A, Sedona",
+  "note": "Signature 2-hour off-road ride on Broken Arrow, the only operator permitted on that trail; it's bumpy.",
+  "lat": 34.86896,
+  "lng": -111.76101,
+  "mins": 30,
+  "miles": 21.1,
+  "id": 107
+ },
+ {
+  "name": "Salt Mine Wine",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "536 W Salt Mine Rd, Camp Verde",
+  "note": "Small Camp Verde winery with a weekend tasting room that also hosts art shows.",
+  "lat": 34.55631,
+  "lng": -111.86305,
+  "mins": 35,
+  "miles": 17.6,
+  "id": 108
+ },
+ {
+  "name": "Robbie's",
+  "cat": "Restaurants",
+  "kind": "American bar & grill",
+  "address": "5155 N Dave Wingfield Rd, Lake Montezuma",
+  "note": "Casual local hangout for burgers, pizza and beer, with a morning breakfast cafe.",
+  "lat": 34.64422,
+  "lng": -111.78959,
+  "mins": 35,
+  "miles": 18.5,
+  "id": 109
+ },
+ {
+  "name": "Montezuma Castle National Monument",
+  "cat": "Sights",
+  "kind": "National monument",
+  "address": "2800 Montezuma Castle Hwy, Camp Verde",
+  "note": "A short, flat paved loop to a five-story cliff dwelling; the fee also covers Tuzigoot for 7 days.",
+  "lat": 34.61309,
+  "lng": -111.83667,
+  "mins": 35,
+  "miles": 19.0,
+  "id": 110
  },
  {
   "name": "Red Rock State Park",
@@ -868,19 +1360,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.82863,
   "mins": 35,
   "miles": 19.1,
-  "id": 70
+  "id": 111
  },
  {
   "name": "Devil's Bridge",
   "cat": "Hikes",
   "kind": "Moderate hike",
   "address": "Mescal Trailhead, Long Canyon Rd, West Sedona",
-  "note": "Sedona's largest natural arch. Go early — there's often a line for photos on the bridge, and the final stone steps are steep.",
+  "note": "Sedona's largest natural arch. Go early — there's often a line for photos on the bridge, and the final stone steps are steep. Also here: Mescal Trail / Mescal Mountain Loop (moderate hike); Long Canyon Trail (moderate hike).",
   "lat": 34.90184,
   "lng": -111.82674,
   "mins": 35,
   "miles": 20.8,
-  "id": 71
+  "id": 112
+ },
+ {
+  "name": "Cress on Oak Creek",
+  "cat": "Restaurants",
+  "kind": "Fine dining",
+  "address": "301 L'Auberge Ln, Sedona",
+  "note": "Creekside fine dining at L'Auberge de Sedona, the special-occasion pick; reserve ahead.",
+  "lat": 34.8687,
+  "lng": -111.75964,
+  "mins": 35,
+  "miles": 21.1,
+  "id": 113
  },
  {
   "name": "Tlaquepaque Arts Village",
@@ -892,7 +1396,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76281,
   "mins": 35,
   "miles": 21.1,
-  "id": 72
+  "id": 114
+ },
+ {
+  "name": "Oak Creek Brewery & Grill",
+  "cat": "Restaurants",
+  "kind": "Brewpub",
+  "address": "336 State Route 179, Ste D201, Sedona",
+  "note": "Brewpub upstairs at Tlaquepaque with a patio and red rock views. (The separate West Sedona brewery has closed; this one is open.)",
+  "lat": 34.86129,
+  "lng": -111.76252,
+  "mins": 35,
+  "miles": 21.2,
+  "id": 115
+ },
+ {
+  "name": "Sedona helicopter tours (Apex Air Tours, Guidance Air)",
+  "cat": "Sights",
+  "kind": "Helicopter tours",
+  "address": "Sedona Airport, 1225 Airport Rd (Apex) / 1200 Airport Rd (Guidance Air), Sedona",
+  "note": "15–45 minute scenic flights over the red rocks and canyons, all from Sedona Airport.",
+  "lat": 34.8482,
+  "lng": -111.79064,
+  "mins": 35,
+  "miles": 21.2,
+  "id": 116
  },
  {
   "name": "Uptown Sedona",
@@ -904,7 +1432,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76092,
   "mins": 35,
   "miles": 21.2,
-  "id": 73
+  "id": 117
  },
  {
   "name": "Elote Cafe",
@@ -916,19 +1444,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76089,
   "mins": 35,
   "miles": 21.3,
-  "id": 74
+  "id": 118
  },
  {
   "name": "Soldier Pass Trail",
   "cat": "Hikes",
   "kind": "Moderate hike",
   "address": "Soldier Pass Trailhead, West Sedona",
-  "note": "Passes Devil's Kitchen sinkhole and the Seven Sacred Pools, then climbs to a cave. The lot has only 14 spaces, so the shuttle is the easy way in.",
+  "note": "Passes Devil's Kitchen sinkhole and the Seven Sacred Pools, then climbs to a cave. The lot has only 14 spaces, so the shuttle is the easy way in. Also here: Seven Sacred Pools (easy hike).",
   "lat": 34.88435,
   "lng": -111.78367,
   "mins": 35,
   "miles": 21.3,
-  "id": 75
+  "id": 119
+ },
+ {
+  "name": "Sedona Arts Center",
+  "cat": "Sights",
+  "kind": "Art gallery",
+  "address": "15 Art Barn Rd, Sedona",
+  "note": "Uptown gallery of local fine art and rotating exhibitions; classes are offered too.",
+  "lat": 34.87238,
+  "lng": -111.75765,
+  "mins": 35,
+  "miles": 21.4,
+  "id": 120
  },
  {
   "name": "Margs Draw Trail",
@@ -940,7 +1480,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76263,
   "mins": 35,
   "miles": 21.6,
-  "id": 76
+  "id": 121
  },
  {
   "name": "Birthing Cave",
@@ -952,7 +1492,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.83617,
   "mins": 35,
   "miles": 21.7,
-  "id": 77
+  "id": 122
+ },
+ {
+  "name": "Sedona Heritage Museum",
+  "cat": "Sights",
+  "kind": "Museum",
+  "address": "735 Jordan Rd, Sedona",
+  "note": "Pioneer orchard homestead in Jordan Historical Park covering Sedona's ranching and movie-making past.",
+  "lat": 34.87829,
+  "lng": -111.76272,
+  "mins": 35,
+  "miles": 21.8,
+  "id": 123
  },
  {
   "name": "Huckaby Trail",
@@ -964,7 +1516,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.7486,
   "mins": 35,
   "miles": 22.1,
-  "id": 78
+  "id": 124
  },
  {
   "name": "Boynton Canyon Trail",
@@ -976,7 +1528,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.84915,
   "mins": 35,
   "miles": 22.3,
-  "id": 79
+  "id": 125
  },
  {
   "name": "Wilson Mountain",
@@ -988,7 +1540,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.74245,
   "mins": 35,
   "miles": 22.7,
-  "id": 80
+  "id": 126
+ },
+ {
+  "name": "Palatki Heritage Site",
+  "cat": "Hikes",
+  "kind": "Easy hike · reservation",
+  "address": "10950 FR 795, Sedona",
+  "note": "Short guided walks to Sinagua cliff dwellings and a rock-art grotto. Bring photo ID. Timed reservation on Recreation.gov.",
+  "lat": 34.91597,
+  "lng": -111.90222,
+  "mins": 40,
+  "miles": 19.0,
+  "id": 127
  },
  {
   "name": "Bear Mountain",
@@ -1000,7 +1564,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.8641,
   "mins": 40,
   "miles": 19.7,
-  "id": 81
+  "id": 128
  },
  {
   "name": "Doe Mountain",
@@ -1012,19 +1576,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.8641,
   "mins": 40,
   "miles": 19.7,
-  "id": 82
+  "id": 129
+ },
+ {
+  "name": "Clear Creek Vineyard & Winery",
+  "cat": "Wineries",
+  "kind": "Tasting room",
+  "address": "4053 E State Route 260, Camp Verde",
+  "note": "Estate vineyard pouring mostly red Rio Claro wines, with wine and chocolate tastings.",
+  "lat": 34.52918,
+  "lng": -111.78391,
+  "mins": 40,
+  "miles": 21.8,
+  "id": 130
  },
  {
   "name": "Brins Mesa Trail",
   "cat": "Hikes",
   "kind": "Moderate hike",
   "address": "Jim Thompson / Jordan Road Trailhead, Uptown",
-  "note": "A steady climb to an open mesa with wide views; can be linked with Soldier Pass. Little shade.",
+  "note": "A steady climb to an open mesa with wide views; can be linked with Soldier Pass. Little shade. Also here: Jim Thompson Trail (moderate hike).",
   "lat": 34.888,
   "lng": -111.76845,
   "mins": 40,
   "miles": 22.6,
-  "id": 83
+  "id": 131
  },
  {
   "name": "Fay Canyon Trail",
@@ -1036,7 +1612,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.85723,
   "mins": 40,
   "miles": 22.7,
-  "id": 84
+  "id": 132
  },
  {
   "name": "Grasshopper Point",
@@ -1048,7 +1624,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.7316,
   "mins": 40,
   "miles": 23.6,
-  "id": 85
+  "id": 133
  },
  {
   "name": "Chapel of the Holy Cross",
@@ -1060,7 +1636,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76676,
   "mins": 40,
   "miles": 24.5,
-  "id": 86
+  "id": 134
  },
  {
   "name": "Little Horse Trail to Chicken Point",
@@ -1072,7 +1648,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.77606,
   "mins": 40,
   "miles": 24.5,
-  "id": 87
+  "id": 135
  },
  {
   "name": "Cathedral Rock Trail",
@@ -1084,7 +1660,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.7886,
   "mins": 40,
   "miles": 24.8,
-  "id": 88
+  "id": 136
  },
  {
   "name": "Woodchute Trail (Mingus Mountain)",
@@ -1096,7 +1672,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.16029,
   "mins": 45,
   "miles": 17.4,
-  "id": 89
+  "id": 137
+ },
+ {
+  "name": "Cockscomb Trail",
+  "cat": "Hikes",
+  "kind": "Easy hike",
+  "address": "Boynton Pass Rd (FR 152C), Sedona",
+  "note": "Open desert around Doe Mountain to the base of the jagged Cockscomb. Add the Aerie Trail for a 5.4 mi loop.",
+  "lat": 34.88582,
+  "lng": -111.86976,
+  "mins": 45,
+  "miles": 20.1,
+  "id": 138
  },
  {
   "name": "Cucina Rustica",
@@ -1108,7 +1696,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76421,
   "mins": 45,
   "miles": 21.4,
-  "id": 90
+  "id": 139
  },
  {
   "name": "Montezuma Well",
@@ -1120,7 +1708,31 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.75436,
   "mins": 45,
   "miles": 21.4,
-  "id": 91
+  "id": 140
+ },
+ {
+  "name": "Sedona Golf Resort",
+  "cat": "Outdoors",
+  "kind": "Golf course",
+  "address": "35 Ridge Trail Dr, Sedona",
+  "note": "Public course off SR-179 known for its Cathedral Rock views; twilight rates are lower.",
+  "lat": 34.77285,
+  "lng": -111.76798,
+  "mins": 45,
+  "miles": 21.5,
+  "id": 141
+ },
+ {
+  "name": "Butterfly Burger",
+  "cat": "Restaurants",
+  "kind": "Upscale burgers & cocktails",
+  "address": "6657 State Route 179, Village of Oak Creek",
+  "note": "Gourmet burgers and cocktails in the Village of Oak Creek, the closest Sedona-area stop coming from Cottonwood via 179.",
+  "lat": 34.77834,
+  "lng": -111.76244,
+  "mins": 45,
+  "miles": 21.6,
+  "id": 142
  },
  {
   "name": "Pisa Lisa (Village of Oak Creek)",
@@ -1132,7 +1744,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76268,
   "mins": 45,
   "miles": 21.6,
-  "id": 92
+  "id": 143
  },
  {
   "name": "Red Rock Cafe",
@@ -1144,7 +1756,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76426,
   "mins": 45,
   "miles": 21.7,
-  "id": 93
+  "id": 144
+ },
+ {
+  "name": "Oakcreek Country Club",
+  "cat": "Outdoors",
+  "kind": "Golf course",
+  "address": "690 Bell Rock Blvd, Sedona",
+  "note": "Robert Trent Jones-designed course in Village of Oak Creek with red-rock views; semi-private, so call about public tee times.",
+  "lat": 34.7827,
+  "lng": -111.76747,
+  "mins": 45,
+  "miles": 22.2,
+  "id": 145
  },
  {
   "name": "Bell Trail to The Crack (Wet Beaver Creek)",
@@ -1156,7 +1780,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.71339,
   "mins": 45,
   "miles": 24.6,
-  "id": 94
+  "id": 146
  },
  {
   "name": "The Crack at Wet Beaver Creek",
@@ -1168,7 +1792,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.71299,
   "mins": 45,
   "miles": 24.6,
-  "id": 95
+  "id": 147
  },
  {
   "name": "Bell Rock & Courthouse Butte Loop",
@@ -1180,7 +1804,19 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.76649,
   "mins": 45,
   "miles": 26.0,
-  "id": 96
+  "id": 148
+ },
+ {
+  "name": "Vultee Arch via Sterling Pass",
+  "cat": "Hikes",
+  "kind": "Hard hike",
+  "address": "SR 89A in Oak Creek Canyon, near Manzanita",
+  "note": "A very steep first mile over a forested pass, then down to a natural sandstone arch. About 1,981 ft of climbing to the pass.",
+  "lat": 34.93665,
+  "lng": -111.74712,
+  "mins": 45,
+  "miles": 27.3,
+  "id": 149
  },
  {
   "name": "Slide Rock State Park",
@@ -1192,7 +1828,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.7528,
   "mins": 45,
   "miles": 27.9,
-  "id": 97
+  "id": 150
  },
  {
   "name": "Parsons Spring",
@@ -1204,7 +1840,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.06887,
   "mins": 50,
   "miles": 15.1,
-  "id": 98
+  "id": 151
  },
  {
   "name": "Parsons Trail (Sycamore Canyon)",
@@ -1216,7 +1852,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.06927,
   "mins": 50,
   "miles": 15.1,
-  "id": 99
+  "id": 152
  },
  {
   "name": "Mingus Mountain View Point Loop",
@@ -1228,7 +1864,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -112.11802,
   "mins": 50,
   "miles": 19.3,
-  "id": 100
+  "id": 153
  },
  {
   "name": "Crane Petroglyph Heritage Site",
@@ -1240,7 +1876,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.71607,
   "mins": 50,
   "miles": 25.2,
-  "id": 101
+  "id": 154
  },
  {
   "name": "Baldwin Loop",
@@ -1252,6 +1888,42 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "lng": -111.80243,
   "mins": 55,
   "miles": 25.4,
-  "id": 102
+  "id": 155
+ },
+ {
+  "name": "Arcosanti",
+  "cat": "Sights",
+  "kind": "Day trip · guided tours",
+  "address": "13555 S Cross L Rd, Mayer",
+  "note": "Paolo Soleri's experimental desert 'arcology' town about 45 minutes south; guided tours are required, and the café sells its famous bronze bells.",
+  "lat": 34.34278,
+  "lng": -112.10063,
+  "mins": 55,
+  "miles": 40.1,
+  "id": 156
+ },
+ {
+  "name": "Prescott: Whiskey Row & Sharlot Hall Museum",
+  "cat": "Sights",
+  "kind": "Day trip",
+  "address": "Courthouse Plaza, Montezuma St, Prescott; Sharlot Hall Museum, 415 W Gurley St",
+  "note": "Day trip over Mingus Mountain; walk the historic saloon row and courthouse square, then the territorial-history museum two blocks away.",
+  "lat": 34.54095,
+  "lng": -112.47074,
+  "mins": 80,
+  "miles": 43.3,
+  "id": 157
+ },
+ {
+  "name": "Bob Bear Trail (Fossil Creek)",
+  "cat": "Hikes",
+  "kind": "Hard hike · full day",
+  "address": "FR 708 off SR 87, Strawberry, AZ",
+  "note": "Descends to the turquoise water near Fossil Springs; the climb back out is steep.",
+  "lat": 34.40674,
+  "lng": -111.5684,
+  "mins": 95,
+  "miles": 45.8,
+  "id": 158
  }
 ];

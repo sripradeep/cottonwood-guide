@@ -2,8 +2,8 @@
  * header, hero, House Essentials card, then the area sections. */
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
-  ArrowRight, Car, Clock, Download, ExternalLink, Flame, Home as HomeIcon, Key, MapPin, MessageCircle,
-  Map as MapIcon, Mountain, Navigation, Share, ShoppingBag, Sparkles, Star, Thermometer, Trash2, Utensils, Waves, Wifi, Wine, X,
+  ArrowRight, CalendarDays, Car, Clock, Compass, Download, ExternalLink, Flame, Home as HomeIcon, Info, Key, MapPin, MessageCircle,
+  Map as MapIcon, Mountain, Navigation, Route, Share, ShoppingBag, Sparkles, Star, Thermometer, Ticket, Trash2, Utensils, Waves, Wifi, Wine, X,
 } from "lucide-react";
 import {
   CardLink, HOST_PHONE, HOST_SMS, SearchButton, SearchOverlay, canSaveToHomeScreen, copyText, isIOS, slugify,
@@ -22,7 +22,10 @@ const HOWTO_ICONS: Record<C.HowTo["icon"], ReactNode> = {
 const NAV: [string, string][] = [
   ["wine", "Wine Country"],
   ["daytrips", "Day Trips"],
+  ["things", "Things to Do"],
+  ["drives", "Scenic Drives"],
   ["outdoors", "Outdoors"],
+  ["hikes", "Hikes"],
   ["antiques", "Antiques"],
   ["dining", "Dining"],
   ["tips", "Guest Tips"],
@@ -123,6 +126,93 @@ function ListCard({ id, cat, title, kicker, children }: { id: string; cat: strin
       <h4>{title}</h4>
       {children}
     </div>
+  );
+}
+
+const mapsUrl = (q: string) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+/** "609 W Fir St, Cottonwood · ~7 min drive" -> "609 W Fir St, Cottonwood" */
+const plainAddr = (a: string) => a.split(" · ")[0];
+
+function MapLink({ q, children = "Map" }: { q: string; children?: ReactNode }) {
+  return (
+    <a href={mapsUrl(q)} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+function HikeCard({ h, cat, prefix }: { h: C.Hike; cat: string; prefix: string }) {
+  return (
+    <ListCard id={prefix + slugify(h.name)} cat={cat} title={h.name} kicker={h.kicker}>
+      <p>{h.note}</p>
+      <p className="meta">
+        <MapPin />
+        <span>{h.where}</span>
+      </p>
+      {h.season && (
+        <p className="meta">
+          <CalendarDays />
+          <span>{h.season}</span>
+        </p>
+      )}
+      {h.status && (
+        <p className="meta">
+          <Info />
+          <span>{h.status}</span>
+        </p>
+      )}
+      <p className="note">{h.pass}</p>
+    </ListCard>
+  );
+}
+
+function ThingCard({ t }: { t: C.Thing }) {
+  const kicker = [t.seasonal ? "Seasonal" : "", t.mins !== undefined ? `~${t.mins} min drive` : "", t.price].filter(Boolean).join(" · ");
+  return (
+    <ListCard id={"thing-" + slugify(t.name)} cat="Things to Do" title={t.name} kicker={kicker}>
+      <p>{t.note}</p>
+      <p className="meta">
+        <Clock />
+        <span>{t.hours}</span>
+      </p>
+      <p className="meta">
+        <Ticket />
+        <span>Booking: {t.booking}</span>
+      </p>
+      <p className="meta">
+        <MapPin />
+        <span>
+          {t.address} · <MapLink q={t.address} />
+        </span>
+      </p>
+    </ListCard>
+  );
+}
+
+function DriveCard({ d }: { d: C.ScenicDrive }) {
+  return (
+    <ListCard id={"drive-" + slugify(d.name)} cat="Scenic Drives" title={d.name} kicker={`About ${d.miles} mi`}>
+      <p>{d.highlights}</p>
+      <p className="meta">
+        <Route />
+        <span>{d.route}</span>
+      </p>
+      <p className="meta">
+        <Clock />
+        <span>{d.time}</span>
+      </p>
+      <p className="meta">
+        <Car />
+        <span>{d.road}</span>
+      </p>
+      <p className="meta">
+        <Info />
+        <span>
+          <b>Now:</b> {d.status}
+        </span>
+      </p>
+      <p className="note">Best: {d.season}</p>
+    </ListCard>
   );
 }
 
@@ -394,7 +484,7 @@ export default function GuidePage({ home }: { home: C.Home }) {
       {/* ── Wine country ── */}
       <section id="wine" className="section alt">
         <div className="wrap">
-          <SectionHead icon={<Wine />} kicker="Sip & Savor" title="Verde Valley" accent="Wine Country" lede="A dozen tasting rooms, all a short walk apart in Old Town." />
+          <SectionHead icon={<Wine />} kicker="Sip & Savor" title="Verde Valley" accent="Wine Country" lede="A dozen tasting rooms a short walk apart in Old Town, with more in Jerome, Clarkdale, Page Springs and Camp Verde." />
           <p style={{ maxWidth: 760, margin: "0 auto 28px", color: "var(--muted)", textAlign: "center" }}>{C.WINE_INTRO}</p>
           <TipBox>
             {C.WINE_TIP}
@@ -406,21 +496,30 @@ export default function GuidePage({ home }: { home: C.Home }) {
               ))}
             </div>
           </TipBox>
-          <div className="rules-grid">
-            {C.WINERIES.map(w => (
-              <ListCard key={w.name} id={"wine-" + slugify(w.name)} cat="Wine Country" title={w.name}>
-                <p className="meta">
-                  <MapPin />
-                  {w.address}
-                </p>
-                <p className="meta">
-                  <Clock />
-                  {w.hours}
-                </p>
-                {w.note && <p className="note">{w.note}</p>}
-              </ListCard>
-            ))}
-          </div>
+          {C.WINE_GROUPS.map(g => (
+            <div className="list-group" key={g.title} id={"wine-group-" + slugify(g.title)}>
+              <h3>{g.title}</h3>
+              <p>{g.sub}</p>
+              <div className="rules-grid">
+                {g.items.map(w => (
+                  <ListCard key={w.name} id={"wine-" + slugify(w.name)} cat="Wine Country" title={w.name}>
+                    <p className="meta">
+                      <MapPin />
+                      <span>
+                        {w.address}
+                        {w.mins !== undefined && <> · ~{w.mins} min drive</>} · <MapLink q={`${w.name}, ${w.address}`} />
+                      </span>
+                    </p>
+                    <p className="meta">
+                      <Clock />
+                      <span>{w.hours}</span>
+                    </p>
+                    {w.note && <p className="note">{w.note}</p>}
+                  </ListCard>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -434,6 +533,36 @@ export default function GuidePage({ home }: { home: C.Home }) {
           <div className="card-grid">
             {C.DAYTRIPS.map(a => (
               <AttractionCard key={a.title} a={a} prefix="trip" cat="Day Trips" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Things to do ── */}
+      <section id="things" className="section alt">
+        <div className="wrap">
+          <SectionHead icon={<Compass />} kicker="Get Out & Explore" title="Things" accent="To Do" lede={C.THINGS_LEDE} />
+          {C.THING_GROUPS.map(g => (
+            <div className="list-group" key={g.title} id={"things-" + slugify(g.title)}>
+              <h3>{g.title}</h3>
+              <p>{g.sub}</p>
+              <div className="rules-grid">
+                {g.items.map(t => (
+                  <ThingCard key={t.name} t={t} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Scenic drives ── */}
+      <section id="drives" className="section">
+        <div className="wrap">
+          <SectionHead icon={<Route />} kicker="Hit The Road" title="Scenic" accent="Drives" lede={C.DRIVES_LEDE} />
+          <div className="rules-grid">
+            {C.DRIVES.map(d => (
+              <DriveCard key={d.name} d={d} />
             ))}
           </div>
         </div>
@@ -462,19 +591,12 @@ export default function GuidePage({ home }: { home: C.Home }) {
           <div id="hikes" data-search-title="Hiking Guide" data-search-cat="Outdoors" data-search-boost="2" style={{ marginTop: 40 }}>
             <TipBox title="Before You Hike">{C.HIKE_TIP}</TipBox>
             {C.HIKE_GROUPS.map(hg => (
-              <div className="list-group" key={hg.title}>
-                <h3>Hikes: {hg.title}</h3>
+              <div className="list-group" key={hg.title} id={"hikes-" + slugify(hg.title)}>
+                <h3>{hg.title}</h3>
                 <p>{hg.sub}</p>
                 <div className="rules-grid">
                   {hg.items.map(h => (
-                    <ListCard key={h.name} id={"hike-" + slugify(h.name)} cat="Hikes" title={h.name} kicker={h.kicker}>
-                      <p>{h.note}</p>
-                      <p className="meta">
-                        <MapPin />
-                        {h.where}
-                      </p>
-                      <p className="note">{h.pass}</p>
-                    </ListCard>
+                    <HikeCard key={h.name} h={h} cat="Hikes" prefix="hike-" />
                   ))}
                 </div>
               </div>
@@ -489,14 +611,7 @@ export default function GuidePage({ home }: { home: C.Home }) {
                 <p>{sg.sub}</p>
                 <div className="rules-grid">
                   {sg.items.map(h => (
-                    <ListCard key={h.name} id={"swim-" + slugify(h.name)} cat="Swimming" title={h.name} kicker={h.kicker}>
-                      <p>{h.note}</p>
-                      <p className="meta">
-                        <MapPin />
-                        {h.where}
-                      </p>
-                      <p className="note">{h.pass}</p>
-                    </ListCard>
+                    <HikeCard key={h.name} h={h} cat="Swimming" prefix="swim-" />
                   ))}
                 </div>
               </div>
@@ -540,12 +655,14 @@ export default function GuidePage({ home }: { home: C.Home }) {
               <p>{g.sub}</p>
               <div className="rules-grid">
                 {g.items.map(d => (
-                  <ListCard key={d.name} id={"dining-" + slugify(d.name)} cat="Dining" title={d.name} kicker={d.type}>
+                  <ListCard key={d.name} id={"dining-" + slugify(d.name)} cat="Dining" title={d.name} kicker={[d.type, d.price].filter(Boolean).join(" · ")}>
                     <p>{d.note}</p>
                     {d.addr && (
                       <p className="meta">
                         <MapPin />
-                        {d.addr}
+                        <span>
+                          {d.addr} · <MapLink q={`${d.name}, ${plainAddr(d.addr)}`} />
+                        </span>
                       </p>
                     )}
                   </ListCard>
