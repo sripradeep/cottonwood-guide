@@ -899,7 +899,7 @@ export const DRIVE_PLACES: DrivePlace[] = [
   "cat": "Restaurants",
   "kind": "Pizza / Italian",
   "address": "111 Main St, Jerome",
-  "note": "Stone-fired pizza and pasta from the Haunted Hamburger owners. Reservations recommended. Also here: Grapes Restaurant & Bar (Italian / American).",
+  "note": "Stone-fired pizza and pasta from the Haunted Hamburger owners. Reservations recommended.",
   "lat": 34.75143,
   "lng": -112.11704,
   "mins": 19,
