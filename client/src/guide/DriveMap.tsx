@@ -163,7 +163,7 @@ export default function DriveMap() {
         </div>
         <div className="walk-map-text">
           <h4>Driving Map</h4>
-          <p>Restaurants, wineries, hikes, swimming holes and sights from this guide, with drive times from the house. Tap a pin for directions.</p>
+          <p>Restaurants, wineries, hikes, swimming holes, sights and things to do from this guide, with drive times from the house. Places that share a spot share one pin. Tap a pin for directions.</p>
         </div>
       </div>
       <div className="wm-chips" role="group" aria-label="Show places by type">

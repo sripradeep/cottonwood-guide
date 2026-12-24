@@ -203,14 +203,54 @@ export const WINE_LINKS: [string, string][] = [
   ["Verde Valley Wine Trail", "https://vvwinetrail.com"],
   ["Old Town Tasting Rooms", "https://www.oldtown.org/wineries.html"],
 ];
-export const WINERIES = [
-  { name: "Arizona Stronghold Vineyards", address: "1023 N Main St, Cottonwood", hours: "Daily from noon (Fri–Sat until 9pm)", note: "Cochise County grapes, expert staff" },
-  { name: "Da Vines Vineyard & Bistro", address: "705 N Main St, Cottonwood", hours: "Wed–Sat 11am–8pm, Sun 11am–3pm", note: "French bistro menu + 100% AZ wine" },
-  { name: "Merkin Vineyards Hilltop", address: "770 Verde Heights Dr, Cottonwood", hours: "Sun 10am–8pm, Mon–Thu 11am–9pm, Fri–Sat 11am–10pm", note: "Stunning hilltop views + full kitchen" },
-  { name: "Burning Tree / Rubrix Wines", address: "1040 N Main St, Cottonwood", hours: "Sun–Thu noon–7pm, Fri–Sat noon–10pm", note: "Small-batch boutique, live music weekends" },
-  { name: "Tantrum Wines", address: "918 N Main St, Suite C", hours: "Call for hours: 928-634-2266", note: "Boutique local favorite" },
-  { name: "Cellar 433 / Odyssey Cellars", address: "909 N Main St, Cottonwood", hours: "Call for hours: 928-852-4002", note: "Unique blends in Old Town" },
-  { name: "Winery 101", address: "1019 N Main St, Cottonwood", hours: "Check current hours before you go", note: "" },
+export type Winery = { name: string; address: string; hours: string; note: string; mins?: number };
+export const WINE_GROUPS: { title: string; sub: string; items: Winery[] }[] = [
+  {
+    title: "Old Town Cottonwood",
+    sub: "A short walk apart on N Main Street, about 7 minutes from the house",
+    items: [
+      { name: "Arizona Stronghold Vineyards", address: "1023 N Main St, Cottonwood", hours: "Daily from noon (Fri–Sat until 9pm)", note: "Cochise County grapes, expert staff" },
+      { name: "Da Vines Vineyard & Bistro", address: "705 N Main St, Cottonwood", hours: "Wed–Sat 11am–8pm, Sun 11am–3pm", note: "French bistro menu + 100% AZ wine" },
+      { name: "Merkin Vineyards Hilltop", address: "770 Verde Heights Dr, Cottonwood", hours: "Sun 10am–8pm, Mon–Thu 11am–9pm, Fri–Sat 11am–10pm", note: "Stunning hilltop views + full kitchen" },
+      { name: "Rubrix Wines", address: "1040 N Main St, Cottonwood", hours: "Sun–Thu noon–7pm, Fri–Sat noon–10pm", note: "Small-batch boutique, live music weekends" },
+      { name: "Tantrum Wines", address: "918 N Main St, Suite C", hours: "Call for hours: 928-634-2266", note: "Boutique local favorite" },
+      { name: "Cellar 433 / Odyssey Cellars", address: "909 N Main St, Cottonwood", hours: "Call for hours: 928-852-4002", note: "Unique blends in Old Town" },
+      { name: "Winery 101", address: "1019 N Main St, Cottonwood", hours: "Check current hours before you go", note: "" },
+      { name: "Pillsbury Wine Company", address: "1012 N Main St, Cottonwood", hours: "Daily around noon–6 pm; check before you go", note: "Tasting room in a historic house on two acres in Old Town, pouring wines from its Willcox vineyard.", mins: 7 },
+    ],
+  },
+  {
+    title: "Jerome",
+    sub: "Tasting rooms on Main Street, about 20 minutes up the hill",
+    items: [
+      { name: "Caduceus Cellars & Merkin Vineyards Tasting Room", address: "158 Main St, Jerome", hours: "Daily from 11 am; closes around 6 pm Sun–Thu and 7–8 pm Fri–Sat", note: "Maynard James Keenan's original Jerome tasting room on Main Street, open year-round.", mins: 19 },
+      { name: "Passion Cellars", address: "301 Main St, Jerome", hours: "Daily from 11 am", note: "Small Jerome tasting room with a rooftop patio over Main Street; flights of four wines.", mins: 19 },
+    ],
+  },
+  {
+    title: "Clarkdale",
+    sub: "Along SR 89A between Cottonwood and Clarkdale, and at Yavapai College",
+    items: [
+      { name: "Southwest Wine Center (Yavapai College)", address: "601 W Black Hills Dr, Clarkdale", hours: "Thu–Sun noon–6 pm", note: "Student-run teaching winery with a tasting room on the Yavapai College campus.", mins: 9 },
+      { name: "Chateau Tumbleweed", address: "1151 W State Route 89A, Clarkdale", hours: "Thu–Mon noon–7 pm; check before you go", note: "Winemaker-owned tasting room on 89A between Cottonwood and Clarkdale; reservations needed on weekends." },
+      { name: "Bodega Pierce", address: "1341 W State Route 89A, Clarkdale", hours: "Thu–Sun; reservations recommended", note: "Pierce family tasting room pouring wines from their Willcox estate vineyard." },
+    ],
+  },
+  {
+    title: "Page Springs & Cornville",
+    sub: "Creekside wineries on Page Springs Road. Page Springs Cellars and Javelina Leap are under Dining",
+    items: [
+      { name: "Oak Creek Vineyards & Winery", address: "1555 N Page Springs Rd, Cornville", hours: "Call ahead for hours", note: "Family-owned boutique winery on Page Springs Road; taste under the mesquite trees.", mins: 25 },
+    ],
+  },
+  {
+    title: "Camp Verde",
+    sub: "Small estate wineries about 35–40 minutes south",
+    items: [
+      { name: "Salt Mine Wine", address: "536 W Salt Mine Rd, Camp Verde", hours: "Weekends noon–5 pm (some Fridays)", note: "Small Camp Verde winery with a weekend tasting room that also hosts art shows.", mins: 35 },
+      { name: "Clear Creek Vineyard & Winery", address: "4053 E State Route 260, Camp Verde", hours: "Wed–Sun 11 am–5 pm; Saturday tours by appointment", note: "Estate vineyard pouring mostly red Rio Claro wines, with wine and chocolate tastings.", mins: 40 },
+    ],
+  },
 ];
 
 /* ─── Day trips ──────────────────────────────────────────────────────────── */
@@ -219,8 +259,8 @@ export const DAYTRIPS_TIP: ReactNode = (
   <>
     <b>Slide Rock &amp; Crescent Moon:</b> go early morning or after 2pm in summer — entry lines can be long mid-day. Creek
     areas can be slippery and some pools are deeper than they look; take extra care with children and non-swimmers. For shade
-    and creek access, hike the <b>West Fork Trail</b> in Oak Creek Canyon. Drive scenic <b>State Route 89A</b> toward Flagstaff
-    for roadside picnic pull-offs along the creek. For sunset and stargazing, the <b>Sedona Airport Overlook</b> offers
+    and creekside picnic pull-offs, drive the lower part of <b>Oak Creek Canyon</b> on SR 89A north from Sedona and come back
+    the same way. The upper canyon and the West Fork Trail are closed for now while flood repairs are made. For sunset and stargazing, the <b>Sedona Airport Overlook</b> offers
     panoramic red-rock views and some of the darkest skies in Arizona. Download the <b>AllTrails</b> app before you go for
     trail details, difficulty ratings, and closure status.
   </>
@@ -238,6 +278,121 @@ export const DAYTRIPS: Attraction[] = [
   { title: "Chapel of the Holy Cross", img: SEDONA_IMG, distance: "~40 min", description: "An architectural marvel built directly into Sedona's red rocks, the Chapel of the Holy Cross offers not only spiritual solace but sweeping panoramic views of the surrounding canyon landscape. Free entry, open daily.", tags: ["Landmark", "Views", "Architecture", "Free Entry"], link: "https://www.chapeloftheholycross.com" },
   { title: "Tlaquepaque Arts Village", img: TLAQUEPAQUE_IMG, distance: "~35 min", description: "A charming Sedona shopping village modeled on a traditional Mexican village, with art galleries, boutiques, and restaurants. Perfect for finding a unique souvenir or enjoying a leisurely afternoon among fountains and archways.", tags: ["Art Galleries", "Shopping", "Restaurants", "Culture"], link: "https://www.tlaq.com" },
   { title: "Blazin' M Ranch", img: BLAZIN_M_IMG, distance: "~13 min", description: "A beloved Cottonwood institution for family fun — enjoy a chuckwagon dinner, live Western entertainment, games, and activities in a classic Arizona ranch setting. A great evening out for all ages.", tags: ["Family Fun", "Western Entertainment", "Dinner Show"], link: "https://blazinm.com" },
+];
+
+/* ─── Things to do ───────────────────────────────────────────────────────── */
+
+/** mins = drive from the house; seasonal items only run part of the year. */
+export type Thing = { name: string; mins?: number; seasonal?: boolean; address: string; note: string; hours: string; booking: string; price: string };
+export const THINGS_LEDE =
+  "Museums, wildlife, tours, golf and festivals around the Verde Valley — to add to the day trips above. Hours change with the seasons, so check before you go.";
+export const THING_GROUPS: { title: string; sub: string; items: Thing[] }[] = [
+  {
+    title: "Cottonwood",
+    sub: "Close to the house — museums, parks and a rainy-day pool",
+    items: [
+      { name: "Clemenceau Heritage Museum", mins: 5, address: "1 N Willard St, Cottonwood", note: "Volunteer-run Verde Valley history museum in a 1924 schoolhouse, with a large model-railroad layout.", hours: "Tue–Wed 9 am–noon, Fri–Sat 11 am–3 pm (call to confirm)", booking: "No", price: "Free / donation" },
+      { name: "Old Town Center for the Arts", seasonal: true, address: "633 N 5th St (at Main), Cottonwood", note: "Intimate concert venue in a historic church; check the calendar for folk, acoustic and holiday shows.", hours: "Show nights; mainly a fall-to-spring season", booking: "Yes (tickets)", price: "$$" },
+      { name: "Riverfront Park", mins: 9, address: "1284 E Riverfront Rd, Cottonwood", note: "City park next to Dead Horse Ranch with playgrounds, a disc golf course, sports fields and the big event lawn.", hours: "Daily, dawn to dusk", booking: "No", price: "Free" },
+      { name: "Cottonwood Recreation Center (indoor pool)", mins: 5, address: "150 S 6th St, Cottonwood", note: "Indoor aquatics with a lazy river, 180-foot slide, zero-depth kids' area and hot tub; good on a cold or rainy day.", hours: "Center Mon–Fri 4:30 am–8 pm, Sat–Sun 6 am–8 pm; open swim from noon", booking: "No (day pass at the desk)", price: "$" },
+    ],
+  },
+  {
+    title: "Clarkdale",
+    sub: "Copper, company-town history and the railroad depot",
+    items: [
+      { name: "Copper Art Museum", mins: 11, address: "849 Main St, Clarkdale", note: "Thousands of copper pieces in Clarkdale's former high school; an easy hour.", hours: "Daily 10 am–5 pm; closed Christmas", booking: "No", price: "$" },
+      { name: "Clarkdale Historical Society Museum & Historic District", mins: 11, address: "900 First North St, Clarkdale", note: "Small company-town museum; then stroll the National Register historic district around Main St and the Clark Memorial Clubhouse.", hours: "Limited days, roughly Wed–Sat late morning to early afternoon (volunteer-run; call ahead)", booking: "No", price: "Free / donation" },
+    ],
+  },
+  {
+    title: "Jerome",
+    sub: "Mining history and ghost stories on the hill",
+    items: [
+      { name: "Jerome State Historic Park (Douglas Mansion)", mins: 19, address: "100 Douglas Rd, Jerome", note: "Mining-history museum in the 1916 Douglas Mansion with a 3D model of Jerome's tunnels and big valley views.", hours: "Daily 9 am–4:30 pm; shorter hours Christmas Eve, closed Christmas", booking: "No", price: "$" },
+      { name: "Gold King Mine & Ghost Town", mins: 20, address: "Perkinsville Rd (about 1 mile past the Jerome fire station), Jerome", note: "Quirky outdoor collection of old mining machinery, vehicles, buildings and animals, with gold panning extra; allow 2–3 hours.", hours: "Open daily except Tuesday, about 9 am–5 pm (shorter in winter)", booking: "No", price: "$" },
+      { name: "Audrey Headframe Park", mins: 19, address: "55 Douglas Rd, Jerome", note: "Free stop beside the state park where you stand on glass over a 1,900-foot mine shaft.", hours: "Listed daily 8 am–5 pm; it may be closed for restoration, so check first", booking: "No", price: "Free" },
+      { name: "Jerome Historical Society Mine Museum", mins: 19, address: "200 Main St, Jerome", note: "Small, inexpensive museum and gift shop on Main Street covering Jerome's mining boom.", hours: "Listed daily 10 am–5 pm (hours subject to change)", booking: "No", price: "$" },
+    ],
+  },
+  {
+    title: "Camp Verde",
+    sub: "Cliff dwellings, an 1870s fort and a wildlife park, about 30 minutes south",
+    items: [
+      { name: "Montezuma Castle National Monument", mins: 35, address: "2800 Montezuma Castle Hwy, Camp Verde", note: "A short, flat paved loop to a five-story cliff dwelling; the fee also covers Tuzigoot for 7 days.", hours: "Daily 9 am–5 pm", booking: "No", price: "$" },
+      { name: "Fort Verde State Historic Park", mins: 30, address: "125 E Hollamon St, Camp Verde", note: "Restored 1870s Army post with furnished officers' quarters; Victorian Christmas décor in December.", hours: "Daily 9 am–4:30 pm; shorter Christmas Eve, closed Christmas", booking: "No", price: "$" },
+      { name: "Out of Africa Wildlife Park", mins: 25, address: "3505 W State Route 260, Camp Verde", note: "Big-cat feeding show, an African bush safari ride and a zip line; plan about half a day.", hours: "Daily 9:30 am–5 pm (last admission 4 pm); closed Thanksgiving and Christmas", booking: "Online tickets recommended", price: "$$" },
+      { name: "Cliff Castle Casino Hotel & Shake, Rattle & Bowl", mins: 30, address: "555 W Middle Verde Rd, Camp Verde", note: "Casino with a 20-lane bowling center and cosmic bowling on weekend nights; a good rainy-day family option.", hours: "Casino open 24 hrs; bowling hours vary", booking: "No", price: "$" },
+      { name: "Verde Valley Archaeology Center & Museum", address: "460 W Finnie Flat Rd, Camp Verde", note: "Small museum of Sinagua and Yavapai-Apache artifacts; pairs well with Montezuma Castle.", hours: "Tue–Sat 10 am–4 pm (last entry 3 pm)", booking: "No", price: "$" },
+    ],
+  },
+  {
+    title: "Sedona",
+    sub: "Museums, galleries and quiet spots among the red rocks",
+    items: [
+      { name: "Sedona Heritage Museum", mins: 35, address: "735 Jordan Rd, Sedona", note: "Pioneer orchard homestead in Jordan Historical Park covering Sedona's ranching and movie-making past.", hours: "Daily 11 am–3 pm", booking: "No", price: "$" },
+      { name: "Amitabha Stupa & Peace Park", mins: 30, address: "2650 Pueblo Dr, Sedona", note: "Quiet Buddhist stupa on a juniper hillside with red-rock views; short walk, please be respectful.", hours: "Daily, daylight hours", booking: "No", price: "Free / donation" },
+      { name: "Sedona Arts Center", mins: 35, address: "15 Art Barn Rd, Sedona", note: "Uptown gallery of local fine art and rotating exhibitions; classes are offered too.", hours: "Mon–Sat 10 am–5 pm, Sun noon–5 pm; closed Thanksgiving, Christmas and New Year's Day", booking: "No", price: "Free" },
+    ],
+  },
+  {
+    title: "Outdoors & Golf",
+    sub: "Fishing, trail rides, vortex walks and three nearby golf courses",
+    items: [
+      { name: "Verde Adventures 'Water to Wine' kayak trip", seasonal: true, address: "Meets near Cottonwood; finishes at Alcantara Vineyards, 3445 S Grapevine Way", note: "About 2-hour inflatable-kayak float on the Verde ending with wine tasting at Alcantara; good for beginners.", hours: "Mainly spring through fall; confirm winter dates", booking: "Yes", price: "$$" },
+      { name: "Fishing the Dead Horse Ranch lagoons", mins: 12, address: "675 Dead Horse Ranch Rd, Cottonwood", note: "Arizona Game and Fish stocks the lagoons with trout in winter and spring; an Arizona license is needed from age 10.", hours: "Park hours; best trout fishing from late fall to spring", booking: "No (park day-use fee plus license)", price: "$" },
+      { name: "Sedona vortex sites (Bell Rock, Cathedral Rock, Boynton Canyon)", address: "Bell Rock: Courthouse Vista Trailhead, SR 179; Cathedral Rock: Back O' Beyond Rd; Boynton Canyon: Boynton Pass Rd, Sedona", note: "Sedona's best-known 'energy' spots, each with an easy-to-moderate walk; arrive early because parking fills.", hours: "Daylight", booking: "No (Red Rock Pass to park)", price: "$" },
+      { name: "M Diamond Ranch horseback rides", address: "Rimrock (confirm the street address when you book)", note: "Guided trail rides on a historic working cattle ranch along Beaver Creek.", hours: "Year-round, several rides daily", booking: "Yes", price: "$$" },
+      { name: "Verde Santa Fe Golf Club (Agave Highlands)", mins: 12, address: "1915 S Verde Santa Fe Pkwy, Cornville", note: "Public 18-hole course closest to the house, usually a better value than the Sedona courses.", hours: "Daily, dawn to dusk", booking: "Tee time recommended", price: "$$" },
+      { name: "Oakcreek Country Club", mins: 45, address: "690 Bell Rock Blvd, Sedona", note: "Robert Trent Jones-designed course in Village of Oak Creek with red-rock views; semi-private, so call about public tee times.", hours: "Daily", booking: "Yes", price: "$$$" },
+      { name: "Sedona Golf Resort", mins: 45, address: "35 Ridge Trail Dr, Sedona", note: "Public course off SR-179 known for its Cathedral Rock views; twilight rates are lower.", hours: "Daily", booking: "Yes (GolfNow or call 928-284-9355)", price: "$$" },
+    ],
+  },
+  {
+    title: "Tours & Farther Afield",
+    sub: "Jeep, balloon, helicopter and stargazing tours, plus day trips to Prescott and Arcosanti",
+    items: [
+      { name: "Jerome Ghost Tours (ghost walks)", mins: 19, address: "Old Town Jerome; meeting point given at booking (US Ghost Adventures meets at the Connor Hotel, 160 Main St)", note: "Evening walking tour of Jerome's 'haunted' sites with EMF readers; steep streets, so wear good shoes.", hours: "Evenings, year-round", booking: "Yes", price: "$$" },
+      { name: "Pink Jeep Tours (Broken Arrow)", mins: 30, address: "204 N State Route 89A, Sedona", note: "Signature 2-hour off-road ride on Broken Arrow, the only operator permitted on that trail; it's bumpy.", hours: "Daily, several departures", booking: "Yes", price: "$$" },
+      { name: "A Day in the West / Red Rock Western Jeep Tours", address: "2900 W State Route 89A, Sedona (confirm the meeting point when you book)", note: "Alternative jeep tours (Diamondback Gulch, Mogollon Rim, private tours) plus combo packages.", hours: "Daily about 8 am–6 pm", booking: "Yes", price: "$$" },
+      { name: "Northern Light Balloon Expeditions", address: "Pickup from local lodging; office at 455 Dry Creek Rd, Sedona", note: "Sunrise hot air balloon flight over the red rocks with a champagne picnic, operating since 1974.", hours: "Year-round at sunrise, weather permitting", booking: "Yes", price: "$$$" },
+      { name: "Red Rock Balloon Adventures", address: "2360 W State Route 89A Ste B1, Sedona", note: "The other Sedona balloon operator; sunrise flights over Red Rock Country.", hours: "Year-round at sunrise, weather permitting", booking: "Yes", price: "$$$" },
+      { name: "Sedona stargazing tour (Evening Sky Tours / Sedona Stargazing Tours)", address: "Dark-sky site near the Village of Oak Creek; location given at booking", note: "Astronomer-led telescope session with parkas, blankets and chairs provided; dress warmly in winter.", hours: "Nightly, weather permitting", booking: "Yes", price: "$$" },
+      { name: "Sedona helicopter tours (Apex Air Tours, Guidance Air)", mins: 35, address: "Sedona Airport, 1225 Airport Rd (Apex) / 1200 Airport Rd (Guidance Air), Sedona", note: "15–45 minute scenic flights over the red rocks and canyons, all from Sedona Airport.", hours: "Daily, weather permitting", booking: "Yes", price: "$$$" },
+      { name: "Prescott: Whiskey Row & Sharlot Hall Museum", mins: 80, address: "Courthouse Plaza, Montezuma St, Prescott; Sharlot Hall Museum, 415 W Gurley St", note: "Day trip over Mingus Mountain; walk the historic saloon row and courthouse square, then the territorial-history museum two blocks away.", hours: "Museum about Tue–Sat 10 am–4 pm, Sun noon–4 pm; Whiskey Row daily", booking: "No", price: "$" },
+      { name: "Arcosanti", mins: 55, address: "13555 S Cross L Rd, Mayer", note: "Paolo Soleri's experimental desert 'arcology' town about 45 minutes south; guided tours are required, and the café sells its famous bronze bells.", hours: "Visitor center daily; tours several times a day (schedule is seasonal)", booking: "Recommended", price: "$$" },
+    ],
+  },
+  {
+    title: "Seasonal Events",
+    sub: "Once-a-year festivals — check each year's dates before you plan around them",
+    items: [
+      { name: "Walkin' on Main", seasonal: true, address: "Main St, Old Town Cottonwood", note: "Free Old Town street festival celebrating historic 89A, with a classic car show, music and vendors.", hours: "Annually in November", booking: "No", price: "Free" },
+      { name: "Thunder Valley Rally", mins: 9, seasonal: true, address: "Riverfront Park, 1284 E Riverfront Rd, Cottonwood, and Old Town", note: "Motorcycle rally with live bands, a bike show and vendors; expect busy roads that weekend.", hours: "Annually in September", booking: "Tickets at the gate or online", price: "$$" },
+      { name: "Verde Valley Wine Festival", mins: 9, seasonal: true, address: "Riverfront Park, 1284 E Riverfront Rd, Cottonwood", note: "One-day tasting festival with about 20 Arizona wineries, food trucks and live music.", hours: "Annually in May", booking: "Recommended (presale tickets are cheaper)", price: "$$" },
+      { name: "Sedona International Film Festival", seasonal: true, address: "Mary D. Fisher Theatre, 2030 W State Route 89A, Sedona, and other venues", note: "Nine days of independent film screenings and filmmaker talks; popular shows sell out.", hours: "Annually in late February", booking: "Yes (passes or tickets)", price: "$$" },
+    ],
+  },
+];
+
+/* ─── Scenic drives ──────────────────────────────────────────────────────── */
+
+export type ScenicDrive = { name: string; miles: number; time: string; route: string; road: string; highlights: string; status: string; season: string };
+export const DRIVES_LEDE =
+  "Twelve drives from the house, from paved byways to dirt forest roads. Road conditions change with the weather, so check AZ 511 or the Forest Service before the dirt-road drives.";
+export const DRIVES: ScenicDrive[] = [
+  { name: "Jerome & Mingus Mountain to Prescott", miles: 41, time: "About 1 hr 15 min one way; plan a full day with stops", route: "Cottonwood – SR 89A – Clarkdale – Jerome – over Mingus Mountain (7,000+ ft) – Prescott; return the same way or via SR 89/SR 169/I-17", road: "Paved two-lane mountain highway with tight switchbacks above Jerome; no clearance needed", highlights: "Jerome's hillside streets and Douglas Mansion; Mingus Mountain pullouts with Verde Valley views; Prescott's Courthouse Plaza and Whiskey Row", status: "Open. Winter storms can close it briefly or call for chains, so check AZ511.gov or call 511 before you go", season: "Year-round; spring and fall are best. In winter, avoid it on stormy days" },
+  { name: "Lower Oak Creek Canyon (out and back)", miles: 30, time: "About 45 min to Uptown Sedona, then about 30 min each way in the canyon", route: "Cottonwood – SR 89A – Sedona – north into Oak Creek Canyon as far as Pine Flat Campground, then back the same way", road: "Paved", highlights: "Creekside canyon walls, Midgley Bridge, the Slide Rock area and fall color", status: "The lower canyon is open. The upper canyon (about 3 miles of switchbacks between Pine Flat Campground and Oak Creek Vista) is closed for flood repairs, which begin January 2027, so this is an out-and-back. For Flagstaff, take SR 179 to I-17. A few creek day-use sites are closed for now", season: "Spring and fall; check ADOT road status before going" },
+  { name: "Red Rock Scenic Byway (SR 179)", miles: 55, time: "About 1.5–2 hrs loop with stops", route: "Cottonwood – SR 260 – I-17 north to exit 298 – SR 179 north through Village of Oak Creek to Sedona – return via SR 89A", road: "Paved; the byway itself is 7.5 miles", highlights: "Bell Rock, Courthouse Butte, Cathedral Rock views, Chapel of the Holy Cross turnoff, scenic pullouts near Little Horse Trailhead", status: "Open. You'll need a Red Rock Pass or America the Beautiful pass to park at trailheads", season: "Year-round; go early morning or late afternoon for light and parking" },
+  { name: "Dry Creek Road / Boynton Pass loop", miles: 45, time: "About 1.5–2 hrs", route: "Cottonwood – SR 89A to West Sedona – Dry Creek Rd – Boynton Pass Rd (FR 152C) past Boynton and Fay canyons and Doe/Bear Mountain – FR 525 – back to SR 89A", road: "Paved to just past the Doe/Bear Mountain trailheads, then graded dirt on FR 152C/525; fine for a car when dry, muddy when wet", highlights: "Boynton Canyon, Fay Canyon, Doe Mountain, Bear Mountain, Enchantment Resort area views", status: "Open; check Coconino National Forest road status after storms", season: "Year-round in dry weather" },
+  { name: "Schnebly Hill Road", miles: 21, time: "About 45 min to the start; the dirt section takes about 1 hr to the vista", route: "Cottonwood – Sedona – east on Schnebly Hill Rd (FR 153) from SR 179 up to Schnebly Hill Vista; continue to I-17 or return", road: "Paved for the first mile, then rough, rocky dirt; high-clearance 4x4 recommended", highlights: "Schnebly Hill Vista over the Sedona red rocks, Merry-Go-Round Rock, Munds Mountain views", status: "Listed as open by the Forest Service. The upper section to the vista can close in winter, so call the Red Rock Ranger District (928-203-2900) first", season: "Spring through fall; avoid after rain or snow" },
+  { name: "Perkinsville Road (Jerome to Williams)", miles: 50, time: "About 2.5–3 hrs one way", route: "Jerome – Perkinsville Rd past the Gold King Mine – Perkinsville Bridge over the Verde River – north to Williams; return via I-40/I-17 or the same way", road: "Mostly graded dirt with washboard and one-lane bridges; paved for the last 24 miles into Williams. A passenger car is fine in good weather", highlights: "Views back over the Verde Valley, the historic Perkinsville ranch and railroad crossing, ponderosa forest near Williams", status: "Open; not reliably maintained after rain or snow", season: "Late spring through fall; avoid in winter" },
+  { name: "Sycamore Canyon Road to Parsons Trailhead", miles: 15, time: "About 45 min–1 hr one way", route: "Cottonwood – Clarkdale – Tuzigoot Rd, cross the Verde River – north on Sycamore Canyon Rd (FR 131) to the end at Parsons Trailhead", road: "Rough dirt for about 11 miles; high clearance essential, 4x4 ideal", highlights: "Views over Sycamore Canyon Wilderness, Tuzigoot along the way, the Parsons Trail along Sycamore Creek", status: "No closures we know of right now. It can be impassable after winter storms or summer flash floods, and there's little or no cell service", season: "Fall through spring in dry weather" },
+  { name: "Mingus Mountain Road (FR 104)", miles: 22, time: "About 45 min one way", route: "Cottonwood – SR 89A past Jerome to the Mingus summit area – FR 104 to the Mingus Mountain Recreation Area and lookout viewpoints", road: "Graded dirt; a car is fine when dry", highlights: "Hang-glider launch viewpoint over the Verde Valley, Mingus Lake, pine forest", status: "FR 104 has closed beyond FR 413 until May 1 in past winters, so check Prescott National Forest alerts outside the summer months", season: "May through October" },
+  { name: "Camp Verde to Payson via SR 260", miles: 85, time: "About 1 hr 45 min one way", route: "Cottonwood – SR 260 to Camp Verde – east on SR 260 up the Mogollon Rim – SR 87 south to Payson", road: "Paved highway", highlights: "Climb from about 3,100 ft to over 7,000 ft, Mogollon Rim views, a side trip on Rim Road (FR 300), Payson's Rim Country", status: "Open; winter storms can bring snow and ice near the Rim", season: "Year-round; best from late spring to fall" },
+  { name: "Lower Red Rock Loop Road", miles: 30, time: "About 1 hr round trip", route: "Cottonwood – SR 89A toward Sedona – Lower Red Rock Loop Rd past Red Rock State Park – Upper Red Rock Loop Rd back to SR 89A", road: "Paved, except a short section near the end", highlights: "Cathedral Rock views, Red Rock State Park, a turnoff toward Crescent Moon Ranch", status: "Open. The Crescent Moon / Red Rock Crossing day-use area is on the Forest Service flood-repair list, so check before you go", season: "Year-round" },
+  { name: "Page Springs Road wine loop", miles: 25, time: "About 45 min of driving; half a day with stops", route: "Cottonwood – SR 89A – Page Springs Rd through the Page Springs winery cluster along Oak Creek – Cornville Rd – back to Cottonwood", road: "Paved", highlights: "Oak Creek riparian scenery, the winery cluster, Bubbling Ponds hatchery and birding ponds", status: "Open", season: "Year-round" },
+  { name: "Jerome to Prescott, plus the Thumb Butte loop", miles: 52, time: "About 1 hr 15 min to Prescott, plus 45 min for the loop", route: "SR 89A over Mingus to Prescott – Gurley St – Thumb Butte Rd (FR 373) – Copper Basin Rd (CR 64) – White Spar Rd (SR 89) back to downtown", road: "Paved to Thumb Butte; the loop is partly graded dirt and rougher on FR 373, with potholes and mud after rain", highlights: "Thumb Butte, Copper Basin Overlook, ponderosa forest, Whiskey Row afterward", status: "Open; check conditions after storms", season: "Spring through fall" },
 ];
 
 /* ─── Outdoors ───────────────────────────────────────────────────────────── */
@@ -266,10 +421,21 @@ export const OUTDOOR_TIPS = [
 
 /* ─── Antiques & shopping ────────────────────────────────────────────────── */
 
-export type Hike = { name: string; kicker: string; where: string; pass: string; note: string };
+export type Hike = { name: string; kicker: string; where: string; pass: string; note: string; season?: string; status?: string };
 export const HIKE_GROUPS: { title: string; sub: string; items: Hike[] }[] = [
   {
-    title: "Easy & Family",
+    title: "Hikes Close to Home",
+    sub: "Dead Horse Ranch, Tuzigoot and the Verde River — 20 minutes or less from the house",
+    items: [
+      { name: "Lagoon Loops (West, Middle, East)", kicker: "0.4–2.6 mi loops · Easy", where: "Lagoon parking areas, Dead Horse Ranch State Park · ~12 min drive", pass: "State park entry fee per vehicle", note: "Flat walks around the fishing lagoons by the Verde River, good for birding and kids. West, Middle and East loops can be combined into one 2.6 mi route.", season: "Good all year; mornings are cool in winter" },
+      { name: "Tavasci Marsh Trail", kicker: "About 2 mi round trip · Easy", where: "End of Flycatcher Rd, Dead Horse Ranch State Park · ~12 min drive", pass: "State park entry fee per vehicle", note: "Runs along a cattail marsh lined with cottonwoods, one of the best birding spots in the Verde Valley.", season: "Good all year; winter is good for birding" },
+      { name: "Raptor Hill, Thumper and Lime Kiln Loop", kicker: "About 7 mi loop · Moderate", where: "Lime Kiln / Raptor Hill trailhead near Blackhawk Campground, Dead Horse Ranch State Park · ~12 min drive", pass: "State park entry fee if you start inside the park", note: "Climbs out of the river corridor into high-desert hills with wide Verde Valley and red rock views.", season: "Best October–April; little shade, so skip summer afternoons" },
+      { name: "Lime Kiln Trail", kicker: "Out-and-back sections · Easy–moderate", where: "Deer Pass Trailhead (off SR 89A) or Dead Horse Ranch State Park · ~19 min drive", pass: "Free at Deer Pass; park fee from Dead Horse Ranch", note: "Follows a historic wagon road between Dead Horse Ranch and Red Rock State Park. Pick a short section; best fall through spring." },
+      { name: "Tuzigoot Pueblo Trail & Tavasci Marsh Overlook", kicker: "0.3 mi loop, plus the marsh overlook · Easy", where: "Tuzigoot National Monument, Clarkdale", pass: "National monument entrance fee", note: "A short loop through the hilltop pueblo, very close to the house. Check NPS for the current pet policy." },
+    ],
+  },
+  {
+    title: "Sedona Hikes: Easy & Family",
     sub: "Short, mostly flat walks — good for kids, grandparents and slow mornings",
     items: [
       { name: "Fay Canyon Trail", kicker: "2.1 mi round trip · Easy", where: "Fay Canyon Trailhead, Boynton Pass Rd, West Sedona · ~40 min drive", pass: "Red Rock Pass", note: "One of the best easy canyon walks — nearly flat and partly shaded. A short side path leads to Fay Canyon Arch. Good for kids and dogs." },
@@ -280,39 +446,80 @@ export const HIKE_GROUPS: { title: string; sub: string; items: Hike[] }[] = [
       { name: "Birthing Cave", kicker: "About 2 mi round trip · Easy", where: "Long Canyon Trailhead, Long Canyon Rd, West Sedona · ~35 min drive", pass: "Check signage at the trailhead", note: "A short walk to a curved alcove with a framed red rock view, with a short scramble at the end. Small lot — arrive early." },
       { name: "Margs Draw Trail", kicker: "Up to 2 mi each way · Easy", where: "Sombart Lane Trailhead, off SR 179 near Uptown · ~35 min drive", pass: "Red Rock Pass", note: "A gentle, quiet walk through a red rock bowl close to Uptown. Good for kids and dogs." },
       { name: "Sugarloaf Loop", kicker: "About 2 mi loop · Easy–moderate", where: "Sugarloaf Trailhead, Buena Vista Dr, West Sedona · ~30 min drive", pass: "Red Rock Pass", note: "A short loop with views of Coffee Pot Rock and a quick optional summit. Nice for a sunset walk." },
-      { name: "Bubbling Ponds Preserve", kicker: "0.5–1.8 mi · Easy", where: "Page Springs Rd, Cornville (next to the fish hatchery) · ~25 min drive", pass: "Free", note: "Flat, shady paths along Oak Creek and one of the valley's top birding spots. Pairs well with the Page Springs wineries." },
-      { name: "Tuzigoot Pueblo Trail & Tavasci Marsh Overlook", kicker: "0.3 mi loop, plus the marsh overlook · Easy", where: "Tuzigoot National Monument, Clarkdale", pass: "National monument entrance fee", note: "A short loop through the hilltop pueblo, very close to the house. Check NPS for the current pet policy." },
-      { name: "Crane Petroglyph Heritage Site", kicker: "About 1 mi round trip · Easy", where: "FR 618 near I-17 exit 298, Rimrock · ~50 min drive", pass: "Red Rock Pass", note: "A short walk to more than 1,000 petroglyphs. Open 9 am–4:30 pm (from noon on Wednesdays). Close to the Bell Trail." },
-      { name: "Montezuma Well", kicker: "Short loop · Easy", where: "Off I-17 exit 293, Rimrock · ~45 min drive", pass: "Free (Montezuma Castle nearby has a fee)", note: "A short walk around a spring-fed sinkhole. Montezuma Castle's paved path makes a good second stop on the way home." },
+      { name: "Teacup Trail", kicker: "2.4 mi loop · Easy", where: "Sugarloaf Trailhead, end of Little Elf Dr, West Sedona · ~30 min drive", pass: "Red Rock Pass or America the Beautiful pass", note: "A mellow connector toward Capitol Butte with Coffee Pot Rock views; it pairs well with the Sugarloaf Loop.", season: "Good all year" },
+      { name: "Chimney Rock Loop (Thunder Mountain)", kicker: "2.1 mi loop · Easy", where: "Thunder Mountain Trailhead or Andante Trailhead, West Sedona · ~30 min drive", pass: "Check signage; Red Rock Pass at Forest Service fee trailheads", note: "A short loop around Chimney Rock with views of Capitol Butte, right in town and good for sunset.", season: "Good all year" },
+      { name: "Seven Sacred Pools", kicker: "1.1 mi round trip · Easy", where: "Soldier Pass Trailhead (Sedona Shuttle stop; small gated lot) · ~35 min drive", pass: "Red Rock Pass or America the Beautiful pass", note: "A short walk past the Devil's Kitchen sinkhole to stepped red rock pools, on the way to Soldier Pass.", season: "The pools are often dry. Very busy, so take the shuttle" },
+      { name: "Cockscomb Trail", kicker: "3.3 mi round trip · Easy", where: "Cockscomb / Doe Mountain trailhead, Boynton Pass Rd · ~45 min drive", pass: "Red Rock Pass or America the Beautiful pass", note: "Open desert around Doe Mountain to the base of the jagged Cockscomb. Add the Aerie Trail for a 5.4 mi loop.", season: "Little shade; best October–April" },
+      { name: "Girdner Trail (Sedona Cultural Park)", kicker: "About 4 mi round trip · Easy", where: "Cultural Park Trailhead, Cultural Park Pl at SR 89A, West Sedona · ~25 min drive", pass: "Red Rock Pass at Forest Service fee sites; check signage", note: "Follows the Dry Creek wash through juniper flats with red rock views. Turn around whenever you like; the full trail is 4.7 mi each way.", season: "Avoid the wash when storms are forecast" },
+      { name: "Palatki Heritage Site", kicker: "About 1 mi of short walks · Easy", where: "FR 525 off Boynton Pass Rd (rough gravel, fine for cars) · ~40 min drive", pass: "Timed reservation on Recreation.gov (released 120 days ahead), plus a Red Rock Pass or America the Beautiful pass", note: "Short guided walks to Sinagua cliff dwellings and a rock-art grotto. Bring photo ID.", season: "October–May, 9:30 am–3 pm; closed Wednesdays and Christmas. It can close after rain or snow, so call 928-282-3849" },
     ],
   },
   {
-    title: "Moderate",
+    title: "Sedona Hikes: Moderate",
     sub: "Half-day hikes with some climbing and big views",
     items: [
       { name: "Devil's Bridge", kicker: "About 4 mi round trip · Moderate", where: "Mescal Trailhead, Long Canyon Rd, West Sedona · ~35 min drive", pass: "Red Rock Pass · Sedona Shuttle stop", note: "Sedona's largest natural arch. Go early — there's often a line for photos on the bridge, and the final stone steps are steep." },
+      { name: "Mescal Trail / Mescal Mountain Loop", kicker: "4.7 mi loop · Moderate", where: "Mescal Trailhead, Long Canyon Rd (Sedona Shuttle stop) · ~35 min drive", pass: "Red Rock Pass or America the Beautiful pass", note: "Ledge walking with views of Boynton Canyon and Chimney Rock, an easy way to get big red rock scenery.", season: "Good all year; hot and exposed in summer" },
+      { name: "Long Canyon Trail", kicker: "7.2 mi round trip · Moderate", where: "Long Canyon Trailhead, Long Canyon Rd · ~35 min drive", pass: "Red Rock Pass (no pay machine at the trailhead, so buy one ahead)", note: "A quiet canyon that moves from open desert into shaded cypress and oak, and it's less crowded than Boynton.", season: "The first 0.75 mi is unshaded and hot in summer" },
       { name: "Boynton Canyon Trail", kicker: "6 mi round trip · Moderate", where: "Boynton Canyon Rd, by the Enchantment Resort entrance · ~35 min drive", pass: "Red Rock Pass", note: "The canyon gets shadier and cooler as it climbs. The short Boynton Vista spur near the start is a nice option for kids." },
       { name: "Soldier Pass Trail", kicker: "4 mi round trip · Moderate", where: "Soldier Pass Trailhead, West Sedona · ~35 min drive", pass: "Red Rock Pass · Sedona Shuttle stop", note: "Passes Devil's Kitchen sinkhole and the Seven Sacred Pools, then climbs to a cave. The lot has only 14 spaces, so the shuttle is the easy way in." },
       { name: "Little Horse Trail to Chicken Point", kicker: "About 3.5 mi round trip · Moderate", where: "Little Horse Trailhead, SR 179 · ~40 min drive", pass: "Red Rock Pass · Sedona Shuttle stop", note: "A steady climb to wide slickrock views of Chapel Rock and the Twin Nuns. Little shade, so carry water." },
       { name: "Doe Mountain", kicker: "About 2.7 mi · Moderate", where: "Doe/Bear Mountain Trailhead, Boynton Pass Rd · ~40 min drive", pass: "Red Rock Pass", note: "Short switchbacks up to a flat mesa with 360° views. Lovely at sunset — bring a headlamp for the walk down." },
       { name: "Brins Mesa Trail", kicker: "About 3 mi round trip to the rim · Moderate", where: "Jim Thompson / Jordan Road Trailhead, Uptown · ~40 min drive", pass: "Red Rock Pass", note: "A steady climb to an open mesa with wide views; can be linked with Soldier Pass. Little shade." },
+      { name: "Jim Thompson Trail", kicker: "5.5 mi round trip · Moderate", where: "Jordan Road Trailhead, Uptown (same lot as Brins Mesa) · ~40 min drive", pass: "Red Rock Pass or America the Beautiful pass", note: "A historic wagon road with close views of Steamboat Rock and Wilson Mountain, starting minutes from Uptown.", season: "Good all year" },
       { name: "Airport Loop Trail", kicker: "3.5 mi loop · Moderate", where: "Airport Saddle Trailhead, Airport Rd · ~30 min drive", pass: "Small free lot (often full); paid lot farther up", note: "Circles Airport Mesa with nonstop views of Sedona. A few narrow ledges, so keep small kids close." },
       { name: "Huckaby Trail", kicker: "About 6 mi round trip · Moderate", where: "Huckaby Trailhead, Schnebly Hill Rd · ~35 min drive", pass: "Red Rock Pass", note: "Drops to Oak Creek with views of Steamboat Rock. Reaching Midgley Bridge means a creek crossing, so turn around at the creek when the water is high." },
       { name: "Templeton Trail", kicker: "About 7 mi out and back · Moderate", where: "From the Cathedral Rock, Little Horse or Baldwin trailheads", pass: "Red Rock Pass", note: "Contours around the base of Cathedral Rock to Oak Creek — a good longer alternative to the steep Cathedral Rock climb." },
-      { name: "Bell Trail to The Crack (Wet Beaver Creek)", kicker: "About 7 mi round trip · Moderate", where: "Bell Trailhead, FR 618 near I-17 exit 298 · ~45 min drive", pass: "Free", note: "Ends at a red rock swimming hole on Wet Beaver Creek. Open and sunny, so start early in warm months and bring plenty of water." },
-      { name: "Parsons Trail (Sycamore Canyon)", kicker: "About 8 mi round trip · Moderate", where: "End of Sycamore Canyon Rd (FR 131), past Tuzigoot · ~50 min drive", pass: "Free · last miles are gravel", note: "A shady creekside canyon walk with pools and several creek crossings — plan on wet feet. It can close in monsoon season, so check with the Red Rock Ranger District (928-203-2900)." },
-      { name: "Lime Kiln Trail", kicker: "Out-and-back sections · Easy–moderate", where: "Deer Pass Trailhead (off SR 89A) or Dead Horse Ranch State Park · ~19 min drive", pass: "Free at Deer Pass; park fee from Dead Horse Ranch", note: "Follows a historic wagon road between Dead Horse Ranch and Red Rock State Park. Pick a short section; best fall through spring." },
-      { name: "Woodchute Trail (Mingus Mountain)", kicker: "About 6.7 mi round trip · Moderate", where: "Woodchute Trailhead near Potato Patch Campground, top of Mingus Mountain · ~45 min drive", pass: "Free · high clearance helps on the last stretch", note: "Cool pine forest at about 7,000 ft with big Verde Valley views — the best summer escape from the heat. Expect snow in winter." },
+      { name: "Secret Canyon Trail #121", kicker: "9.8 mi round trip · Moderate", where: "Secret Canyon Trailhead, about 3.4 mi up FR 152 (Vultee Arch Rd) off Dry Creek Rd", pass: "Red Rock Pass or America the Beautiful pass", note: "A deep, shady wilderness canyon.", season: "FR 152 needs high clearance; avoid it when wet, and watch for flash floods in the burn area", status: "Check Coconino National Forest alerts before you go: nearby trails had fire and flood closures in 2026." },
     ],
   },
   {
-    title: "Big Days",
+    title: "Sedona Hikes: Big Days",
     sub: "Steep or long — for fit hikers with an early start",
     items: [
       { name: "Cathedral Rock Trail", kicker: "1.1 mi round trip · Hard (short, steep)", where: "Cathedral Rock Trailhead, Back O' Beyond Rd · ~40 min drive", pass: "Red Rock Pass · Sedona Shuttle stop", note: "Short but steep, with hands-on scrambling on slickrock and no shade. Good shoes and an early start make it much more enjoyable. The lot is tiny — the shuttle is easiest." },
-      { name: "Mingus Mountain View Point Loop", kicker: "About 4.4 mi loop · Moderate–hard", where: "Mingus Mountain Campground (FR 104 off SR 89A) · ~50 min drive", pass: "Check at the trailhead", note: "Rim views straight down to Jerome and the valley, in tall pines. Best late spring through fall." },
       { name: "Bear Mountain", kicker: "About 5 mi round trip · Hard", where: "Doe/Bear Mountain Trailhead, Boynton Pass Rd · ~40 min drive", pass: "Red Rock Pass", note: "A steep climb of about 2,000 ft with some scrambling and almost no shade. Best on a cool day with an early start and plenty of water." },
+      { name: "Vultee Arch via Sterling Pass", kicker: "About 8 mi round trip · Hard", where: "Sterling Pass Trailhead on SR 89A in Oak Creek Canyon (room for 4–5 cars) · ~45 min drive", pass: "Red Rock Pass or America the Beautiful pass", note: "A very steep first mile over a forested pass, then down to a natural sandstone arch. About 1,981 ft of climbing to the pass.", season: "Snow and ice are possible on the pass in winter", status: "Check Coconino National Forest alerts before you go: nearby trails had fire and flood closures in 2026." },
+      { name: "A.B. Young Trail #100", kicker: "5.2 mi round trip · Hard", where: "Pullout near Bootlegger on SR 89A, about 8.5 mi north of Uptown, across Oak Creek", pass: "Red Rock Pass or America the Beautiful pass", note: "Tight switchbacks to the canyon rim and an old fire lookout, with views straight down Oak Creek Canyon.", season: "Includes a creek crossing (cold, and higher after storms); snow and ice on the rim in winter", status: "Check Coconino National Forest alerts before you go: nearby trails had fire and flood closures in 2026." },
       { name: "Wilson Mountain", kicker: "About 11 mi round trip · Hard", where: "Midgley Bridge, SR 89A north of Uptown · ~35 min drive", pass: "Red Rock Pass", note: "Sedona's big summit hike, about 2,400 ft of climbing. Allow a full day and lots of water; snow is possible on top in winter." },
+    ],
+  },
+  {
+    title: "Mingus Mountain Hikes",
+    sub: "Cool pine forest above Jerome — the best escape from summer heat",
+    items: [
+      { name: "Woodchute Trail (Mingus Mountain)", kicker: "About 6.7 mi round trip · Moderate", where: "Woodchute Trailhead near Potato Patch Campground, top of Mingus Mountain · ~45 min drive", pass: "Free · high clearance helps on the last stretch", note: "Cool pine forest at about 7,000 ft with big Verde Valley views — the best summer escape from the heat. Expect snow in winter." },
+      { name: "Mingus Mountain View Point Loop", kicker: "About 4.4 mi loop · Moderate–hard", where: "Mingus Mountain Campground (FR 104 off SR 89A) · ~50 min drive", pass: "Check at the trailhead", note: "Rim views straight down to Jerome and the valley, in tall pines. Best late spring through fall." },
+      { name: "Gaddes Canyon Trail #110", kicker: "2.6 mi round trip · Moderate", where: "Gaddes Trail #110 sign, about 0.2 mi up FR 104B from FR 104", pass: "No fee listed", note: "A shaded pine-and-juniper trail past Gaddes Spring. Signs on the ground can be confusing, so carry a map.", season: "Can be snowbound in winter, when FR 104 may be gated" },
+      { name: "North Mingus Trail #105", kicker: "9 mi round trip · Hard", where: "Lower trailhead on FR 338 (Mescal Gulch) off SR 89A; upper end via FR 104 on top of Mingus", pass: "No hiker fee listed", note: "A steep, rocky climb up the north face of Mingus with big views over Jerome and the Verde Valley.", season: "Snow and ice are possible up top December–March, and FR 104 may close for winter; the lower FR 338 start is the winter option" },
+    ],
+  },
+  {
+    title: "Hikes Near Page Springs, Rimrock & Camp Verde",
+    sub: "Creekside walks, petroglyphs and red rock swimming holes south and east of town",
+    items: [
+      { name: "Bubbling Ponds Preserve", kicker: "0.5–1.8 mi · Easy", where: "Page Springs Rd, Cornville (next to the fish hatchery) · ~25 min drive", pass: "Free", note: "Flat, shady paths along Oak Creek and one of the valley's top birding spots. Pairs well with the Page Springs wineries." },
+      { name: "Montezuma Well", kicker: "Short loop · Easy", where: "Off I-17 exit 293, Rimrock · ~45 min drive", pass: "Free (Montezuma Castle nearby has a fee)", note: "A short walk around a spring-fed sinkhole. Montezuma Castle's paved path makes a good second stop on the way home." },
+      { name: "Crane Petroglyph Heritage Site", kicker: "About 1 mi round trip · Easy", where: "FR 618 near I-17 exit 298, Rimrock · ~50 min drive", pass: "Red Rock Pass", note: "A short walk to more than 1,000 petroglyphs. Open 9 am–4:30 pm (from noon on Wednesdays). Close to the Bell Trail." },
+      { name: "Bell Trail to The Crack (Wet Beaver Creek)", kicker: "About 7 mi round trip · Moderate", where: "Bell Trailhead, FR 618 near I-17 exit 298 · ~45 min drive", pass: "Free", note: "Ends at a red rock swimming hole on Wet Beaver Creek. Open and sunny, so start early in warm months and bring plenty of water." },
+      { name: "West Clear Creek Trail #17 (Bull Pen)", kicker: "Up to 11 mi round trip · Moderate", where: "Bull Pen Trailhead, end of FR 215 off SR 260 east of Camp Verde", pass: "No fee listed", note: "Follows a clear, year-round creek into a deep wilderness canyon. Turn back at any creek crossing for a shorter day.", season: "Creek crossings are cold in winter. Skip it when rain is forecast (flash floods), and FR 215 is rough when wet" },
+    ],
+  },
+  {
+    title: "Sycamore Canyon Hikes",
+    sub: "A quiet wilderness canyon past Tuzigoot, at the end of a long dirt road",
+    items: [
+      { name: "Parsons Trail (Sycamore Canyon)", kicker: "About 8 mi round trip · Moderate", where: "End of Sycamore Canyon Rd (FR 131), past Tuzigoot · ~50 min drive", pass: "Free · last miles are gravel", note: "A shady creekside canyon walk with pools and several creek crossings — plan on wet feet. It can close in monsoon season, so check with the Red Rock Ranger District (928-203-2900)." },
+      { name: "Packard Trail to Packard Mesa", kicker: "Up to 13 mi round trip · Hard", where: "Parsons / Packard trailhead area at Sycamore Creek, end of FR 131", pass: "No fee listed", note: "A steep climb out of Sycamore Creek to an open mesa with long canyon views. A shorter climb to the mesa rim makes a good turnaround.", season: "Cool months; includes a creek crossing" },
+      { name: "Taylor Cabin via Dogie Trail", kicker: "18.8 mi round trip · Hard · Full day", where: "Dogie Trailhead at the end of FR 525C (Sycamore Pass Rd) · 1 hr 15 min or more of driving, so plan a full day", pass: "No fee listed", note: "A remote route to a historic stone cowboy cabin deep in Sycamore Canyon. Most guests treat it as a backpacking trip or turn around at Sycamore Creek.", season: "Best in spring and fall; high clearance recommended. Hot and dry in summer" },
+    ],
+  },
+  {
+    title: "Fossil Creek: Full-Day Trips",
+    sub: "Spring-fed turquoise water about 1.5 hours away — plan the whole day around it",
+    items: [
+      { name: "Bob Bear Trail (Fossil Creek)", kicker: "8 mi round trip · Hard · Full day", where: "Bob Bear Trailhead on FR 708 near Strawberry · ~1 hr 35 min drive, so plan a full day", pass: "No permit October 2–March 31; permit required April 1–October 1 on Recreation.gov", note: "Descends to the turquoise water near Fossil Springs; the climb back out is steep.", season: "Winter is the easy permit window. Little shade and no water on the trail" },
+      { name: "Flume Trail to Fossil Springs", kicker: "8.9 mi round trip · Hard · Full day", where: "Irving / Flume lot, about 14 mi of rough dirt on FR 708 from SR 260 near Camp Verde · about 1 hr 15 min drive, so plan a full day", pass: "No permit October 2–March 31; permit required April 1–October 1", note: "Follows the historic flume road up the canyon to the springs.", season: "Gates have closed at 3 pm. After rain, call 928-226-4611 for road status" },
     ],
   },
 ];
@@ -322,7 +529,10 @@ export const HIKE_TIP: ReactNode = (
     Most Sedona trailheads need a <strong>Red Rock Pass</strong> (see Guest Tips), and the small lots fill early — arriving
     before 8 am or taking the free <Ext href="https://sedonashuttle.com">Sedona Shuttle</Ext> makes the day much easier.
     Carry more water than you think you need, especially from May to September. The West Fork Trail in Oak Creek Canyon is
-    closed through February 2027 after flood damage. Drive times are to each trailhead, without traffic.
+    closed through February 2027 after flood damage, and a few other trails near the canyon had closures in 2026 — check{" "}
+    <Ext href="https://www.fs.usda.gov/r03/coconino/alerts">Coconino Forest alerts</Ext> before you go. Mingus Mountain roads
+    can close in winter, and Fossil Creek and Sycamore Canyon are full days on rough dirt roads with little cell service.
+    Drive times are to each trailhead, without traffic.
   </>
 );
 
@@ -365,7 +575,8 @@ export const SWIM_TIP: ReactNode = (
     <Ext href="https://az511.gov">AZ 511</Ext> for roads. Skip the water if it has rained recently or the creek looks high or
     muddy, and stay out of narrow, fast-moving stretches. There are no lifeguards, so don't swim alone. Wear water shoes on
     the slippery rocks, and pack out what you bring. SR 89A north of Slide Rock is closed for now, so reach Oak Creek
-    from Sedona.
+    from Sedona. Some Oak Creek day-use sites, including Grasshopper Point and Crescent Moon (Red Rock Crossing), may be
+    closed while flood repairs continue, so check Coconino Forest alerts before going.
   </>
 );
 
@@ -421,6 +632,8 @@ export const DINING_GROUPS = [
       { name: "Kactus Kates", type: "Pub", note: "On E Pinal St, just off Main Street." },
       { name: "Queen B Sushi", type: "Sushi / Japanese", note: "New in 2026 from the Merkin Vineyards team, using produce from Merkin's farms. About 44 seats, so reserve ahead.", addr: "816 N Main St, Cottonwood · ~7 min drive" },
       { name: "Ay, Chihuahua! Mexican Food", type: "Mexican", note: "Family-owned Old Town spot; tacos and the Mexican pizza are the favorites.", addr: "1028 N Main St, Ste B, Cottonwood · ~7 min drive" },
+      { name: "Sedonuts", type: "Donuts & coffee", price: "$", note: "Fresh donuts and espresso a short walk from the rest of Old Town's Main Street.", addr: "777 N Main St, Cottonwood · ~7 min drive" },
+      { name: "The Copper Jackalope", type: "Craft beer taproom", price: "$$", note: "Taproom pouring a wide range of Arizona craft beers, with indoor and outdoor seating.", addr: "1048 N Main St, Cottonwood · ~7 min drive" },
     ],
   },
   {
@@ -436,6 +649,11 @@ export const DINING_GROUPS = [
       { name: "Calavera Bar & Grill", type: "Bar & Grill", note: "Bar and grill on South Main Street.", addr: "747 S Main St, Cottonwood · ~6 min drive" },
       { name: "Vinnie's New York Pizzeria", type: "Pizza", note: "Inexpensive New York-style pizza, with delivery.", addr: "516 E State Route 89A, Ste 101, Cottonwood · ~4 min drive" },
       { name: "Annie's", type: "Breakfast / Diner", note: "Classic breakfast diner — biscuits and gravy and corned beef hash.", addr: "660 E Mingus Ave, Cottonwood · ~6 min drive" },
+      { name: "The Neighborhood Coffee Shop", type: "Coffee shop", price: "$", note: "Coffee and baked goods on the 89A corridor; open early morning to early afternoon.", addr: "516 E State Route 89A, Ste 113, Cottonwood · ~4 min drive" },
+      { name: "Romeros Panaderia", type: "Mexican bakery", price: "$", note: "Inexpensive pan dulce and conchas; go early, since the cases thin out by late morning.", addr: "304 N 15th St, Cottonwood · ~8 min drive" },
+      { name: "R&R Pizza", type: "Pizza", price: "$", note: "Neighborhood pizza place on south Main Street, a handy takeout option close to the house.", addr: "636 S Main St, Cottonwood · ~6 min drive" },
+      { name: "Main Stage Sports Bar & Naughty Burgers", type: "Sports bar & burgers", price: "$$", note: "Big half-pound burgers, lots of TVs, plus karaoke and live music nights.", addr: "1 S Main St, Cottonwood · ~7 min drive" },
+      { name: "The KROW Sports Bar & Grille", type: "Sports bar & grill", price: "$$", note: "Casual sports bar with 16 TVs and a game room, and online ordering for takeout.", addr: "321 S Main St, Cottonwood · ~7 min drive" },
     ],
   },
   {
@@ -447,32 +665,57 @@ export const DINING_GROUPS = [
     ],
   },
   {
-    title: "Jerome & Clarkdale",
-    sub: "Up the hill in Jerome (about 20 minutes) and down in Clarkdale",
+    title: "Clarkdale",
+    sub: "Clarkdale's small historic Main Street, about 10 minutes from the house",
+    items: [
+      { name: "Violette's Bakery Cafe", type: "French-style bakery cafe", price: "$", note: "Locals line up for the morning pastries and waffles; cinnamon rolls on Thursdays and Saturdays only, and it closes at 2 pm.", addr: "900 Main St, Clarkdale · ~10 min drive" },
+      { name: "Hermosillo Hot Dogs", type: "Sonoran hot dogs & tacos", price: "$$", note: "Sonoran-style hot dogs, tacos and margaritas, with a patio facing Clarkdale's town park.", addr: "1000 Main St, Clarkdale · ~10 min drive" },
+      { name: "Copper Spike Cafe", type: "Cafe at Verde Canyon Railroad depot", price: "$$", note: "Sandwiches, smoked pulled pork and Arizona beer at the depot; easy to pair with a train ride.", addr: "300 N Broadway, Clarkdale · ~12 min drive" },
+      { name: "Smelter Town Brewery", type: "Brewpub", note: "Small brewery on Clarkdale's historic Main Street. Opens mid-afternoon.", addr: "921 Main St, Ste A, Clarkdale · ~10 min drive" },
+      { name: "10-12 Lounge", type: "Bar", price: "$", note: "Laid-back Main Street bar, next door to Smelter Town Brewery.", addr: "910 Main St, Clarkdale · ~10 min drive" },
+    ],
+  },
+  {
+    title: "Jerome",
+    sub: "Up the hill in the old mining town, about 20 minutes away",
     items: [
       { name: "The Clinkscale", type: "Modern American", note: "In an 1899 building on Jerome's Main Street, with a small hotel and bar. Breakfast, lunch and dinner.", addr: "309 Main St, Jerome · ~19 min drive" },
       { name: "Haunted Hamburger", type: "Burgers", note: "Long-running Jerome burger spot with a dog-friendly patio and big valley views.", addr: "410 N Clark St, Jerome · ~19 min drive" },
       { name: "The Haunted Pizano", type: "Pizza / Italian", note: "Stone-fired pizza and pasta from the Haunted Hamburger owners. Reservations recommended.", addr: "111 Main St, Jerome · ~19 min drive" },
       { name: "Bobby D's BBQ", type: "BBQ", note: "Ribs and brisket in the historic English Kitchen building, with outdoor seating and views.", addr: "119 E Jerome Ave, Jerome" },
       { name: "Vaqueros Grill & Cantina", type: "Mexican / Southwestern", note: "Small Mexican and Southwestern spot on Jerome's Main Street. No reservations.", addr: "363 Main St, Jerome · ~19 min drive" },
-      { name: "Smelter Town Brewery", type: "Brewpub", note: "Small brewery on Clarkdale's historic Main Street. Opens mid-afternoon.", addr: "921 Main St, Ste A, Clarkdale · ~10 min drive" },
+      { name: "The Flatiron", type: "Breakfast & coffee cafe", price: "$", note: "Tiny cafe at the fork in Main Street, known for scones and breakfast quesadillas; closed Tuesday and Wednesday.", addr: "416 Main St, Jerome · ~18 min drive" },
+      { name: "Spirit Room", type: "Historic saloon & live music", price: "$", note: "Long-running saloon in the Connor Hotel with weekend afternoon bands and a Thursday open mic.", addr: "166 Main St, Jerome · ~19 min drive" },
     ],
   },
   {
-    title: "Page Springs & Camp Verde",
-    sub: "Creekside wine-country dining and small-town Camp Verde",
+    title: "Page Springs, Cornville & Rimrock",
+    sub: "Creekside wine-country dining and small-town spots east of Cottonwood",
     items: [
       { name: "Up the Creek Bistro & Wine Bar", type: "Bistro / Wine Bar", note: "Creekside bistro in the Page Springs wine area. Takes reservations; closed Monday and Tuesday.", addr: "1975 N Page Springs Rd, Cornville · ~20 min drive" },
       { name: "Page Springs Cellars", type: "Winery + Bistro", note: "Winery on Oak Creek with a bistro menu of pizzas, salads and entrées.", addr: "1500 N Page Springs Rd, Cornville · ~25 min drive" },
       { name: "Javelina Leap Vineyard, Winery & Bistro", type: "Winery + Bistro", note: "Tastings with charcuterie boards and bistro bites; live music on weekends.", addr: "1565 Page Springs Rd, Cornville · ~25 min drive" },
+      { name: "Manzanita Restaurant", type: "German / European", price: "$$$", note: "Family-run European restaurant known for sauerbraten and schnitzel; reservations suggested, open Tuesday to Sunday.", addr: "11425 E Cornville Rd, Cornville · ~17 min drive" },
+      { name: "El Patio Bar & Grill", type: "Mexican", price: "$$", note: "Family-owned Mexican spot near Montezuma Well, liked for fajitas and margaritas.", addr: "1955 E Cornville Rd, Lake Montezuma · ~30 min drive" },
+      { name: "Robbie's", type: "American bar & grill", price: "$", note: "Casual local hangout for burgers, pizza and beer, with a morning breakfast cafe.", addr: "5155 N Dave Wingfield Rd, Lake Montezuma · ~35 min drive" },
+    ],
+  },
+  {
+    title: "Camp Verde",
+    sub: "Small-town Main Street dining about 30 minutes south",
+    items: [
       { name: "Moscato Italian Restaurant", type: "Italian", note: "Homemade pasta and sausage in a 1901 building in Camp Verde. Reservations suggested.", addr: "368 S Main St, Camp Verde · ~30 min drive" },
       { name: "Thanks A Latte", type: "Coffee / Café", note: "Roasts its own coffee, with light breakfast and lunch and a pet-friendly patio. Closed Monday and Tuesday.", addr: "348 S Main St, Camp Verde · ~30 min drive" },
       { name: "La Casita", type: "Mexican", note: "Local Mexican restaurant just off Camp Verde's Main Street.", addr: "37 W Hollamon St, Camp Verde · ~30 min drive" },
+      { name: "Montezuma Burger Haus", type: "Burgers & breakfast", price: "$", note: "Inexpensive burgers plus breakfast plates like biscuits and gravy, in the same plaza as Thanks A Latte.", addr: "348 S Main St, Ste 11, Camp Verde · ~30 min drive" },
+      { name: "Astoria International Bistro", type: "Eastern European bistro", price: "$$", note: "Cozy spot for chicken Kiev and Hungarian goulash, with gluten-free specials.", addr: "348 S Main St, Ste 17, Camp Verde · ~30 min drive" },
+      { name: "Crusty's Pizza", type: "Pizza", price: "$", note: "Popular local pizza, wings and subs; call ahead for takeout because 4 to 6 pm gets busy.", addr: "522 Finnie Flat Rd, Ste A, Camp Verde · ~30 min drive" },
+      { name: "Verde Brewing Company", type: "Brewery & kitchen", price: "$$", note: "Camp Verde's brewery, with a food menu and a dog-friendly beer garden near I-17.", addr: "724 Industrial Dr, #7A, Camp Verde · ~30 min drive" },
     ],
   },
   {
     title: "Worth the Drive: Sedona",
-    sub: "A few standouts if you're spending the day in Sedona",
+    sub: "Standouts in Sedona and the Village of Oak Creek, for a day among the red rocks",
     items: [
       { name: "Elote Cafe", type: "Modern Mexican", note: "Chef Jeff Smedstad's modern Mexican dinner menu in Uptown. Reservations recommended.", addr: "350 Jordan Rd, Sedona · ~35 min drive" },
       { name: "Mariposa Latin Inspired Grill", type: "Latin Grill", note: "Steaks and seafood with some of the best red rock views in West Sedona.", addr: "700 W State Route 89A, Sedona · ~30 min drive" },
@@ -480,6 +723,13 @@ export const DINING_GROUPS = [
       { name: "Hideaway House", type: "Italian / View Dining", note: "Deck dining with red rock views, just off SR 179 near Uptown.", addr: "231 State Route 179, Sedona · ~30 min drive" },
       { name: "Red Rock Cafe", type: "Breakfast Café", note: "Breakfast spot in the Village of Oak Creek, next to Clark's Market — known for its cinnamon rolls.", addr: "100 Verde Valley School Rd, Ste 107, Sedona · ~45 min drive" },
       { name: "Cucina Rustica", type: "Italian / Mediterranean", note: "Italian and Mediterranean dinners at The Collective in the Village of Oak Creek.", addr: "7000 State Route 179, Sedona · ~45 min drive" },
+      { name: "Coffee Pot Restaurant", type: "Breakfast diner", price: "$", note: "Classic West Sedona breakfast stop with a 101-omelet menu; expect a short weekend wait.", addr: "2050 W State Route 89A, Sedona · ~30 min drive" },
+      { name: "ChocolaTree", type: "Organic vegetarian cafe & chocolatier", price: "$$", note: "Organic plant-based meals, elixirs and handmade chocolate in a garden setting in West Sedona.", addr: "1595 W State Route 89A, Sedona · ~30 min drive" },
+      { name: "Indian Gardens Cafe & Market", type: "Cafe & market", price: "$$", note: "Breakfast, lunch and picnic supplies in a 1947 building in Oak Creek Canyon; a good stop before a canyon hike.", addr: "3951 N State Route 89A, Sedona" },
+      { name: "Oak Creek Brewery & Grill", type: "Brewpub", price: "$$", note: "Brewpub upstairs at Tlaquepaque with a patio and red rock views. (The separate West Sedona brewery has closed; this one is open.)", addr: "336 State Route 179, Ste D201, Sedona · ~35 min drive" },
+      { name: "Butterfly Burger", type: "Upscale burgers & cocktails", price: "$$", note: "Gourmet burgers and cocktails in the Village of Oak Creek, the closest Sedona-area stop coming from Cottonwood via 179.", addr: "6657 State Route 179, Village of Oak Creek · ~45 min drive" },
+      { name: "Cress on Oak Creek", type: "Fine dining", price: "$$$", note: "Creekside fine dining at L'Auberge de Sedona, the special-occasion pick; reserve ahead.", addr: "301 L'Auberge Ln, Sedona · ~35 min drive" },
+      { name: "Broome & Orchard", type: "New American", price: "$$$", note: "A Sedona Monthly 2026 editor's pick for New American dining; confirm the location when you book.", addr: "101 N State Route 89A, Sedona" },
     ],
   },
 ];
@@ -554,7 +804,7 @@ export const DISTANCES: [string, string][] = [
   ["Jerome", "~17 min"],
   ["Uptown Sedona", "~35 min"],
   ["Prescott", "~1 hr"],
-  ["Flagstaff", "~1 hr"],
+  ["Flagstaff (via I-17)", "~1 hr"],
 ];
 
 /* ─── The two homes ──────────────────────────────────────────────────────── */
